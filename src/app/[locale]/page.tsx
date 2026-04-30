@@ -1,5 +1,7 @@
-import { setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
+import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { getPayloadInstance } from '@/lib/payload';
+import { buildMetadata } from '@/lib/metadata';
 import { PinnedHero } from '@/components/sections/PinnedHero';
 import { ServicePillars, type PillarItem } from '@/components/sections/ServicePillars';
 import { StatsStrip } from '@/components/sections/StatsStrip';
@@ -8,6 +10,22 @@ import { MaterialGrades } from '@/components/sections/MaterialGrades';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
 import { ClientMarquee, type ClientItem } from '@/components/sections/ClientMarquee';
 import { CtaBlock } from '@/components/sections/CtaBlock';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'home' });
+  return buildMetadata({
+    locale,
+    path: '/',
+    title: t('metaTitle'),
+    description: t('metaDesc'),
+  });
+}
 
 export default async function HomePage({
   params,

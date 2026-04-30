@@ -185,6 +185,10 @@
     "home": "← 홈으로",
     "services": "서비스 보기"
   },
+  "home": {
+    "metaTitle": "Solusi Dapur Restoran — 상업용 주방 제작·덕트·가스 설비",
+    "metaDesc": "스테인리스 304/316 맞춤 제작, 덕트 설치, LPG/PNG 가스. 2016년부터 데폭에서 운영. 한 팀이 설계부터 시운전까지 전담."
+  },
   "articles": {
     "metaTitle": "아티클 — Solusi Dapur Restoran",
     "metaDesc": "워크숍에서의 노트. 소재, 설치, 안전, 모범 사례.",

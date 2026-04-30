@@ -9,6 +9,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { RichText } from '@payloadcms/richtext-lexical/react';
 import { getPayloadInstance } from '@/lib/payload';
+import { buildMetadata } from '@/lib/metadata';
 import { CtaBlock } from '@/components/sections/CtaBlock';
 import { Blueprint } from '@/components/ui/Blueprint';
 import { Button } from '@/components/ui/Button';
@@ -47,6 +48,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const payload = await getPayloadInstance();
 
   const result = await payload.find({
@@ -60,10 +62,12 @@ export async function generateMetadata({
   const doc = result.docs[0] as any;
   if (!doc) return {};
 
-  return {
+  return buildMetadata({
+    locale,
+    path: `/services/${slug}/`,
     title: doc.seoTitle ?? `${doc.title} — Solusi Dapur Restoran`,
     description: doc.seoDescription ?? doc.blurb ?? '',
-  };
+  });
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────

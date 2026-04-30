@@ -7,6 +7,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/routing';
 import { getPayloadInstance } from '@/lib/payload';
+import { buildMetadata } from '@/lib/metadata';
 import { ArticleLayout, type ArticleDoc } from '@/components/layouts/ArticleLayout';
 import styles from './articleDetail.module.css';
 
@@ -44,6 +45,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const payload = await getPayloadInstance();
 
   const result = await payload.find({
@@ -57,10 +59,12 @@ export async function generateMetadata({
   const doc = result.docs[0] as any;
   if (!doc) return {};
 
-  return {
+  return buildMetadata({
+    locale,
+    path: `/artikel/${slug}/`,
     title: doc.seoTitle ?? `${doc.title} — Solusi Dapur Restoran`,
     description: doc.seoDescription ?? doc.excerpt ?? '',
-  };
+  });
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────

@@ -185,6 +185,10 @@
     "home": "← 返回首页",
     "services": "查看服务"
   },
+  "home": {
+    "metaTitle": "Solusi Dapur Restoran — 商用厨房制造、管道与燃气",
+    "metaDesc": "不锈钢304/316定制加工、管道安装、LPG/PNG燃气。自2016年起在德波克运营。一支团队，从图纸到调试全程负责。"
+  },
   "articles": {
     "metaTitle": "文章 — Solusi Dapur Restoran",
     "metaDesc": "工坊笔记。材料、安装、安全、最佳实践。",

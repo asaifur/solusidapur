@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { getPayloadInstance } from '@/lib/payload';
+import { buildMetadata } from '@/lib/metadata';
 import { Button } from '@/components/ui/Button';
 import { buildWA, waMessages } from '@/lib/wa';
 import styles from './contact.module.css';
@@ -12,11 +13,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'contact' });
-  return {
+  return buildMetadata({
+    locale,
+    path: '/contact/',
     title: t('metaTitle'),
     description: t('metaDesc'),
-  };
+  });
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────

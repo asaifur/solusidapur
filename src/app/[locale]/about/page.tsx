@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getPayloadInstance } from '@/lib/payload';
+import { buildMetadata } from '@/lib/metadata';
 import { CtaBlock } from '@/components/sections/CtaBlock';
 import styles from './about.module.css';
 
@@ -45,11 +46,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'about' });
-  return {
+  return buildMetadata({
+    locale,
+    path: '/about/',
     title: t('metaTitle'),
     description: t('metaDesc'),
-  };
+  });
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────

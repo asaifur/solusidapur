@@ -185,6 +185,10 @@
     "home": "← ホームへ戻る",
     "services": "サービスを見る"
   },
+  "home": {
+    "metaTitle": "Solusi Dapur Restoran — 業務用キッチン製作・ダクト・ガス設備",
+    "metaDesc": "ステンレス304/316カスタム製作、ダクト設置、LPG/PNGガス。2016年からデポックで営業。1チームで設計から試運転まで一貫対応。"
+  },
   "articles": {
     "metaTitle": "記事 — Solusi Dapur Restoran",
     "metaDesc": "工房からのノート。材料、設置、安全、ベストプラクティス。",
