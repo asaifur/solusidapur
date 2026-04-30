@@ -1,0 +1,108 @@
+.grades { background: var(--canvas); padding-block: var(--space-section); }
+.gradesHead {
+  max-width: 720px;
+  margin: 0 auto var(--space-xxl);
+  text-align: center;
+  display: grid; gap: 16px;
+}
+.gradesTitle {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-display-lg-resp);
+  font-variation-settings: "opsz" 24, "wght" 600;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text);
+}
+.gradesLead { color: var(--text-muted); font-weight: 400; line-height: 1.55; margin: 0; }
+
+.gradesCols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grade {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  box-shadow: var(--shadow-card);
+}
+.grade.isFeatured {
+  background: var(--surface-3);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.10),
+    0 0 0 1px rgba(0, 153, 255, 0.5),
+    0 4px 16px rgba(0, 153, 255, 0.18);
+}
+
+.gradeHero {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 1px solid var(--line-10);
+  padding-bottom: 16px;
+}
+.gradeBig {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-variation-settings: "opsz" 24, "wght" 700;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+.gradeBig--action     { color: var(--action); }
+.gradeBig--cat-cyan   { color: var(--cat-cyan); }
+.gradeBig--cat-purple { color: #b78aff; }
+
+.gradeBadge {
+  padding: 4px 10px;
+  background: rgba(0, 153, 255, 0.20); color: var(--action);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 530;
+}
+.gradeLabel {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 530;
+  color: var(--text); margin: 0;
+}
+.gradeRows { margin: 0; display: grid; }
+.gradeRow {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-7);
+}
+.gradeRow:last-child { border-bottom: 0; }
+.gradeRow dt { font-size: 12px; font-weight: 400; color: var(--text-soft); }
+.gradeRow dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 530;
+  color: var(--text); text-align: right;
+}
+
+.gradeNote {
+  color: var(--text-muted); font-weight: 400;
+  line-height: 1.55; margin: 0;
+  font-size: 14px;
+}
+
+.gradesFoot {
+  margin: var(--space-xxl) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-10);
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+/* Stagger animation */
+[data-animate="stagger-item"] { opacity: 0; transform: translate3d(0, 16px, 0); }
+.isVisible [data-animate="stagger-item"] { animation: fadeInUp 0.6s var(--ease) forwards; }
+.isVisible [data-animate="stagger-item"]:nth-child(1) { animation-delay: 0.05s; }
+.isVisible [data-animate="stagger-item"]:nth-child(2) { animation-delay: 0.15s; }
+.isVisible [data-animate="stagger-item"]:nth-child(3) { animation-delay: 0.25s; }
+@keyframes fadeInUp { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-animate="stagger-item"] { opacity: 1 !important; animation: none !important; transform: none !important; }
+}
+
+@media (max-width: 900px) { .gradesCols { grid-template-columns: 1fr; } }
