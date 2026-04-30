@@ -1,0 +1,113 @@
+.langCombo {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-10);
+  border-radius: 100px;
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.trigger:hover {
+  color: var(--text);
+}
+
+.triggerOpen {
+  color: var(--text);
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line-15);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--action-soft);
+}
+
+.globe {
+  color: currentColor;
+  flex: none;
+}
+
+.code {
+  line-height: 1;
+}
+
+.caret {
+  color: currentColor;
+  flex: none;
+  transition: transform 0.2s var(--ease);
+}
+
+.caretOpen {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  min-width: 140px;
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line-10);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+  z-index: 70;
+}
+
+.panelOpen {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 490;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+  cursor: pointer;
+  width: 100%;
+  text-align: start;
+  background: none;
+  border: 0;
+  font: inherit;
+}
+
+.item:hover,
+.item:focus-visible {
+  color: var(--text);
+  background: var(--line-5);
+  outline: none;
+}
