@@ -1,0 +1,55 @@
+.monoTicker {
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-block: 1px solid var(--hairline);
+}
+
+.monoTickerOnDark {
+  background: var(--surface-dark);
+  border-color: var(--surface-dark-elevated);
+}
+
+.monoTickerTrack {
+  display: flex;
+  gap: 48px;
+  padding-block: 14px;
+  white-space: nowrap;
+  animation: ticker-x var(--ticker-speed, 50s) linear infinite;
+  will-change: transform;
+}
+
+.monoTickerItem {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.monoTickerOnDark .monoTickerItem {
+  color: var(--on-dark);
+}
+
+.monoTickerSep {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.monoTickerOnDark .monoTickerSep {
+  color: var(--on-dark-soft);
+}
+
+@keyframes ticker-x {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-25%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monoTickerTrack {
+    animation: none;
+  }
+}
