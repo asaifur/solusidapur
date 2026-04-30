@@ -1,3 +1,919 @@
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-body { background: #0b0c0e; color: #e8e8e8; min-height: 100vh; }
+@import "tailwindcss";
+
+/* ===== Design tokens (merged from src/styles/tokens.css) ===== */
+
+/* Framer-derived design tokens — adapted for Solusi Dapur Restoran.
+ * Pure-black canvas. Translucent-white ramp for borders. Cyan-blue (#09f) is
+ * the sole action color. Eight category accents are reserved for content tags.
+ * Inter Variable with opsz 24, precise weights (490 / 500 / 530 / 700).
+ * Single easing — cubic-bezier(0.44, 0, 0.56, 1).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* === Surfaces (dark elevation ramp) === */
+  --canvas:      #000000;
+  --surface-1:   #080808;
+  --surface-2:   #141414;
+  --surface-3:   #171717;
+  --surface-4:   #1d1d1d;
+  --surface-5:   #1f1f1f;
+  --surface-6:   #2e2e2e;
+
+  /* === Translucent white ramp (the signature) === */
+  --line-2:   rgb(255 255 255 / 0.02);
+  --line-5:   rgb(255 255 255 / 0.05);
+  --line-7:   rgb(255 255 255 / 0.07);
+  --line-10:  rgb(255 255 255 / 0.10);   /* most common border */
+  --line-15:  rgb(255 255 255 / 0.15);
+  --line-25:  rgb(255 255 255 / 0.25);
+
+  /* === Text on dark === */
+  --text:        #ffffff;
+  --text-muted:  rgb(255 255 255 / 0.80);
+  --text-soft:   rgb(255 255 255 / 0.60);
+  --text-faint:  rgb(255 255 255 / 0.40);
+  --text-disabled: rgb(255 255 255 / 0.20);
+
+  /* === Action === */
+  --action:        #0099ff;       /* the Framer blue — only action color */
+  --action-deep:   #0055ff;
+  --action-soft:   rgb(0 153 255 / 0.20);    /* glow halo */
+
+  /* === Category accents (use 1 per content card / section) === */
+  --cat-purple:   #6600ff;
+  --cat-violet:   #9900ff;
+  --cat-magenta:  #ff0066;
+  --cat-orange:   #fd7702;
+  --cat-yellow:   #ffbb00;
+  --cat-cyan:     #22dddd;
+  --cat-green:    #4cd963;
+  --cat-red:      #ff0022;
+
+  /* === Compatibility aliases — let existing components keep their names === */
+  --cream-50:        var(--surface-1);
+  --cream-100:       var(--canvas);
+  --cream-200:       var(--surface-2);
+  --tan:             var(--cat-purple);
+
+  --charcoal:        #ffffff;
+  --charcoal-light:  var(--text-muted);
+
+  --orange:          var(--action);
+  --orange-hover:    var(--action-deep);
+
+  --surface-soft:        var(--surface-1);
+  --surface-card:        var(--surface-2);
+  --surface-strong:      var(--surface-3);
+  --surface-dark:        var(--surface-2);
+  --surface-dark-elevated: var(--surface-3);
+
+  --hairline:        var(--line-10);
+  --hairline-strong: var(--line-15);
+
+  --ink:             #ffffff;
+  --body:            var(--text-muted);
+  --body-strong:     #ffffff;
+  --muted:           var(--text-soft);
+  --muted-soft:      var(--text-faint);
+  --on-primary:      #ffffff;
+  --on-dark:         #ffffff;
+  --on-dark-soft:    var(--text-muted);
+
+  --primary:        var(--action);
+  --primary-active: var(--action-deep);
+
+  --success: var(--cat-green);
+  --warning: var(--cat-orange);
+  --error:   var(--cat-red);
+
+  /* === Typography ===
+   * Sora drives everything (body, UI, display) via Google Fonts as a single
+   * variable file with continuous weight axis 100-800.
+   * Mono: JetBrains Mono. */
+  --font-default: 'Sora', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sora', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-default);
+  --font-accent:  var(--font-default);
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* === Type scale — Framer's gap pattern (skip 28/30 entirely) === */
+  --fs-xs:   0.75rem;     /* 12 */
+  --fs-sm:   0.875rem;    /* 14 */
+  --fs-base: 1rem;        /* 16 */
+  --fs-lg:   1.125rem;    /* 18 */
+  --fs-xl:   1.25rem;     /* 20 */
+  --fs-2xl:  1.5rem;      /* 24 */
+  --fs-4xl:  2.25rem;     /* 36 */
+  --fs-5xl:  3rem;        /* 48 */
+  --fs-6xl:  3.875rem;    /* 62 */
+  --fs-7xl:  5.25rem;     /* 84 */
+  --fs-8xl:  6.875rem;    /* 110 — hero ceiling */
+
+  /* Display sizes (kept for compat with existing components) */
+  --fs-display-xl: var(--fs-8xl);
+  --fs-display-lg: var(--fs-5xl);
+  --fs-display-md: var(--fs-4xl);
+  --fs-display-sm: var(--fs-2xl);
+  --fs-title-lg:   var(--fs-xl);
+  --fs-title-md:   var(--fs-lg);
+  --fs-title-sm:   var(--fs-base);
+  --fs-label:      var(--fs-sm);
+  --fs-body-md:    var(--fs-base);
+  --fs-body-sm:    var(--fs-sm);
+  --fs-caption:    var(--fs-xs);
+  --fs-button:     var(--fs-sm);
+  --fs-nav-link:   var(--fs-sm);
+
+  /* Hero clamp (48 → 110px, exact Framer range) */
+  --fs-hero: clamp(2.75rem, 9vw, 6.875rem);
+  --fs-display-xl-resp: var(--fs-hero);
+  --fs-display-lg-resp: clamp(2.25rem, 5vw, 3.75rem);
+  --fs-display-md-resp: clamp(1.5rem, 3vw, 2.25rem);
+
+  /* === Spacing — 4px base === */
+  --space-xxs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-xxl: 48px;
+  --space-section: 80px;
+  --space-hero: 200px;            /* hero top padding — Framer pattern */
+
+  /* Container — 1200px (Framer default) */
+  --container-max: 1200px;
+  --container-wide: 1400px;
+  --container-narrow: 1000px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+
+  /* Frame off — Framer is edge-to-edge */
+  --frame-gutter: 0;
+  --hero-height: 100dvh;
+
+  /* === Border radius (8px is dominant) === */
+  --r-none: 0;
+  --r-sm:  6px;
+  --r-md:  8px;          /* PRIMARY radius — most cards/buttons */
+  --r-lg:  10px;         /* CTA card, slight emphasis */
+  --r-xl:  15px;         /* Section card / large block */
+  --r-2xl: 20px;         /* Hero figure */
+  --r-3xl: 24px;
+  --r-pill: 100px;
+  --r-full: 9999px;
+
+  /* === Effects === */
+  --ease:          cubic-bezier(0.44, 0, 0.56, 1);
+  --easing-out:    var(--ease);
+  --easing-in-out: var(--ease);
+  --duration:      200ms;
+  --duration-fast: 150ms;
+  --duration-slow: 300ms;
+
+  /* Layered hairline shadow — Framer card signature */
+  --shadow-card:
+    0 2px 4px rgba(0, 0, 0, 0.10),
+    0 1px rgba(0, 0, 0, 0.05),
+    0 0 0 1px var(--line-15);
+  --shadow-card-hover:
+    0 8px 16px rgba(0, 0, 0, 0.20),
+    0 1px rgba(0, 0, 0, 0.05),
+    0 0 0 1px var(--line-15);
+
+  /* Action glow */
+  --shadow-glow-action:
+    0 1px 2px rgba(0, 153, 255, 0.20),
+    0 4px 8px rgba(0, 153, 255, 0.20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* === Locale-specific font preferences ===
+ * Sora drives Latin glyphs; for CJK and Arabic locales we promote the
+ * matching Noto family to the front of the stack so script-native glyphs
+ * (and metrics) take priority on all body / display text.
+ * Mono (JetBrains Mono) is always Latin-first regardless of locale. */
+html[data-locale='zh'] {
+  --font-default: 'Sora', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, sans-serif;
+}
+html[data-locale='ja'] {
+  --font-default: 'Sora', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', ui-sans-serif, sans-serif;
+}
+html[data-locale='ko'] {
+  --font-default: 'Sora', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Nanum Gothic', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', ui-sans-serif, sans-serif;
+}
+html[data-locale='ar'] {
+  --font-default: 'Sora', 'Noto Sans Arabic', 'Tahoma', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans Arabic', 'Tahoma', ui-sans-serif, sans-serif;
+}
+
+/* === RTL ergonomics for Arabic ===
+ * Astro components mostly use logical properties; for the few that still
+ * lean on directional values, allow them to flip cleanly. */
+html[dir='rtl'] body {
+  text-align: right;
+}
+html[dir='rtl'] .shell,
+html[dir='rtl'] .site-shell {
+  direction: rtl;
+}
+
+/* ===== Base + utilities (merged from src/styles/global.css) ===== */
+
+/* Tailwind v4 theme bridge */
+@theme {
+  --color-canvas: var(--canvas);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-surface-5: var(--surface-5);
+  --color-surface-6: var(--surface-6);
+
+  --color-line-5: var(--line-5);
+  --color-line-7: var(--line-7);
+  --color-line-10: var(--line-10);
+  --color-line-15: var(--line-15);
+
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-soft: var(--text-soft);
+  --color-text-faint: var(--text-faint);
+
+  --color-action: var(--action);
+  --color-action-deep: var(--action-deep);
+
+  --color-cat-purple: var(--cat-purple);
+  --color-cat-violet: var(--cat-violet);
+  --color-cat-magenta: var(--cat-magenta);
+  --color-cat-orange: var(--cat-orange);
+  --color-cat-yellow: var(--cat-yellow);
+  --color-cat-cyan: var(--cat-cyan);
+  --color-cat-green: var(--cat-green);
+  --color-cat-red: var(--cat-red);
+
+  /* Compatibility aliases */
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-tan: var(--tan);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-card: var(--surface-card);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-body-strong: var(--body-strong);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-on-primary: var(--on-primary);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-primary: var(--primary);
+  --color-primary-active: var(--primary-active);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 15px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+
+  /* Breakpoints — Framer uses 2 */
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+}
+
+/* === Base === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Sora has only a wght axis (no opsz). Removed Inter-specific cvNN/dlig features —
+   * they have no effect on Sora. Slight negative tracking still feels right on Sora display. */
+  letter-spacing: -0.01em;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  /* Sora's continuous wght axis — body sits at 400 */
+  font-size: var(--fs-body-md);
+  line-height: 1.5;
+  background: var(--canvas);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--action);
+  color: #ffffff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.text-link {
+  color: var(--action);
+}
+
+a.text-link:hover {
+  text-decoration: underline;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* === Utilities === */
+
+.shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.shell--wide {
+  max-width: var(--container-wide);
+}
+
+.shell--narrow {
+  max-width: var(--container-narrow);
+}
+
+.hr-line {
+  height: 1px;
+  background: var(--line-10);
+  width: 100%;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100vh;
+  left: var(--space-md);
+  padding: 12px 16px;
+  background: var(--action);
+  color: #fff;
+  font-size: var(--fs-button);
+  font-weight: 500;
+  border-radius: var(--r-md);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+/* Focus ring — soft action halo */
+:focus-visible:not(input):not(textarea):not(select) {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--action-soft);
+  border-radius: var(--r-sm);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px var(--action-soft);
+}
+
+/* === Type primitives === */
+
+/* === Type primitives ===
+ * Variation axes follow framer.com/ai/'s pattern:
+ *   opsz 24 + wght 700 → display
+ *   opsz 24 + wght 600 → large heads
+ *   opsz 18 + wght 520 → buttons / nav-active / lead
+ *   opsz 16 + wght 480 → body default
+ *   opsz 14 + wght 420 → caption
+ * letter-spacing inherits the global -0.01em — overridden tighter on display.
+ */
+
+.type-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-variation-settings: "opsz" 24, "wght" 700;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+}
+
+.type-display-lg {
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-lg-resp);
+  font-variation-settings: "opsz" 24, "wght" 600;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+
+.type-display-md {
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-md-resp);
+  font-variation-settings: "opsz" 24, "wght" 600;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0;
+}
+
+.type-display-sm {
+  font-size: var(--fs-display-sm);
+  font-variation-settings: "opsz" 24, "wght" 600;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0;
+}
+
+.type-title-lg {
+  font-size: var(--fs-title-lg);
+  font-variation-settings: "opsz" 18, "wght" 520;
+  font-weight: 520;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 0;
+}
+
+.type-title-md {
+  font-size: var(--fs-title-md);
+  font-variation-settings: "opsz" 18, "wght" 520;
+  font-weight: 520;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 0;
+}
+
+.type-title-sm {
+  font-size: var(--fs-title-sm);
+  font-variation-settings: "opsz" 16, "wght" 520;
+  font-weight: 520;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 0;
+}
+
+.type-body-md {
+  font-size: var(--fs-body-md);
+  font-variation-settings: "opsz" 16, "wght" 480;
+  font-weight: 480;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.type-body-sm {
+  font-size: var(--fs-body-sm);
+  font-variation-settings: "opsz" 16, "wght" 460;
+  font-weight: 460;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.type-caption {
+  font-size: var(--fs-caption);
+  font-variation-settings: "opsz" 14, "wght" 420;
+  font-weight: 420;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
+/* "Eyebrow" / pill label — Framer uses sentence case 12-14px, not UPPERCASE-tracked */
+.type-label {
+  font-size: var(--fs-sm);
+  font-variation-settings: "opsz" 16, "wght" 480;
+  font-weight: 480;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.type-label--action {
+  color: var(--action);
+}
+
+.type-label--soft {
+  color: var(--text-soft);
+}
+
+/* === Reveal — Framer-style fade-in on scroll =================================
+ * Two patterns:
+ *   • `[data-reveal]` — single element, fades 0→1 + translates 32px→0 on enter.
+ *   • `[data-reveal-stagger]` — container; its direct children stagger in,
+ *     each child delayed by `--reveal-step` × index.
+ * Both use a 700ms cubic-bezier(0.22, 0.61, 0.36, 1) ease-out — matches
+ * Framer's marketing pages — and unlock once the parent gets `.is-in`. */
+
+/* Base hidden + transition state — always applied so the transition runs
+ * when `is-in` flips. Specificity is balanced: the `.is-in` rule below
+ * overrides the opacity/transform but the transition stays in scope. */
+.reveal,
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in,
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Section-level fade — opacity only (no Y translate) so the child
+ * stagger below does the visible "lift" without compounding.
+ * Applies to top-level <section> AND <article> (the article detail
+ * pages use <article class="post"> as their root).
+ *
+ * Timing tightened to match animate-ui.com cadence: each block snaps
+ * in over ~450ms, with small (~70ms) gaps between blocks so the eye
+ * reads them as a quick block-by-block cascade rather than a single
+ * blurred fade. */
+.site-main>section:not([data-reveal-skip]),
+.site-main>article:not([data-reveal-skip]) {
+  opacity: 0;
+  transition: opacity 350ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity;
+}
+
+.site-main>section.is-in,
+.site-main>article.is-in {
+  opacity: 1;
+}
+
+/* Auto-stagger every direct child of a non-hero section as soon as the
+ * section gets `is-in`. JS assigns `--reveal-i` (0..N) to each child so
+ * the transition-delay walks in sequence. */
+.site-main>section:not([data-reveal-skip])>*,
+.site-main>article:not([data-reveal-skip])>* {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 450ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--reveal-step, 70ms) * var(--reveal-i, 0));
+  will-change: opacity, transform;
+}
+
+.site-main>section.is-in>*,
+.site-main>article.is-in>* {
+  opacity: 1;
+  transform: none;
+}
+
+/* Nested stagger one level deeper (the `.shell` container pattern most
+ * sections use). Each shell child reveals ~50ms after the previous so
+ * the rhythm stays tight. */
+.site-main>section.is-in>.shell>*,
+.site-main>section.is-in>.shell--wide>*,
+.site-main>article.is-in>.shell>*,
+.site-main>article.is-in>.shell--wide>* {
+  --reveal-step: 60ms;
+  animation: reveal-fade-up 450ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(80ms + 50ms * var(--reveal-i, 0));
+}
+
+/* Fourth-level cascade — direct children of any shell-level block.
+ * Catches form fields, info-column blocks, intro paragraphs, etc. */
+.site-main>section.is-in>.shell>*>*,
+.site-main>section.is-in>.shell--wide>*>*,
+.site-main>article.is-in>.shell>*>*,
+.site-main>article.is-in>.shell--wide>*>* {
+  animation: reveal-fade-up 400ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(180ms + 35ms * var(--reveal-i, 0));
+}
+
+/* === Smooth image reveal ====================================================
+ * Always-visible images inside a revealing section/article scale gently
+ * from 1.05 → 1 over 900ms, kicking off slightly after the section
+ * cascade has begun (200ms delay). Combined with the parent's opacity
+ * fade-in this gives photos a "settling" entrance instead of a hard pop.
+ *
+ * Hover-managed images (`*__photo` classes — cat-card__photo,
+ * model-card__photo, rel-card__photo, cat-hero__photo, hero__photo)
+ * are excluded because they own their own scale/opacity choreography
+ * tied to hover state. */
+.site-main>section:not([data-reveal-skip]) img:not([class*='__photo']),
+.site-main>section:not([data-reveal-skip]) picture:not([class*='__photo']),
+.site-main>article:not([data-reveal-skip]) img {
+  transform: scale(1.05);
+  transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: 200ms;
+  transform-origin: center center;
+}
+
+.site-main>section.is-in img:not([class*='__photo']),
+.site-main>section.is-in picture:not([class*='__photo']),
+.site-main>article.is-in img {
+  transform: scale(1);
+}
+
+@keyframes reveal-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Staggered container: direct children fade up with progressive delays. */
+[data-reveal-stagger]>* {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--reveal-step, 80ms) * var(--reveal-i, 0));
+  will-change: opacity, transform;
+}
+
+[data-reveal-stagger].is-in>* {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .reveal,
+  [data-reveal],
+  [data-reveal-stagger]>*,
+  .site-main>section,
+  .site-main>section>*,
+  .site-main>section>.shell>*,
+  .site-main>section>.shell--wide>*,
+  .site-main>article,
+  .site-main>article>*,
+  .site-main>article>.shell>*,
+  .site-main>article>.shell--wide>* {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  [data-animate],
+  [data-animate-load] {
+    opacity: 1 !important;
+  }
+}
+
+/* === Intro lockdown ==========================================================
+ * While `<html data-intro-active>` is set (during the IntroLogo fly),
+ * forcefully hide the whole header AND every top-level section/article.
+ * The IntroLogo's script removes the flag partway through the fly; the
+ * header + first content sections then reveal in sync — no gap, no
+ * idle moment between the logo arriving and the page coming alive. */
+.site-header {
+  transition: opacity 980ms ease-out;
+}
+
+html[data-intro-active] .site-header {
+  opacity: 0;
+  pointer-events: none;
+  /* don't capture hover/clicks while hidden */
+}
+
+/* Brand badge entrance — runs only on homepages where IntroLogo tags
+ * the badge with `is-intro-revealed` once the cascade kicks off. The
+ * header itself fades in via the transition above; the badge gets its
+ * own slightly longer fade + scale-up on top so it reads as a
+ * deliberate "logo lands" moment instead of just inheriting the header
+ * fade. Inner pages never receive the class, so the badge is visible
+ * instantly there. */
+.site-header .brand__badge.is-intro-revealed {
+  animation: brand-badge-in 2100ms ease-out both;
+  animation-delay: 220ms;
+}
+@keyframes brand-badge-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand__badge.is-intro-revealed {
+    animation: none;
+  }
+}
+
+html[data-intro-active] .site-main>section,
+html[data-intro-active] .site-main>article {
+  opacity: 0 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+html[data-intro-active] .site-main>section>*,
+html[data-intro-active] .site-main>article>*,
+html[data-intro-active] .site-main>section>.shell>*,
+html[data-intro-active] .site-main>section>.shell--wide>*,
+html[data-intro-active] .site-main>article>.shell>*,
+html[data-intro-active] .site-main>article>.shell--wide>* {
+  animation: none !important;
+}
+
+/* StickyWA also stays hidden during intro so the green pill doesn't
+ * peek out alongside the flying brand. */
+html[data-intro-active] .sticky-wa {
+  opacity: 0;
+  transition: opacity 420ms ease-out;
+  pointer-events: none;
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="marquee"] {
+    animation: none !important;
+  }
+}
+
+/* Card hover lift — subtle, Framer style (2-4px max) */
+.card-hover {
+  transition: transform var(--duration-slow) var(--ease);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+}
+
+/* Print */
+@media print {
+
+  .site-header,
+  .site-footer,
+  .mobile-menu,
+  .skip-link,
+  .btn,
+  [data-form] {
+    display: none;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* === Universal rounded-image rule ============================================
+ * Every photo / cover container on every page gets a consistent radius +
+ * `overflow: hidden` so the image inside is clipped to rounded corners.
+ * Component-level styles set the actual aspect-ratio and background; this
+ * rule only applies the radius. */
+.hero__figure,
+.cat-card__plate,
+.model-card__plate,
+.cat-hero__visual,
+.cat-gallery__item,
+.rel-card__plate,
+.feat__plate,
+.ab-hero__visual,
+.ct-info__map,
+.post__cover,
+.client-tile__plate {
+  border-radius: var(--r-md, 12px);
+  overflow: hidden;
+  position: relative;
+  /* anchor for the ::after shade */
+  isolation: isolate;
+  /* keep the shade pseudo-element local to this stacking context */
+}
+
+/* === Universal bottom shade ("Shade" — Framer-style fade to black) ============
+ * Mirrors Framer's `data-framer-name="Shade"` overlay: a 1px-thin gradient
+ * over the bottom ~45% of every image container, transparent at the top
+ * fading to a soft black at the very bottom. Sits between the image
+ * (z-index 2) and any caption / number / badge (z-index 3) so labels
+ * stay legible on top of the darker bottom edge while the image itself
+ * stays untouched in the upper portion. Pointer-events disabled so the
+ * shade never intercepts clicks/hovers. */
+/* `.feat__plate` is intentionally excluded — it ships its own
+ * full-plate scrim from the artikel index because the badge sits
+ * over a brighter region than the bottom-only fade can handle. */
+/* Hero-figure tags need to clear the shade below. Other badge classes
+ * are kept at z-4 too for consistency in case the shade is ever re-
+ * extended; they were elevated when the shade applied to all images. */
+.hero__figure-tags,
+.cat-card__num,
+.cat-card__tag,
+.model-card__tag,
+.model-card__hint,
+.rel-card__num {
+  z-index: 4 !important;
+}
+
+/* Shade limited to the homepage hero figure only — the single
+ * marketing-scale (1920 × 1080) image. Smaller card / gallery /
+ * thumbnail images don't get it because the dark fade washes out
+ * the photo content at small sizes. */
+.hero__figure::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  right: -2px;
+  height: 300px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: linear-gradient(rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 3;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+/* Larger radius on the homepage hero figure — primary visual on every locale. */
+.hero__figure {
+  border-radius: var(--r-2xl, 20px);
+}
+
+/* Article body images — round inline content images so MDX figures pick up
+ * the same rounding without per-post styling. */
+.post__body img,
+.post__body figure img {
+  border-radius: var(--r-md, 12px);
+}
+
+/* Map iframe — apply radius to the iframe itself so cross-origin frames
+ * still render with rounded corners. */
+.ct-info__map iframe {
+  border-radius: var(--r-md, 12px);
+}
