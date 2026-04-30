@@ -1,0 +1,145 @@
+.rail { background: var(--canvas); padding-block: var(--space-section); overflow: hidden; }
+.railIntro {
+  max-width: 720px;
+  margin: 0 auto var(--space-xxl);
+  text-align: center;
+  display: grid; gap: 16px;
+}
+.railTitle {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-display-lg-resp);
+  font-variation-settings: "opsz" 24, "wght" 600;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text);
+}
+.railLead { color: var(--text-muted); font-weight: 400; line-height: 1.55; margin: 0; }
+
+.railViewport {
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding-inline: var(--gutter);
+  padding-bottom: 16px;
+}
+.railViewport::-webkit-scrollbar { display: none; }
+
+.railTrack {
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: clamp(280px, 26vw, 320px);
+  gap: 16px;
+}
+
+.catCardLink { display: block; height: 100%; scroll-snap-align: start; }
+.catCard {
+  background: var(--surface-2);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+  display: flex; flex-direction: column;
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.catCardLink:hover .catCard { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); }
+
+.catCardPlate {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  background: var(--surface-3);
+  overflow: hidden; isolation: isolate;
+}
+.catCardBp {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  padding: 16px;
+  transition: opacity 0.3s var(--ease);
+  z-index: 1;
+}
+.catCardBp :global(.bp-grid line) { stroke: rgba(255,255,255,0.05); }
+.catCardBp :global(.bp-subject :is(path, line, polyline, circle, rect)) { stroke: rgba(255,255,255,0.85); }
+.catCardBp :global(.bp-text) { fill: rgba(255,255,255,0.55); }
+
+.catCardPhoto {
+  position: absolute !important; inset: 0;
+  width: 100% !important; height: 100% !important;
+  object-fit: cover;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  z-index: 2;
+}
+.catCardLink:hover .catCardPhoto { opacity: 1; transform: scale(1); }
+.catCardLink:hover .catCardBp { opacity: 0.18; }
+
+.catCardTag {
+  position: absolute; top: 12px; left: 12px; z-index: 3;
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 530;
+  backdrop-filter: blur(8px);
+}
+.tag--cat-cyan    { background: rgba(34, 221, 221, 0.15); color: var(--cat-cyan); }
+.tag--cat-purple  { background: rgba(102, 0, 255, 0.20);  color: #b78aff; }
+.tag--cat-violet  { background: rgba(153, 0, 255, 0.20);  color: #c97aff; }
+.tag--cat-orange  { background: rgba(253, 119, 2, 0.15);  color: var(--cat-orange); }
+.tag--cat-yellow  { background: rgba(255, 187, 0, 0.15);  color: var(--cat-yellow); }
+.tag--cat-green   { background: rgba(76, 217, 99, 0.15);  color: var(--cat-green); }
+.tag--cat-magenta { background: rgba(255, 0, 102, 0.18);  color: var(--cat-magenta); }
+.tag--cat-red     { background: rgba(255, 0, 34, 0.18);   color: #ff6b7a; }
+
+.catCardBody { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.catCardNum { font-family: var(--font-mono); font-size: 11px; color: var(--text-soft); }
+.catCardH {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-variation-settings: "opsz" 24, "wght" 600;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text); margin: 0;
+}
+.catCardBlurb { color: var(--text-muted); font-weight: 400; line-height: 1.5; font-size: 14px; margin: 0; }
+.catCardCta {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 530;
+  color: var(--action);
+  display: inline-flex; gap: 4px;
+  transition: gap 0.25s var(--ease);
+}
+.catCardLink:hover .catCardCta { gap: 8px; }
+
+.railControls {
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 24px;
+  margin-top: 24px;
+}
+.railHint { font-size: 12px; color: var(--text-soft); white-space: nowrap; }
+.railProgress { height: 2px; background: var(--line-10); border-radius: 999px; position: relative; overflow: hidden; }
+.railProgressBar {
+  display: block; height: 100%; width: 100%;
+  background: var(--text);
+  transform-origin: left; transform: scaleX(0.12);
+  transition: transform var(--duration) var(--ease);
+}
+.railNav { display: inline-flex; gap: 4px; }
+.railBtn {
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-15);
+  background: var(--surface-2);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 16px; line-height: 1;
+  transition: all var(--duration) var(--ease);
+}
+.railBtn:hover { background: var(--surface-3); border-color: var(--line-25); }
+.railBtn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+@media (max-width: 900px) {
+  .railControls { grid-template-columns: 1fr auto; }
+  .railProgress { display: none; }
+}
