@@ -14,7 +14,7 @@
  */
 
 import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/i18n/routing';
 import { prefersReducedMotion } from '@/lib/reduced-motion';
 import styles from './IntroLogo.module.css';
 
@@ -36,7 +36,13 @@ const CASCADE_OFFSET_INTO_FLY = FLY - 325; // = 775 (325 ms before landing)
  * final 250 ms of flight and is fully on by 75 ms before touchdown. */
 const HEADER_FADE_MS = 250;
 
-const HOME_PATH_RE = /^\/(en|zh|ja|ko|ar)?\/?$/;
+/* `usePathname` from `@/i18n/routing` returns the locale-stripped path
+ * (`/`, `/about`, `/services/...`), so any homepage variant — `/`, `/en`,
+ * `/zh`, etc. — collapses to `/` here. The earlier dependency on
+ * `next/navigation`'s `usePathname` returned the locale-prefixed form on
+ * production (`/id`, `/en/`, …), which broke the homepage check in
+ * production-only and prevented SSR of the intro element. */
+const HOME_PATH_RE = /^\/?$/;
 
 export function IntroLogo() {
   const introRef = useRef<HTMLDivElement>(null);
