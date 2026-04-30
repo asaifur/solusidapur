@@ -1,0 +1,342 @@
+/**
+ * Service detail page — renders a single Payload `services` document.
+ * Server Component. Supports all 6 locales × all service slugs = 66 static pages.
+ */
+import { notFound } from 'next/navigation';
+import { setRequestLocale, getTranslations } from 'next-intl/server';
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { RichText } from '@payloadcms/richtext-lexical/react';
+import { getPayloadInstance } from '@/lib/payload';
+import { CtaBlock } from '@/components/sections/CtaBlock';
+import { Blueprint } from '@/components/ui/Blueprint';
+import { Button } from '@/components/ui/Button';
+import { buildWA, waMessages } from '@/lib/wa';
+import styles from './serviceDetail.module.css';
+
+// ── Static params ──────────────────────────────────────────────────────────
+
+export async function generateStaticParams(): Promise<{ locale: string; slug: string }[]> {
+  const payload = await getPayloadInstance();
+  const locales = ['id', 'en', 'zh', 'ja', 'ko', 'ar'] as const;
+  const out: { locale: string; slug: string }[] = [];
+
+  for (const locale of locales) {
+    const result = await payload.find({
+      collection: 'services',
+      locale: locale as any,
+      limit: 100,
+      draft: false,
+    });
+    for (const doc of result.docs) {
+      if (doc.slug) {
+        out.push({ locale, slug: doc.slug });
+      }
+    }
+  }
+
+  return out;
+}
+
+// ── Metadata ───────────────────────────────────────────────────────────────
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const payload = await getPayloadInstance();
+
+  const result = await payload.find({
+    collection: 'services',
+    locale: locale as any,
+    where: { slug: { equals: slug } },
+    limit: 1,
+    draft: false,
+  });
+
+  const doc = result.docs[0] as any;
+  if (!doc) return {};
+
+  return {
+    title: doc.seoTitle ?? `${doc.title} — Solusi Dapur Restoran`,
+    description: doc.seoDescription ?? doc.blurb ?? '',
+  };
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+
+function getImageUrl(field: unknown): string | undefined {
+  if (field && typeof field === 'object' && 'url' in (field as object)) {
+    return (field as { url?: string | null }).url ?? undefined;
+  }
+  return undefined;
+}
+
+function serviceHref(locale: string, slug: string): string {
+  return locale !== 'id' ? `/${locale}/services/${slug}/` : `/services/${slug}/`;
+}
+
+// ── Page ───────────────────────────────────────────────────────────────────
+
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+
+  const t = await getTranslations({ locale, namespace: 'serviceDetail' });
+
+  const payload = await getPayloadInstance();
+
+  // Fetch the main service doc
+  const result = await payload.find({
+    collection: 'services',
+    locale: locale as any,
+    where: { slug: { equals: slug } },
+    limit: 1,
+    draft: false,
+  });
+
+  const doc = result.docs[0] as any;
+  if (!doc) notFound();
+
+  // Build WhatsApp link
+  const waTitle: string = doc.title ?? slug;
+  const waCategory: string = doc.category ?? 'pillar';
+  const waMsg =
+    waCategory === 'pillar'
+      ? waMessages.pillar(waTitle)
+      : waMessages.category(waTitle);
+  const waHref = buildWA(waMsg);
+
+  // Fetch related services (same category, excluding current)
+  const relatedResult = await payload.find({
+    collection: 'services',
+    locale: locale as any,
+    where: {
+      and: [
+        { category: { equals: doc.category } },
+        { slug: { not_equals: slug } },
+      ],
+    },
+    sort: 'order',
+    limit: 3,
+    draft: false,
+  });
+  const related = relatedResult.docs as any[];
+
+  // Specs array
+  const specs: Array<{ k: string; v: string }> = doc.specs ?? [];
+
+  // Items array — Payload stores as array of { item: string }
+  const items: string[] = (doc.items ?? []).map((row: any) =>
+    typeof row === 'string' ? row : (row.item ?? ''),
+  );
+
+  // Gallery array — Payload stores as array of { image: MediaDoc, caption: string }
+  const gallery: Array<{ url: string; alt: string }> = (doc.gallery ?? [])
+    .map((row: any) => {
+      const url = getImageUrl(row?.image);
+      return url ? { url, alt: row?.caption ?? doc.title ?? slug } : null;
+    })
+    .filter(Boolean) as Array<{ url: string; alt: string }>;
+
+  // Hero image
+  const heroSrc = getImageUrl(doc.heroImage);
+
+  // Category label for the is-pillar flag
+  const isPillar = doc.category === 'pillar';
+
+  const allServicesHref = locale !== 'id' ? `/${locale}/services/` : '/services/';
+
+  return (
+    <>
+      {/* ── Hero ─────────────────────────────────────────────────────── */}
+      <section className={styles.hero}>
+        <div className={`shell ${styles.heroShell}`}>
+          <div className={styles.heroCopy}>
+            <span className={styles.sectionNum}>{doc.eyebrow ?? (isPillar ? 'Pillar' : 'Kategori')}</span>
+            <h1 className={styles.heroTitle}>{doc.title}</h1>
+            {doc.blurb && <p className={styles.heroBlurb}>{doc.blurb}</p>}
+            {doc.description && <p className={styles.heroDesc}>{doc.description}</p>}
+            <div className={styles.heroCtas}>
+              <Button href={waHref} variant="primary" size="lg" external>
+                {t('btnAsk')} {doc.title}
+              </Button>
+              <Button href={allServicesHref} variant="secondary" size="lg">
+                {t('btnAllServices')}
+              </Button>
+            </div>
+          </div>
+          <div className={styles.heroVisual}>
+            <div className={styles.heroBp}>
+              <Blueprint
+                kind={(doc.blueprintKey ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind']}
+                ariaLabel={doc.title ?? slug}
+              />
+            </div>
+            {heroSrc && (
+              <Image
+                className={styles.heroPhoto}
+                src={heroSrc}
+                alt={doc.title ?? slug}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
+                priority
+              />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Specs ────────────────────────────────────────────────────── */}
+      {specs.length > 0 && (
+        <section className={styles.spec}>
+          <div className="shell">
+            <span className={styles.sectionNum}>{t('specNum')}</span>
+            <h2 className={styles.sectionH2}>{t('specH2')}</h2>
+            <dl className={styles.specGrid}>
+              {specs.map((s, i) => (
+                <div key={i} className={styles.specCell}>
+                  <dt>{s.k}</dt>
+                  <dd>{s.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {/* ── Gallery ──────────────────────────────────────────────────── */}
+      {gallery.length > 0 && (
+        <section className={styles.gallery}>
+          <div className="shell">
+            <span className={styles.sectionNum}>{t('galleryNum')}</span>
+            <h2 className={styles.sectionH2}>{t('galleryH2')}</h2>
+            <p className={styles.galleryLead}>{t('galleryLead')}</p>
+            <div
+              className={[
+                styles.galleryGrid,
+                gallery.length === 2 ? styles.galleryGrid2 : '',
+                gallery.length === 3 ? styles.galleryGrid3 : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              {gallery.map((img, i) => (
+                <figure key={i} className={styles.galleryItem}>
+                  <Image
+                    src={img.url}
+                    alt={`${img.alt} — ${t('gallerySampleAlt')}`}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    loading="lazy"
+                    style={{ objectFit: 'cover' }}
+                  />
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Items ────────────────────────────────────────────────────── */}
+      {items.length > 0 && (
+        <section className={styles.items}>
+          <div className="shell">
+            <span className={styles.sectionNum}>{t('itemsNum')}</span>
+            <h2 className={styles.sectionH2}>{t('itemsH2')}</h2>
+            <ul className={styles.itemsList}>
+              {items.map((it, i) => (
+                <li key={i}>
+                  <span className={styles.itemsNum}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={styles.itemsName}>{it}</span>
+                  <a
+                    className={styles.itemsCta}
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t('itemsAsk')} ›
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* ── Lexical body ─────────────────────────────────────────────── */}
+      {doc.body && (
+        <section className={styles.body}>
+          <div className="shell">
+            <span className={styles.sectionNum}>{t('bodyNum')}</span>
+            <div className={styles.bodyContent}>
+              <RichText data={doc.body as any} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Related ──────────────────────────────────────────────────── */}
+      {related.length > 0 && (
+        <section className={styles.related}>
+          <div className="shell">
+            <span className={styles.sectionNum}>{t('relatedNum')}</span>
+            <h2 className={styles.sectionH2}>
+              {isPillar ? t('relatedH2Pillar') : t('relatedH2Cat')}
+            </h2>
+            <div className={styles.relatedGrid}>
+              {related.map((r: any) => {
+                const rSlug: string = r.slug ?? '';
+                const rSrc = getImageUrl(r.heroImage);
+                const rBp = (r.blueprintKey ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind'];
+                const rHref = serviceHref(locale, rSlug);
+                return (
+                  <Link key={rSlug} className={styles.relCard} href={rHref}>
+                    <div className={styles.relCardPlate}>
+                      <div className={styles.relCardBp}>
+                        <Blueprint kind={rBp} showFrame={false} />
+                      </div>
+                      {rSrc && (
+                        <Image
+                          className={styles.relCardPhoto}
+                          src={rSrc}
+                          alt={r.title ?? rSlug}
+                          fill
+                          sizes="(max-width: 1024px) 50vw, 25vw"
+                          loading="lazy"
+                        />
+                      )}
+                      <span className={styles.relCardNum}>
+                        {r.eyebrow ?? `0${r.order ?? 1}`}
+                      </span>
+                    </div>
+                    <div className={styles.relCardBody}>
+                      <h3 className={styles.relCardH}>{r.title}</h3>
+                      <p className={styles.relCardBlurb}>{r.blurb}</p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── CTA ──────────────────────────────────────────────────────── */}
+      <CtaBlock
+        variant="compact"
+        num={t('ctaNum')}
+        eyebrow={`${t('ctaEyebrowPrefix')} ${doc.title}`}
+        title={t('ctaTitle')}
+        body={t('ctaBody')}
+      />
+    </>
+  );
+}
