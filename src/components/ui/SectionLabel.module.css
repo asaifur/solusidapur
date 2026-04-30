@@ -1,0 +1,30 @@
+.sectionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  line-height: 1;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.sectionLabel__num,
+.sectionLabel__label {
+  color: inherit;
+}
+.sectionLabel__sub {
+  color: var(--muted);
+}
+.sectionLabel__sep {
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.sectionLabelOnDark {
+  color: var(--on-dark);
+}
+.sectionLabelOnDark .sectionLabel__sub {
+  color: var(--on-dark-soft);
+}

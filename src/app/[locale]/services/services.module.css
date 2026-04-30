@@ -1,0 +1,303 @@
+/* ── Services index page ──────────────────────────────────────────────────── */
+
+/* Shared label */
+.sectionNum {
+  display: inline-block;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: var(--space-md);
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────────── */
+.hero {
+  padding-block: var(--space-section);
+  background: var(--canvas);
+}
+
+.heroTitle {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--fs-display-xl-resp);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.heroLead {
+  color: var(--body-strong);
+  font-weight: 300;
+  line-height: 1.55;
+  max-width: 60ch;
+  font-size: var(--fs-title-md);
+  margin: 0;
+}
+
+/* ── Pillars ───────────────────────────────────────────────────────────────── */
+.pillars {
+  padding-block: var(--space-section);
+  background: var(--surface-soft);
+  border-block: 1px solid var(--hairline);
+}
+
+.sectionH2 {
+  margin: 0 0 var(--space-xl);
+  font-size: var(--fs-display-lg-resp);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.sectionLead {
+  color: var(--body);
+  font-weight: 300;
+  line-height: 1.55;
+  max-width: 60ch;
+  margin: -16px 0 var(--space-xl);
+}
+
+/* Pillar 3-up grid — blueprint→photo crossfade */
+.pillarGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.modelCard {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.modelCardPlate {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--canvas);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--hairline);
+}
+
+.modelCardBp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  transition: opacity var(--duration-slow) var(--easing-out);
+  z-index: 1;
+}
+
+.modelCardPhoto {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-slow) var(--easing-out),
+    transform var(--duration-slow) var(--easing-out);
+  z-index: 2;
+}
+
+.modelCard:hover .modelCardPhoto {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modelCard:hover .modelCardBp {
+  opacity: 0.18;
+}
+
+.modelCardHint {
+  position: absolute;
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 3;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--canvas);
+  padding: 4px 8px;
+  transition: opacity var(--duration) var(--easing-out);
+}
+
+.modelCard:hover .modelCardHint {
+  opacity: 0;
+}
+
+.modelCardBody {
+  padding: var(--space-lg) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.modelCardH {
+  font-size: var(--fs-title-md);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.modelCardDesc {
+  color: var(--body);
+  font-weight: 300;
+  line-height: 1.55;
+  font-size: var(--fs-body-sm);
+  margin: 0;
+}
+
+.modelCardCta {
+  margin-top: var(--space-sm);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: inline-flex;
+  gap: 6px;
+}
+
+.modelCard:hover .modelCardCta {
+  color: var(--primary);
+}
+
+/* ── Categories ────────────────────────────────────────────────────────────── */
+.cats {
+  padding-block: var(--space-section);
+  background: var(--canvas);
+}
+
+/* Category 4-up grid — blueprint→photo crossfade */
+.catGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.catCard {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.catCardPlate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-card);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.catCardBp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  transition: opacity var(--duration-slow) var(--easing-out);
+  z-index: 1;
+}
+
+.catCardPhoto {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-slow) var(--easing-out),
+    transform var(--duration-slow) var(--easing-out);
+  z-index: 2;
+}
+
+.catCard:hover .catCardPhoto {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.catCard:hover .catCardBp {
+  opacity: 0.18;
+}
+
+.catCardNum {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  z-index: 3;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--canvas);
+  padding: 4px 8px;
+}
+
+.catCardBody {
+  padding: var(--space-md) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.catCardH {
+  font-size: var(--fs-title-sm);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.catCardBlurb {
+  color: var(--body);
+  font-weight: 300;
+  line-height: 1.55;
+  font-size: var(--fs-body-sm);
+  margin: 0;
+}
+
+.catCardCta {
+  margin-top: var(--space-xs);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: inline-flex;
+  gap: 6px;
+}
+
+.catCard:hover .catCardCta {
+  color: var(--primary);
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .pillarGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .catGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .pillarGrid {
+    grid-template-columns: 1fr;
+  }
+  .catGrid {
+    grid-template-columns: 1fr;
+  }
+}

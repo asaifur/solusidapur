@@ -1,10 +1,8 @@
-import site from '../content/site.json' with { type: 'json' };
-
 /**
  * Build a WhatsApp deeplink with a prefilled message.
  * Uses the international wa.me format which works across mobile + desktop.
  */
-export function buildWA(message?: string, phone: string = site.whatsappRaw): string {
+export function buildWA(message?: string, phone: string = '6281239602788'): string {
   const base = `https://wa.me/${phone}`;
   if (!message) return base;
   return `${base}?text=${encodeURIComponent(message)}`;

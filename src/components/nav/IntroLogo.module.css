@@ -1,0 +1,83 @@
+/*
+ * The intro brand sits at top-left in fixed positioning — it's a
+ * pixel-for-pixel clone of the header brand's resting state.
+ * JS sets `top` / `left` to match the real header brand at runtime.
+ * We start with `visibility: hidden` so there's no flash of a pre-FLIP
+ * brand at the wrong position — JS reveals it once the start transform
+ * is in place.
+ */
+.introBrand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 0; /* wordmark only during fly — badge hidden */
+  color: var(--text);
+  pointer-events: none;
+  visibility: hidden;
+  transform-origin: center center;
+  will-change: transform;
+  --intro-target-y: 0.5;
+}
+
+/* Phase 1 — `isArmed`: start transform applied, brand fades in. */
+.isArmed {
+  visibility: visible;
+  opacity: 0;
+  transform:
+    translate3d(var(--intro-dx, 0), var(--intro-dy, 0), 0)
+    scale(var(--intro-scale-start, 2.4));
+  animation: introBrandPopIn 380ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes introBrandPopIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Phase 2 — `isFlying`: fly back to header position. */
+.isFlying {
+  animation: none;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Phase 3 — animation complete, remove from layout. */
+.isDone {
+  display: none;
+}
+
+/* Badge is hidden during the fly — only the wordmark travels. */
+.introBrandBadge {
+  display: none;
+}
+
+.introBrandWordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.introBrandName {
+  font-size: 14px;
+  font-weight: 530;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* Mobile: smaller scale + raised vertical landing target */
+@media (max-width: 600px) {
+  .introBrand {
+    --intro-scale-start: 1.6;
+    --intro-target-y: 0.38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introBrand {
+    display: none !important;
+  }
+}
