@@ -9,7 +9,12 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "fetch-assets": "node scripts/fetch-assets.mjs"
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "payload": "node --env-file=.env.local node_modules/payload/bin.js",
+    "generate:types": "node --env-file=.env.local node_modules/payload/bin.js generate:types"
+  },
+  "engines": {
+    "node": ">=20.18.1"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.84.1",
@@ -30,8 +35,5 @@
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.2.4",
     "typescript": "^5.7.2"
-  },
-  "engines": {
-    "node": ">=20.11.0"
   }
 }
