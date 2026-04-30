@@ -22,7 +22,6 @@
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": [
     "node_modules",
-    "src/components/**/*.astro",
     "src/content",
     "src/lib/boot.ts",
     "src/lib/i18n.ts",
