@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于",
+    "services": "服务",
+    "articles": "文章",
+    "contact": "联系"
+  },
+  "header": {
+    "cta": "联系我们",
+    "menuOpen": "打开菜单",
+    "menuClose": "关闭菜单"
+  },
+  "languageSwitch": {
+    "switchTo": "切换语言",
+    "id": "ID",
+    "en": "EN",
+    "zh": "中",
+    "ja": "日",
+    "ko": "한",
+    "ar": "ع"
+  },
+  "footer": {
+    "tagline": "不锈钢厨房制造。商用管道与燃气。自 2016 年。",
+    "cta": "通过 WhatsApp 询问",
+    "colServices": "服务",
+    "colCompany": "公司",
+    "colContact": "联系",
+    "colSocial": "社交",
+    "about": "关于我们",
+    "allServices": "全部服务",
+    "articles": "文章",
+    "contact": "联系",
+    "rights": "© {year} CV. Solusi Dapur Restoran. 保留所有权利。",
+    "crafted": "工坊位于印尼德波克"
+  },
+  "common": {
+    "learnMore": "了解更多",
+    "whatsappLabel": "通过 WhatsApp 联系",
+    "skipToContent": "跳到主要内容",
+    "railPrev": "上一个",
+    "railNext": "下一个",
+    "railHint": "滑动 · 拖拽 · 鼠标滚轮",
+    "contactPhone": "电话",
+    "contactWorkshop": "工坊",
+    "contactHours": "工作时间",
+    "contactHoursValue": "周一–周六, 08:00–17:00（雅加达时间 · UTC+7)",
+    "contactEmail": "邮箱",
+    "contactWhatsApp": "通过 WhatsApp 询问",
+    "gradesRecommended": "推荐",
+    "gradeRowCr": "铬 · Cr",
+    "gradeRowNi": "镍 · Ni",
+    "gradeRowMo": "钼 · Mo",
+    "gradeRowFinish": "表面处理",
+    "gradeRowUse": "应用场景",
+    "gradeFoot": "不确定该选哪个等级?发送需求 — 我们按部件推荐等级。",
+    "grade201Label": "经济型",
+    "grade304Label": "行业标准",
+    "grade316Label": "海洋级",
+    "statsSinceLabel": "成立",
+    "statsLocationLabel": "地点",
+    "statsStandardLabel": "标准"
+  },
+  "article": {
+    "label": "文章",
+    "author": "作者",
+    "date": "日期",
+    "tags": "标签"
+  },
+  "notFound": {
+    "title": "404 — 找不到页面 | Solusi Dapur Restoran",
+    "description": "您要查找的页面未找到。"
+  }
+}

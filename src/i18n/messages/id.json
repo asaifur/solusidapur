@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "articles": "Artikel",
+    "contact": "Kontak"
+  },
+  "header": {
+    "cta": "Tanya Kami",
+    "menuOpen": "Buka menu",
+    "menuClose": "Tutup menu"
+  },
+  "languageSwitch": {
+    "switchTo": "Ubah bahasa",
+    "id": "ID",
+    "en": "EN",
+    "zh": "中",
+    "ja": "日",
+    "ko": "한",
+    "ar": "ع"
+  },
+  "footer": {
+    "tagline": "Fabrikasi dapur stainless. Ducting & gas komersil. Sejak 2016.",
+    "cta": "Tanya via WhatsApp",
+    "colServices": "Layanan",
+    "colCompany": "Perusahaan",
+    "colContact": "Kontak",
+    "colSocial": "Sosial",
+    "about": "Tentang Kami",
+    "allServices": "Semua Layanan",
+    "articles": "Artikel",
+    "contact": "Kontak",
+    "rights": "© {year} CV. Solusi Dapur Restoran. Semua hak dilindungi.",
+    "crafted": "Crafted in Depok · ID"
+  },
+  "common": {
+    "learnMore": "Pelajari",
+    "whatsappLabel": "Hubungi via WhatsApp",
+    "skipToContent": "Lewati ke konten",
+    "railPrev": "Sebelumnya",
+    "railNext": "Berikutnya",
+    "railHint": "Geser · drag · roda mouse",
+    "contactPhone": "Telepon",
+    "contactWorkshop": "Workshop",
+    "contactHours": "Jam",
+    "contactHoursValue": "Senin–Sabtu, 08.00–17.00 WIB (UTC+7)",
+    "contactEmail": "Email",
+    "contactWhatsApp": "Tanya via WhatsApp",
+    "gradesRecommended": "Recommended",
+    "gradeRowCr": "Chromium · Cr",
+    "gradeRowNi": "Nickel · Ni",
+    "gradeRowMo": "Molybdenum · Mo",
+    "gradeRowFinish": "Finish",
+    "gradeRowUse": "Use case",
+    "gradeFoot": "Tidak yakin grade mana yang sesuai? Kirim brief — kami sarankan grade per komponen.",
+    "grade201Label": "Cost-Efficient",
+    "grade304Label": "Industry Standard",
+    "grade316Label": "Marine-Grade",
+    "statsSinceLabel": "Sejak",
+    "statsLocationLabel": "Lokasi",
+    "statsStandardLabel": "Standar"
+  },
+  "article": {
+    "label": "Artikel",
+    "author": "Penulis",
+    "date": "Tanggal",
+    "tags": "Tag"
+  },
+  "notFound": {
+    "title": "404 — Halaman tidak ditemukan | Solusi Dapur Restoran",
+    "description": "Halaman yang Anda cari tidak ditemukan."
+  }
+}

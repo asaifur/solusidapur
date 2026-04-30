@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "about": "会社案内",
+    "services": "サービス",
+    "articles": "記事",
+    "contact": "お問い合わせ"
+  },
+  "header": {
+    "cta": "お問い合わせ",
+    "menuOpen": "メニューを開く",
+    "menuClose": "メニューを閉じる"
+  },
+  "languageSwitch": {
+    "switchTo": "言語を切り替え",
+    "id": "ID",
+    "en": "EN",
+    "zh": "中",
+    "ja": "日",
+    "ko": "한",
+    "ar": "ع"
+  },
+  "footer": {
+    "tagline": "ステンレスキッチン製作。業務用ダクト・ガス。2016 年から。",
+    "cta": "WhatsApp でお問い合わせ",
+    "colServices": "サービス",
+    "colCompany": "会社",
+    "colContact": "お問い合わせ",
+    "colSocial": "ソーシャル",
+    "about": "会社案内",
+    "allServices": "すべてのサービス",
+    "articles": "記事",
+    "contact": "お問い合わせ",
+    "rights": "© {year} CV. Solusi Dapur Restoran. All rights reserved.",
+    "crafted": "デポック · インドネシア製"
+  },
+  "common": {
+    "learnMore": "詳しく見る",
+    "whatsappLabel": "WhatsApp で連絡",
+    "skipToContent": "コンテンツへスキップ",
+    "railPrev": "前へ",
+    "railNext": "次へ",
+    "railHint": "スライド · ドラッグ · マウスホイール",
+    "contactPhone": "電話",
+    "contactWorkshop": "工房",
+    "contactHours": "営業時間",
+    "contactHoursValue": "月–土、08:00–17:00（ジャカルタ時間 · UTC+7)",
+    "contactEmail": "メール",
+    "contactWhatsApp": "WhatsApp でお問い合わせ",
+    "gradesRecommended": "推奨",
+    "gradeRowCr": "クロム · Cr",
+    "gradeRowNi": "ニッケル · Ni",
+    "gradeRowMo": "モリブデン · Mo",
+    "gradeRowFinish": "仕上げ",
+    "gradeRowUse": "用途",
+    "gradeFoot": "どのグレードが合うか分からない場合 — 仕様書をお送りください。部品ごとにグレードを推奨します。",
+    "grade201Label": "経済型",
+    "grade304Label": "業界標準",
+    "grade316Label": "マリングレード",
+    "statsSinceLabel": "創業",
+    "statsLocationLabel": "所在地",
+    "statsStandardLabel": "規格"
+  },
+  "article": {
+    "label": "記事",
+    "author": "著者",
+    "date": "日付",
+    "tags": "タグ"
+  },
+  "notFound": {
+    "title": "404 — ページが見つかりません | Solusi Dapur Restoran",
+    "description": "お探しのページが見つかりませんでした。"
+  }
+}

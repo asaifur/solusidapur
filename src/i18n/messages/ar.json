@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "الخدمات",
+    "articles": "المقالات",
+    "contact": "اتصل بنا"
+  },
+  "header": {
+    "cta": "تواصل معنا",
+    "menuOpen": "فتح القائمة",
+    "menuClose": "إغلاق القائمة"
+  },
+  "languageSwitch": {
+    "switchTo": "تغيير اللغة",
+    "id": "ID",
+    "en": "EN",
+    "zh": "中",
+    "ja": "日",
+    "ko": "한",
+    "ar": "ع"
+  },
+  "footer": {
+    "tagline": "تصنيع مطابخ ستانلس. مجاري وغاز تجاري. منذ 2016.",
+    "cta": "تواصل عبر واتساب",
+    "colServices": "الخدمات",
+    "colCompany": "الشركة",
+    "colContact": "تواصل",
+    "colSocial": "وسائل التواصل",
+    "about": "من نحن",
+    "allServices": "كل الخدمات",
+    "articles": "المقالات",
+    "contact": "تواصل",
+    "rights": "© {year} CV. Solusi Dapur Restoran. جميع الحقوق محفوظة.",
+    "crafted": "صُنع في ديبوك · إندونيسيا"
+  },
+  "common": {
+    "learnMore": "اعرف المزيد",
+    "whatsappLabel": "تواصل عبر واتساب",
+    "skipToContent": "تخطَّ إلى المحتوى",
+    "railPrev": "السابق",
+    "railNext": "التالي",
+    "railHint": "مرر · اسحب · عجلة الفأرة",
+    "contactPhone": "الهاتف",
+    "contactWorkshop": "الورشة",
+    "contactHours": "الساعات",
+    "contactHoursValue": "الإثنين–السبت، 08:00–17:00 (توقيت جاكرتا · UTC+7)",
+    "contactEmail": "البريد",
+    "contactWhatsApp": "تواصل عبر واتساب",
+    "gradesRecommended": "موصى به",
+    "gradeRowCr": "كروم · Cr",
+    "gradeRowNi": "نيكل · Ni",
+    "gradeRowMo": "موليبدنوم · Mo",
+    "gradeRowFinish": "النهاية",
+    "gradeRowUse": "حالة الاستخدام",
+    "gradeFoot": "لست متأكداً من الدرجة المناسبة؟ أرسل المتطلبات — سنوصي بالدرجة لكل مكون.",
+    "grade201Label": "اقتصادي",
+    "grade304Label": "المعيار الصناعي",
+    "grade316Label": "بحري الدرجة",
+    "statsSinceLabel": "منذ",
+    "statsLocationLabel": "الموقع",
+    "statsStandardLabel": "المعيار"
+  },
+  "article": {
+    "label": "مقالة",
+    "author": "الكاتب",
+    "date": "التاريخ",
+    "tags": "الوسوم"
+  },
+  "notFound": {
+    "title": "404 — صفحة غير موجودة | Solusi Dapur Restoran",
+    "description": "الصفحة التي تبحث عنها غير موجودة."
+  }
+}

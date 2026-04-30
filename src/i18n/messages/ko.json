@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "홈",
+    "about": "회사 소개",
+    "services": "서비스",
+    "articles": "아티클",
+    "contact": "문의"
+  },
+  "header": {
+    "cta": "문의하기",
+    "menuOpen": "메뉴 열기",
+    "menuClose": "메뉴 닫기"
+  },
+  "languageSwitch": {
+    "switchTo": "언어 변경",
+    "id": "ID",
+    "en": "EN",
+    "zh": "中",
+    "ja": "日",
+    "ko": "한",
+    "ar": "ع"
+  },
+  "footer": {
+    "tagline": "스테인리스 주방 제작. 상업용 덕트와 가스. 2016년부터.",
+    "cta": "WhatsApp으로 문의",
+    "colServices": "서비스",
+    "colCompany": "회사",
+    "colContact": "연락처",
+    "colSocial": "소셜",
+    "about": "회사 소개",
+    "allServices": "모든 서비스",
+    "articles": "아티클",
+    "contact": "문의",
+    "rights": "© {year} CV. Solusi Dapur Restoran. 모든 권리 보유.",
+    "crafted": "인도네시아 데폭 제작"
+  },
+  "common": {
+    "learnMore": "자세히 보기",
+    "whatsappLabel": "WhatsApp으로 연락",
+    "skipToContent": "본문으로 건너뛰기",
+    "railPrev": "이전",
+    "railNext": "다음",
+    "railHint": "스와이프 · 드래그 · 마우스 휠",
+    "contactPhone": "전화",
+    "contactWorkshop": "워크숍",
+    "contactHours": "운영 시간",
+    "contactHoursValue": "월–토, 08:00–17:00 (자카르타 · UTC+7)",
+    "contactEmail": "이메일",
+    "contactWhatsApp": "WhatsApp으로 문의",
+    "gradesRecommended": "추천",
+    "gradeRowCr": "크롬 · Cr",
+    "gradeRowNi": "니켈 · Ni",
+    "gradeRowMo": "몰리브덴 · Mo",
+    "gradeRowFinish": "마감",
+    "gradeRowUse": "사용처",
+    "gradeFoot": "어떤 등급이 적합한지 확실하지 않으세요? 요구사항을 보내주시면 부품별로 등급을 추천해드립니다.",
+    "grade201Label": "경제형",
+    "grade304Label": "업계 표준",
+    "grade316Label": "해양 등급",
+    "statsSinceLabel": "설립",
+    "statsLocationLabel": "위치",
+    "statsStandardLabel": "규격"
+  },
+  "article": {
+    "label": "아티클",
+    "author": "작성자",
+    "date": "날짜",
+    "tags": "태그"
+  },
+  "notFound": {
+    "title": "404 — 페이지를 찾을 수 없음 | Solusi Dapur Restoran",
+    "description": "찾으시는 페이지를 찾을 수 없습니다."
+  }
+}

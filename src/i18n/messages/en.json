@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "articles": "Articles",
+    "contact": "Contact"
+  },
+  "header": {
+    "cta": "Contact Us",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "languageSwitch": {
+    "switchTo": "Change language",
+    "id": "ID",
+    "en": "EN",
+    "zh": "中",
+    "ja": "日",
+    "ko": "한",
+    "ar": "ع"
+  },
+  "footer": {
+    "tagline": "Stainless kitchen fabrication. Commercial ducting & gas. Since 2016.",
+    "cta": "Chat on WhatsApp",
+    "colServices": "Services",
+    "colCompany": "Company",
+    "colContact": "Contact",
+    "colSocial": "Social",
+    "about": "About Us",
+    "allServices": "All Services",
+    "articles": "Articles",
+    "contact": "Contact",
+    "rights": "© {year} CV. Solusi Dapur Restoran. All rights reserved.",
+    "crafted": "Crafted in Depok · ID"
+  },
+  "common": {
+    "learnMore": "Learn more",
+    "whatsappLabel": "Contact via WhatsApp",
+    "skipToContent": "Skip to content",
+    "railPrev": "Previous",
+    "railNext": "Next",
+    "railHint": "Swipe · drag · mouse wheel",
+    "contactPhone": "Phone",
+    "contactWorkshop": "Workshop",
+    "contactHours": "Hours",
+    "contactHoursValue": "Mon–Sat, 08:00–17:00 (Jakarta · UTC+7)",
+    "contactEmail": "Email",
+    "contactWhatsApp": "Chat on WhatsApp",
+    "gradesRecommended": "Recommended",
+    "gradeRowCr": "Chromium · Cr",
+    "gradeRowNi": "Nickel · Ni",
+    "gradeRowMo": "Molybdenum · Mo",
+    "gradeRowFinish": "Finish",
+    "gradeRowUse": "Use case",
+    "gradeFoot": "Not sure which grade fits? Send a brief — we'll recommend a grade per component.",
+    "grade201Label": "Cost-Efficient",
+    "grade304Label": "Industry Standard",
+    "grade316Label": "Marine-Grade",
+    "statsSinceLabel": "Since",
+    "statsLocationLabel": "Location",
+    "statsStandardLabel": "Standard"
+  },
+  "article": {
+    "label": "Article",
+    "author": "Author",
+    "date": "Date",
+    "tags": "Tags"
+  },
+  "notFound": {
+    "title": "404 — Page not found | Solusi Dapur Restoran",
+    "description": "The page you were looking for could not be found."
+  }
+}
