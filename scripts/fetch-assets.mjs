@@ -1,6 +1,7 @@
 /**
  * One-shot fetcher for source images from solusidapurrestoran.com.
- * Downloads to public/images/source/ and writes a manifest.
+ * Downloads to public/images/source/ (gitignored — re-run on a new
+ * machine to populate the local cache).
  *
  * Usage: node scripts/fetch-assets.mjs
  */
@@ -8,10 +9,8 @@ import { mkdir, writeFile, access, constants } from 'node:fs/promises';
 import { dirname, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'public', 'images', 'source');
-const MANIFEST = join(ROOT, 'src', 'content', 'image-manifest.json');
 
 const BASE = 'https://www.solusidapurrestoran.com/wp-content/uploads/';
 
@@ -182,21 +181,8 @@ async function main() {
     results.push(await fetchOne(asset));
   }
 
-  const manifest = {
-    fetchedAt: new Date().toISOString(),
-    base: BASE,
-    items: results.reduce((acc, r) => {
-      acc[r.key] = { url: r.url, file: r.file, path: r.path, alt: r.alt, status: r.status };
-      return acc;
-    }, {}),
-  };
-
-  await mkdir(dirname(MANIFEST), { recursive: true });
-  await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
-
   const ok = results.filter((r) => r.status === 'ok' || r.status === 'cached').length;
-  console.log(`\n✓ Manifest: ${MANIFEST}`);
-  console.log(`✓ ${ok}/${results.length} assets available\n`);
+  console.log(`\n✓ ${ok}/${results.length} assets available\n`);
 
   const failed = results.filter((r) => r.status !== 'ok' && r.status !== 'cached');
   if (failed.length) {
