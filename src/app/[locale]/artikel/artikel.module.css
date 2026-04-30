@@ -63,6 +63,7 @@
   padding: var(--space-lg);
   overflow: hidden;
   isolation: isolate;
+  border-radius: var(--r-md, 12px);
   transition: background-color var(--duration) var(--easing-out);
 }
 

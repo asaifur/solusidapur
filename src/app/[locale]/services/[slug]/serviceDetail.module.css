@@ -75,6 +75,7 @@
   background: var(--surface-card);
   overflow: hidden;
   isolation: isolate;
+  border-radius: var(--r-md, 12px);
 }
 
 .heroBp {
@@ -102,8 +103,8 @@
 }
 
 .heroVisual:hover .heroPhoto {
-  opacity: 1;
-  transform: scale(1);
+  opacity: 1 !important;
+  transform: scale(1) !important;
 }
 
 .heroVisual:hover .heroBp {
@@ -183,6 +184,7 @@
   overflow: hidden;
   background: var(--surface-card);
   position: relative;
+  border-radius: var(--r-md, 12px);
 }
 
 .galleryItem img {
@@ -296,6 +298,7 @@
   background: var(--surface-card);
   overflow: hidden;
   isolation: isolate;
+  border-radius: var(--r-md, 12px);
 }
 
 .relCardBp {
@@ -323,8 +326,8 @@
 }
 
 .relCard:hover .relCardPhoto {
-  opacity: 1;
-  transform: scale(1);
+  opacity: 1 !important;
+  transform: scale(1) !important;
 }
 
 .relCard:hover .relCardBp {

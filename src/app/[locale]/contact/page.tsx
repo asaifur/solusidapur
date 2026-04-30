@@ -173,10 +173,13 @@ export default async function ContactPage({
               </ul>
             </div>
 
-            {/* Embedded map */}
+            {/* Embedded map — pinned to the Solusi Dapur Restoran Google
+             * Maps place via its Customer ID (0xea780dd791d73bf4), so the
+             * pin always lands on the verified business listing rather than
+             * a generic address bbox. */}
             <div className={styles.mapEmbed}>
               <iframe
-                src="https://www.openstreetmap.org/export/embed.html?bbox=106.83%2C-6.42%2C106.86%2C-6.40&layer=mapnik"
+                src="https://maps.google.com/maps?cid=16895269221596347380&output=embed&z=16"
                 loading="lazy"
                 title={t('mapTitle')}
                 style={{ border: 0, width: '100%', height: '100%' }}

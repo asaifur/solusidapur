@@ -8,6 +8,12 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getPayloadInstance } from '@/lib/payload';
 import { buildMetadata } from '@/lib/metadata';
+import {
+  pillarPhoto,
+  categoryPhoto,
+  pillarBlueprint,
+  categoryBlueprint,
+} from '@/lib/image-fallbacks';
 import { CtaBlock } from '@/components/sections/CtaBlock';
 import { Blueprint } from '@/components/ui/Blueprint';
 import { ServicesFilterClient } from '@/components/sections/ServicesFilterClient';
@@ -79,19 +85,26 @@ export default async function ServicesPage({
 
   const pillars = pillarsResult.docs;
 
-  // Map Payload docs to the typed ServiceItem shape for the client component
-  const cats: ServiceItem[] = catsResult.docs.map((c: any) => ({
-    slug: c.slug ?? '',
-    title: c.title ?? '',
-    blurb: c.blurb ?? null,
-    category: c.category ?? '',
-    order: c.order ?? null,
-    blueprintKey: c.blueprintKey ?? null,
-    heroImageUrl:
+  // Map Payload docs to the typed ServiceItem shape for the client component.
+  // Where the CMS doesn't have heroImage / blueprintKey populated, fall back
+  // to the locally fetched WordPress source matched by slug — keeps card art
+  // in sync with the deployed Astro reference.
+  const cats: ServiceItem[] = catsResult.docs.map((c: any) => {
+    const slug = c.slug ?? '';
+    const cmsImage =
       c.heroImage && typeof c.heroImage === 'object' && 'url' in c.heroImage
         ? ((c.heroImage as { url?: string | null }).url ?? null)
-        : null,
-  }));
+        : null;
+    return {
+      slug,
+      title: c.title ?? '',
+      blurb: c.blurb ?? null,
+      category: c.category ?? '',
+      order: c.order ?? null,
+      blueprintKey: c.blueprintKey ?? categoryBlueprint(slug) ?? null,
+      heroImageUrl: cmsImage ?? categoryPhoto(slug) ?? null,
+    };
+  });
 
   return (
     <>
@@ -112,8 +125,8 @@ export default async function ServicesPage({
           <div className={styles.pillarGrid}>
             {pillars.map((p: any) => {
               const slug: string = p.slug ?? '';
-              const photoSrc = getImageUrl(p);
-              const bpKey = (p.blueprintKey ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind'];
+              const photoSrc = getImageUrl(p) ?? pillarPhoto(slug);
+              const bpKey = (p.blueprintKey ?? pillarBlueprint(slug) ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind'];
               const href = serviceHref(locale, slug);
               return (
                 <Link key={slug} className={styles.modelCard} href={href}>
@@ -128,6 +141,10 @@ export default async function ServicesPage({
                         alt={p.title ?? slug}
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
+                        /* Inline rest state — hides the photo before CSS
+                           Modules finish loading so the blueprint shows
+                           first and the photo only fades in on hover. */
+                        style={{ opacity: 0, transform: 'scale(1.04)' }}
                       />
                     )}
                     <span className={styles.modelCardHint} aria-hidden="true">

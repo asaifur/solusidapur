@@ -132,6 +132,17 @@
   transform: translateY(0);
 }
 
+/* When the user has just clicked a sublink we mark the parent <li> with
+ * `data-dismissed` so the dropdown stays hidden even though the cursor is
+ * still over it. The flag is cleared on mouseleave from React, so a fresh
+ * hover later reopens the menu normally. */
+.hasChildren[data-dismissed]:hover .navMenu,
+.hasChildren[data-dismissed]:focus-within .navMenu {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
 .navSublink {
   display: block;
   padding: 10px 16px;

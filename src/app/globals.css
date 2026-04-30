@@ -12,8 +12,11 @@
 :root {
   color-scheme: dark;
 
-  /* === Surfaces (dark elevation ramp) === */
-  --canvas:      #000000;
+  /* === Surfaces (dark elevation ramp) ===
+   * `--canvas` matches animate-ui.com's dark-mode --background token
+   * (Tailwind v4 neutral-950): oklch(14.5% 0 0) ≈ #0a0a0a.
+   * The surface ramp above sits on top of this base. */
+  --canvas:      oklch(14.5% 0 0);
   --surface-1:   #080808;
   --surface-2:   #141414;
   --surface-3:   #171717;
@@ -594,7 +597,7 @@ select:focus {
 .site-main>section:not([data-reveal-skip]),
 .site-main>article:not([data-reveal-skip]) {
   opacity: 0;
-  transition: opacity 350ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: opacity 100ms cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: opacity;
 }
 
@@ -605,15 +608,16 @@ select:focus {
 
 /* Auto-stagger every direct child of a non-hero section as soon as the
  * section gets `is-in`. JS assigns `--reveal-i` (0..N) to each child so
- * the transition-delay walks in sequence. */
+ * the transition-delay walks in sequence. 100 ms steps to match the outer
+ * intro cascade. */
 .site-main>section:not([data-reveal-skip])>*,
 .site-main>article:not([data-reveal-skip])>* {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
   transition:
-    opacity 450ms cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
-  transition-delay: calc(var(--reveal-step, 70ms) * var(--reveal-i, 0));
+    opacity 100ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--reveal-step, 100ms) * var(--reveal-i, 0));
   will-change: opacity, transform;
 }
 
@@ -624,25 +628,32 @@ select:focus {
 }
 
 /* Nested stagger one level deeper (the `.shell` container pattern most
- * sections use). Each shell child reveals ~50ms after the previous so
- * the rhythm stays tight. */
+ * sections use). 100 ms step keeps the rhythm consistent.
+ *
+ * fill-mode `both` (= backwards + forwards) keeps the keyframe's TO state
+ * applied after the animation ends — without it, elements that have a
+ * stronger underlying rule (e.g. the global `[data-animate="stagger-item"]
+ * { opacity: 0 }` initialiser) snap back to invisible the moment the
+ * animation completes. */
 .site-main>section.is-in>.shell>*,
 .site-main>section.is-in>.shell--wide>*,
 .site-main>article.is-in>.shell>*,
 .site-main>article.is-in>.shell--wide>* {
-  --reveal-step: 60ms;
-  animation: reveal-fade-up 450ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
-  animation-delay: calc(80ms + 50ms * var(--reveal-i, 0));
+  --reveal-step: 100ms;
+  animation: reveal-fade-up 100ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(100ms * var(--reveal-i, 0));
 }
 
 /* Fourth-level cascade — direct children of any shell-level block.
- * Catches form fields, info-column blocks, intro paragraphs, etc. */
+ * Catches form fields, info-column blocks, intro paragraphs, the
+ * MaterialGrades cards inside `.gradesCols`, etc. Same `both` fill-mode
+ * so the final visible state sticks. */
 .site-main>section.is-in>.shell>*>*,
 .site-main>section.is-in>.shell--wide>*>*,
 .site-main>article.is-in>.shell>*>*,
 .site-main>article.is-in>.shell--wide>*>* {
-  animation: reveal-fade-up 400ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
-  animation-delay: calc(180ms + 35ms * var(--reveal-i, 0));
+  animation: reveal-fade-up 100ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(100ms * var(--reveal-i, 0));
 }
 
 /* === Smooth image reveal ====================================================
@@ -651,22 +662,23 @@ select:focus {
  * cascade has begun (200ms delay). Combined with the parent's opacity
  * fade-in this gives photos a "settling" entrance instead of a hard pop.
  *
- * Hover-managed images (`*__photo` classes — cat-card__photo,
- * model-card__photo, rel-card__photo, cat-hero__photo, hero__photo)
- * are excluded because they own their own scale/opacity choreography
- * tied to hover state. */
-.site-main>section:not([data-reveal-skip]) img:not([class*='__photo']),
-.site-main>section:not([data-reveal-skip]) picture:not([class*='__photo']),
-.site-main>article:not([data-reveal-skip]) img {
+ * Hover-managed images are excluded because they own their own scale/opacity
+ * choreography tied to hover state:
+ *   • Astro legacy classes containing `__photo` (model-card__photo, etc.)
+ *   • Next.js CSS-module hashed classes containing `Photo` (catCardPhoto, etc.)
+ *   • Next.js inline-style elements marked with `[data-pillar-photo]`. */
+.site-main>section:not([data-reveal-skip]) img:not([class*='__photo']):not([class*='Photo']):not([data-pillar-photo]),
+.site-main>section:not([data-reveal-skip]) picture:not([class*='__photo']):not([class*='Photo']):not([data-pillar-photo]),
+.site-main>article:not([data-reveal-skip]) img:not([class*='__photo']):not([class*='Photo']):not([data-pillar-photo]) {
   transform: scale(1.05);
   transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-delay: 200ms;
   transform-origin: center center;
 }
 
-.site-main>section.is-in img:not([class*='__photo']),
-.site-main>section.is-in picture:not([class*='__photo']),
-.site-main>article.is-in img {
+.site-main>section.is-in img:not([class*='__photo']):not([class*='Photo']):not([data-pillar-photo]),
+.site-main>section.is-in picture:not([class*='__photo']):not([class*='Photo']):not([data-pillar-photo]),
+.site-main>article.is-in img:not([class*='__photo']):not([class*='Photo']):not([data-pillar-photo]) {
   transform: scale(1);
 }
 
@@ -730,7 +742,12 @@ select:focus {
  * header + first content sections then reveal in sync — no gap, no
  * idle moment between the logo arriving and the page coming alive. */
 .site-header {
-  transition: opacity 980ms ease-out;
+  /* 250 ms fade-in once the intro lockdown lifts — matches HEADER_FADE_MS
+   * in IntroLogo.tsx. The cascade fires 325 ms before the logo lands, so
+   * this fade runs through the final stretch of the flight and the header
+   * is fully on by ~75 ms before touchdown — visible "header materialises
+   * as the brand approaches" overlap. */
+  transition: opacity 250ms ease-out;
 }
 
 html[data-intro-active] .site-header {
@@ -746,7 +763,7 @@ html[data-intro-active] .site-header {
  * deliberate "logo lands" moment instead of just inheriting the header
  * fade. Inner pages never receive the class, so the badge is visible
  * instantly there. */
-.site-header .brand__badge.is-intro-revealed {
+.site-header [data-brand-badge].is-intro-revealed {
   animation: brand-badge-in 2100ms ease-out both;
   animation-delay: 220ms;
 }
@@ -759,7 +776,7 @@ html[data-intro-active] .site-header {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header .brand__badge.is-intro-revealed {
+  .site-header [data-brand-badge].is-intro-revealed {
     animation: none;
   }
 }
@@ -812,6 +829,58 @@ html[data-intro-active] .sticky-wa {
 
 .card-hover:hover {
   transform: translateY(-2px);
+}
+
+/* === Image plates: rounded corners ==========================================
+ * Mirrors the deployed Astro CSS bundle which gives every photo plate a
+ * `border-radius: var(--r-md, 12px)`. CSS-module classes own their own radius
+ * (set in each section's *.module.css), but article-body images, the legacy
+ * Astro class names, and the data-attribute pillar plate need a global rule.
+ */
+[data-bp-plate] {
+  border-radius: var(--r-md, 12px);
+}
+.post__body img,
+.post__body figure img,
+.post__cover {
+  border-radius: var(--r-md, 12px);
+}
+
+/* === Pillar card hover reveal ==============================================
+ * Mirrors the Astro `.model-card:hover .model-card__photo` behavior — at rest
+ * the technical blueprint sits on the plate; on hover the real product photo
+ * crossfades in (opacity 0 → 1, scale 1.04 → 1) and the blueprint fades back
+ * to a soft watermark. ServicePillars uses inline styles, so we drive the
+ * transitions from these data-attribute selectors.
+ *
+ * Photos remain hidden on touch devices too — matching the deployed Astro
+ * reference, which never falls back to permanently revealing the photo when
+ * `:hover` is unavailable.
+ */
+[data-pillar-photo] {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+[data-pillar-bp] {
+  transition: opacity 0.4s var(--ease);
+}
+[data-pillar-card]:hover [data-pillar-photo],
+[data-pillar-card]:focus-visible [data-pillar-photo] {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+[data-pillar-card]:hover [data-pillar-bp],
+[data-pillar-card]:focus-visible [data-pillar-bp] {
+  opacity: 0.18;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pillar-photo],
+  [data-pillar-bp] {
+    transition: none;
+  }
 }
 
 /* Print */

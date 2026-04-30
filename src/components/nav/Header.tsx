@@ -39,10 +39,22 @@ export function Header({ whatsappUrl, serviceItems = [] }: HeaderProps) {
   const pathname = usePathname();
 
   const [isOpen, setIsOpen] = useState(false);
+  /* `dismissedKey` tracks the parent nav item whose dropdown was just dismissed
+   * by a click on one of its sub-links. While set, CSS hides that dropdown
+   * even though the cursor is still hovering it — without this the panel
+   * lingers under the cursor after navigation. The flag is cleared when the
+   * mouse leaves the parent <li>, so a fresh hover later reopens the menu. */
+  const [dismissedKey, setDismissedKey] = useState<string | null>(null);
 
-  // Close mobile menu on route changes
+  // Close mobile menu + dismiss desktop dropdown on route changes.
+  // App Router does client-side navigation, so without this the clicked
+  // submenu link keeps focus and the `.hasChildren:focus-within` rule
+  // holds the dropdown panel open until the user clicks elsewhere.
   useEffect(() => {
     setIsOpen(false);
+    if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
   }, [pathname]);
 
   // Lock body scroll when menu is open
@@ -86,10 +98,15 @@ export function Header({ whatsappUrl, serviceItems = [] }: HeaderProps) {
 
   return (
     <>
-      <header className={styles.header}>
+      <header className={`site-header ${styles.header}`}>
         <div className={`shell shell--wide ${styles.inner}`}>
-          <Link href="/" className={styles.brand} aria-label="Solusi Dapur Restoran — Home">
-            <span className={styles.brandBadge} aria-hidden="true">
+          <Link
+            href="/"
+            className={styles.brand}
+            data-brand
+            aria-label="Solusi Dapur Restoran — Home"
+          >
+            <span className={styles.brandBadge} data-brand-badge aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 32 32">
                 <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="1.4" />
                 <text
@@ -105,7 +122,7 @@ export function Header({ whatsappUrl, serviceItems = [] }: HeaderProps) {
                 </text>
               </svg>
             </span>
-            <span className={styles.brandWordmark}>
+            <span className={styles.brandWordmark} data-brand-wordmark>
               <span className={styles.brandName}>Solusi Dapur Restoran</span>
             </span>
           </Link>
@@ -118,6 +135,10 @@ export function Header({ whatsappUrl, serviceItems = [] }: HeaderProps) {
                   className={[styles.navItem, item.children ? styles.hasChildren : '']
                     .filter(Boolean)
                     .join(' ')}
+                  data-dismissed={dismissedKey === item.labelKey ? '' : undefined}
+                  onMouseLeave={() => {
+                    if (dismissedKey === item.labelKey) setDismissedKey(null);
+                  }}
                 >
                   <Link
                     href={item.href}
@@ -133,6 +154,7 @@ export function Header({ whatsappUrl, serviceItems = [] }: HeaderProps) {
                         <li key={child.href}>
                           <Link
                             href={child.href}
+                            onClick={() => setDismissedKey(item.labelKey)}
                             className={[
                               styles.navSublink,
                               isActive(child.href) ? styles.isActive : '',

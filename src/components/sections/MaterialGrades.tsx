@@ -1,11 +1,15 @@
 'use client';
 /**
  * MaterialGrades — stainless grade comparison (201 / 304 / 316).
- * Client Component: GSAP ScrollTrigger stagger animation on the card grid.
+ * Client Component: IntersectionObserver-driven stagger reveal on the card grid.
+ *
+ * We use IO rather than GSAP ScrollTrigger here because Lenis smooth scroll +
+ * a dev preview tab in `visibilityState: hidden` can starve ScrollTrigger's
+ * rAF-based update loop, leaving the cards stuck at opacity 0. IO fires off
+ * compositor events and is reliable in every tab/scroll-engine combo.
  */
 import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { ScrollTrigger, track } from '../../lib/gsap';
 import styles from './MaterialGrades.module.css';
 
 type GradeAccent = 'action' | 'cat-cyan' | 'cat-purple';
@@ -41,14 +45,26 @@ export function MaterialGrades({ className }: Props) {
   useEffect(() => {
     const group = colsRef.current;
     if (!group) return;
-    track(
-      ScrollTrigger.create({
-        trigger: group,
-        start: 'top 80%',
-        once: true,
-        onEnter: () => group.classList.add(styles.isVisible),
-      }),
+
+    if (!('IntersectionObserver' in window)) {
+      group.classList.add(styles.isVisible);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            group.classList.add(styles.isVisible);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
     );
+    io.observe(group);
+    return () => io.disconnect();
   }, []);
 
   return (

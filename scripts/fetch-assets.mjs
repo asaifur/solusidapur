@@ -97,6 +97,36 @@ const ASSETS = [
 
   // === Legacy / clients ===
   { key: 'client-puput', url: `${BASE}2026/01/puput.jpg`, alt: 'Klien: Puput' },
+
+  // === Cooking — extra samples from production category page ===
+  { key: 'cook-stove-table-2', url: `${BASE}2026/01/Stove_table_with_gas_header_2-1024x768-1160x665.jpg`, alt: 'Stove table dengan gas header — varian 2' },
+  { key: 'cook-kwali-large', url: `${BASE}2026/01/Single_kwali_range_Large.jpg`, alt: 'Kwali range stainless ukuran besar' },
+  { key: 'cook-fryer-kwali', url: `${BASE}2026/01/Fryer__double_kwali_range.jpg`, alt: 'Fryer dengan double kwali range' },
+  { key: 'cook-grill-basket', url: `${BASE}2026/01/Grill_arang_with_basket.jpg`, alt: 'Grill arang dengan basket' },
+  { key: 'cook-kwali-stainless', url: `${BASE}2026/01/Single_sink_2_solusi_dapur_restoran.jpg`, alt: 'Big kwali range stainless' },
+  { key: 'cook-kwali-stainless-2', url: `${BASE}2026/01/76845e3f-d4e6-409b-884c-14cccc82de7a.jpg`, alt: 'Kwali range stainless' },
+  { key: 'cook-stockpot-backsplash', url: `${BASE}2026/01/6085cbbb-bec8-4836-a606-6eede9f2750d.jpg`, alt: 'Gas stock pot dengan backsplash' },
+
+  // === Working — extra samples from production category page ===
+  { key: 'work-table-undershelf', url: `${BASE}2026/01/Work_table_with_undershelf_2.jpg`, alt: 'Work table dengan undershelf' },
+  { key: 'work-table-2-undershelf', url: `${BASE}2026/01/Work_table_with_2_undershelf.jpg`, alt: 'Work table dengan 2 undershelf' },
+
+  // === Washing — extra samples from production category page ===
+  { key: 'wash-double-sink-2', url: `${BASE}2026/01/cf81d2c0-9f80-4fd9-9727-599af6702152.jpg`, alt: 'Double sink stainless — varian' },
+
+  // === Baking — extra samples from production category page ===
+  { key: 'bake-oven-unit', url: `${BASE}2026/01/IMG-20200821-WA0041.jpg`, alt: 'Oven unit lengkap' },
+  { key: 'bake-gas-deck-oven', url: `${BASE}2026/01/IMG-20200725-WA0027.jpg`, alt: 'Gas deck oven' },
+  { key: 'bake-dish-trolley', url: `${BASE}2026/02/Trolley_3_rack_7.jpg`, alt: 'Dish trolley 3 rack' },
+  { key: 'bake-gastronorm-trolley', url: `${BASE}2026/02/Gastronorm-Trolley-Round-Corner-TJ-GTR-470-1.jpg`, alt: 'Gastronorm trolley round corner' },
+  { key: 'bake-convection-gas-oven', url: `${BASE}2026/02/17-7844345.jpg`, alt: 'Convection gas oven' },
+
+  // === Bar/Display — extra samples from production category page ===
+  { key: 'bar-tray', url: `${BASE}2026/02/IMG-20200821-WA0005.jpg`, alt: 'Tray display stainless' },
+
+  // === Gas — extra samples from production category page ===
+  { key: 'gas-pipe-routing', url: `${BASE}2026/01/IMG-20210204-WA0046.jpg`, alt: 'Routing pipa gas di lapangan' },
+  { key: 'gas-install', url: `${BASE}2026/01/IMG-20200628-WA0049.jpg`, alt: 'Instalasi gas — foto lapangan' },
 ];
 
 async function exists(p) {

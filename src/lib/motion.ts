@@ -343,12 +343,12 @@ export function initBaseReveals() {
     (entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          /* Defer the class flip by one frame so the initial hidden
+          /* Defer the class flip by one tick so the initial hidden
            * state has a chance to paint — otherwise sections that are
            * already in viewport on first load can skip the transition
            * (the IO callback can fire on the same paint as observe). */
           const target = e.target as HTMLElement;
-          requestAnimationFrame(() => target.classList.add('is-in'));
+          window.setTimeout(() => target.classList.add('is-in'), 0);
           io.unobserve(e.target);
         }
       });
@@ -356,10 +356,12 @@ export function initBaseReveals() {
     { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
   );
 
-  /* Wait one rAF before observing so first-paint of the hidden state
+  /* Wait one tick before observing so first-paint of the hidden state
    * is committed before the IO can fire. Without this, sections in the
-   * initial viewport occasionally pop in instead of fading. */
-  requestAnimationFrame(() => {
+   * initial viewport occasionally pop in instead of fading. We use
+   * setTimeout rather than rAF because hidden / inactive tabs throttle
+   * the rAF queue, which would block the reveal cascade entirely. */
+  window.setTimeout(() => {
     allTargets.forEach((el) => io.observe(el));
-  });
+  }, 0);
 }

@@ -7,6 +7,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getPayloadInstance } from '@/lib/payload';
 import { buildMetadata } from '@/lib/metadata';
+import { ARTICLE_DEFAULT_COVER } from '@/lib/image-fallbacks';
 import { Link } from '@/i18n/routing';
 import { CtaBlock } from '@/components/sections/CtaBlock';
 import styles from './artikel.module.css';
@@ -104,7 +105,7 @@ export default async function ArtikelIndexPage({
       {/* ── Featured ─────────────────────────────────────────────────── */}
       {feature && (() => {
         const slug: string = feature.slug ?? '';
-        const heroSrc = getHeroImageUrl(feature);
+        const heroSrc = getHeroImageUrl(feature) ?? ARTICLE_DEFAULT_COVER;
 
         return (
           <section className={styles.feat}>

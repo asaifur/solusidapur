@@ -65,7 +65,11 @@
   font-size: 14px;
   font-weight: 530;
   color: inherit;
-  white-space: nowrap;
+  /* No `white-space: nowrap` — on narrow viewports the real header
+   * wordmark wraps to two lines, so the intro must wrap the same way to
+   * keep its bounding box (and therefore its center) aligned with the
+   * real wordmark. JS sizes `.introBrand` to the real wordmark's width
+   * at FLIP setup, which makes the wrapping match line-for-line. */
 }
 
 /* Mobile: smaller scale + raised vertical landing target */

@@ -57,30 +57,79 @@ export function PinnedHero({ locale, heroImageSrc }: Props) {
       section.querySelectorAll<HTMLElement>('[data-animate-load]'),
     );
 
-    // Set initial state
-    gsap.set(items, { opacity: 0, y: 24 });
+    /* Per-item delay (seconds) measured from when the intro lockdown lifts.
+     * The order in the JSX is: banner-pill, title-line-1, title-line-2,
+     * lead, ctas, figure, stats. Cadence:
+     *   - banner pill ......... 200 ms after header reveals
+     *   - title line 1 ........ 100 ms after pill          (300 ms total)
+     *   - title line 2 ........ 150 ms after line 1        (450 ms total)
+     *   - lead, ctas, figure, stats — extending the rhythm at 150 / 150 /
+     *     200 / 150 ms so the rest of the hero settles in too. */
+    const delays = [0.2, 0.3, 0.45, 0.6, 0.75, 0.95, 1.1];
 
-    const ctx = gsap.context(() => {
-      // Staggered entrance — same delay cadence as the original CSS
-      const delays = [0.05, 0.15, 0.25, 0.35, 0.5, 0.55];
-      items.forEach((el, i) => {
-        gsap.to(el, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'cubic.out',
-          delay: delays[i] ?? i * 0.1,
+    const startTimeline = () => {
+      const ctx = gsap.context(() => {
+        items.forEach((el, i) => {
+          const isHeroFigure = el.dataset.heroFigure !== undefined;
+          if (isHeroFigure) {
+            /* Hero figure gets a richer entrance — bigger lift + a subtle
+             * scale-up so the photo lands with more presence than the text
+             * rows above it. Matches the original `heroFigureIn` keyframe. */
+            gsap.set(el, { opacity: 0, y: 40, scale: 0.96, transformOrigin: '50% 0%' });
+            gsap.to(el, {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.9,
+              ease: 'cubic.out',
+              delay: delays[i] ?? i * 0.1,
+            });
+          } else {
+            gsap.set(el, { opacity: 0, y: 24 });
+            gsap.to(el, {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: 'cubic.out',
+              delay: delays[i] ?? i * 0.1,
+            });
+          }
         });
-      });
-    }, section);
+      }, section);
+      ctxRef = ctx;
+    };
 
-    return () => ctx.revert();
+    /* Pre-hide every item synchronously so the hero never paints visible
+     * before the intro lockdown lifts (otherwise we'd briefly see the
+     * banner pill / title behind the flying logo). */
+    items.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translate3d(0, 24px, 0)';
+    });
+
+    let ctxRef: ReturnType<typeof gsap.context> | null = null;
+    const introIsActive = document.documentElement.hasAttribute('data-intro-active');
+
+    if (!introIsActive) {
+      // Inner pages or reduced-motion path — start the timeline immediately.
+      startTimeline();
+      return () => ctxRef?.revert();
+    }
+
+    // Homepage: wait for IntroLogo to fire `intro:done` before animating.
+    const onIntroDone = () => startTimeline();
+    window.addEventListener('intro:done', onIntroDone, { once: true });
+    return () => {
+      window.removeEventListener('intro:done', onIntroDone);
+      ctxRef?.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="hero"
+      data-reveal-skip
       style={{
         position: 'relative',
         background: 'var(--canvas)',
@@ -131,9 +180,9 @@ export function PinnedHero({ locale, heroImageSrc }: Props) {
           <span style={{ color: 'var(--action)' }}>{t('bannerCta')}</span>
         </Link>
 
-        {/* Title */}
+        {/* Title — each line is its own animatable item so they cascade
+            in separately (line 1 → 100 ms → line 2). */}
         <h1
-          data-animate-load
           style={{
             margin: '0 auto',
             fontFamily: 'var(--font-display)',
@@ -146,8 +195,12 @@ export function PinnedHero({ locale, heroImageSrc }: Props) {
             maxWidth: '18ch',
           }}
         >
-          <span style={{ display: 'block' }}>{t('titleLine1')}</span>
-          <span style={{ display: 'block', color: 'var(--action)' }}>{t('titleLine2')}</span>
+          <span data-animate-load style={{ display: 'block' }}>
+            {t('titleLine1')}
+          </span>
+          <span data-animate-load style={{ display: 'block', color: 'var(--action)' }}>
+            {t('titleLine2')}
+          </span>
         </h1>
 
         {/* Lead */}
@@ -187,6 +240,7 @@ export function PinnedHero({ locale, heroImageSrc }: Props) {
         {/* Hero figure */}
         <div
           data-animate-load
+          data-hero-figure
           style={{
             position: 'relative',
             aspectRatio: '16 / 10',
@@ -204,6 +258,21 @@ export function PinnedHero({ locale, heroImageSrc }: Props) {
             sizes="(max-width: 900px) 100vw, 1200px"
             priority
             style={{ objectFit: 'cover' }}
+          />
+          {/* Bottom 28% black fade so the tag pills stay readable over any
+           * photo. Sits above the image, below the tag row (z 2 < z 3). */}
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: '28%',
+              zIndex: 2,
+              background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 100%)',
+              pointerEvents: 'none',
+            }}
           />
           <span
             aria-hidden="true"

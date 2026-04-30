@@ -14,6 +14,18 @@ import styles from './LanguageSwitch.module.css';
 
 const LOCALES = routing.locales as unknown as Locale[];
 
+/* Native-script display names — always shown in the locale's own script,
+ * regardless of which language the UI is currently in (matches the
+ * animate-ui.com / standard locale-picker convention). */
+const NATIVE_NAMES: Record<Locale, string> = {
+  id: 'Bahasa Indonesia',
+  en: 'English',
+  zh: '中文',
+  ja: '日本語',
+  ko: '한국어',
+  ar: 'العربية',
+};
+
 export function LanguageSwitch() {
   const t = useTranslations('languageSwitch');
   const router = useRouter();
@@ -201,7 +213,7 @@ export function LanguageSwitch() {
               className={styles.item}
               onClick={() => handleLocaleSelect(locale)}
             >
-              {t(locale)}
+              {NATIVE_NAMES[locale]}
             </button>
           </li>
         ))}
