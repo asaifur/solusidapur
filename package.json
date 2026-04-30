@@ -1,34 +1,26 @@
 {
   "name": "solusidapurrestoran",
-  "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Sodara Stainless / Solusi Dapur Restoran — refined site (Astro + GSAP + Tailwind)",
+  "description": "Sodara Stainless / Solusi Dapur Restoran — Next.js 15 + Payload v3",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro check && astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "typecheck": "astro check",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
     "fetch-assets": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/mdx": "^4.0.3",
-    "@astrojs/sitemap": "^3.2.1",
-    "@tailwindcss/vite": "^4.0.0",
-    "astro": "^5.1.1",
-    "gsap": "^3.12.5",
-    "lenis": "^1.1.18",
-    "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.2"
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "sharp": "^0.33.5"
-  },
-  "overrides": {
-    "vite": "^6.4.1"
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
   },
   "engines": {
     "node": ">=20.11.0"
