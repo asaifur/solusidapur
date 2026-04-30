@@ -294,6 +294,17 @@
     "hoverHint": "悬停查看图片",
     "learnMore": "了解更多"
   },
+  "servicesFilter": {
+    "all": "全部",
+    "cooking": "烹饪",
+    "working": "操作",
+    "washing": "清洗",
+    "baking": "烘焙",
+    "barDisplay": "吧台展示",
+    "gas": "燃气",
+    "freshAir": "新风",
+    "ducting": "管道"
+  },
   "serviceDetail": {
     "specNum": "/ 规格",
     "specH2": "技术规格。",

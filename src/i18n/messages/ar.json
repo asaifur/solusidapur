@@ -294,6 +294,17 @@
     "hoverHint": "مرر للصورة",
     "learnMore": "اعرف أكثر"
   },
+  "servicesFilter": {
+    "all": "الكل",
+    "cooking": "الطهي",
+    "working": "العمل",
+    "washing": "الغسيل",
+    "baking": "الخبز",
+    "barDisplay": "البار-العرض",
+    "gas": "الغاز",
+    "freshAir": "الهواء",
+    "ducting": "المجاري"
+  },
   "serviceDetail": {
     "specNum": "/ المواصفات",
     "specH2": "المواصفات التقنية.",

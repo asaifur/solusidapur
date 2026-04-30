@@ -9,6 +9,8 @@ import type { Metadata } from 'next';
 import { getPayloadInstance } from '@/lib/payload';
 import { CtaBlock } from '@/components/sections/CtaBlock';
 import { Blueprint } from '@/components/ui/Blueprint';
+import { ServicesFilterClient } from '@/components/sections/ServicesFilterClient';
+import type { ServiceItem } from '@/components/sections/ServicesFilterClient';
 import styles from './services.module.css';
 
 // ── Metadata ───────────────────────────────────────────────────────────────
@@ -72,7 +74,20 @@ export default async function ServicesPage({
   ]);
 
   const pillars = pillarsResult.docs;
-  const cats = catsResult.docs;
+
+  // Map Payload docs to the typed ServiceItem shape for the client component
+  const cats: ServiceItem[] = catsResult.docs.map((c: any) => ({
+    slug: c.slug ?? '',
+    title: c.title ?? '',
+    blurb: c.blurb ?? null,
+    category: c.category ?? '',
+    order: c.order ?? null,
+    blueprintKey: c.blueprintKey ?? null,
+    heroImageUrl:
+      c.heroImage && typeof c.heroImage === 'object' && 'url' in c.heroImage
+        ? ((c.heroImage as { url?: string | null }).url ?? null)
+        : null,
+  }));
 
   return (
     <>
@@ -135,43 +150,7 @@ export default async function ServicesPage({
           <span className={styles.sectionNum}>{t('catsNum')}</span>
           <h2 className={styles.sectionH2}>{t('catsH2')}</h2>
           <p className={styles.sectionLead}>{t('catsLead')}</p>
-          <div className={styles.catGrid}>
-            {cats.map((c: any, idx: number) => {
-              const slug: string = c.slug ?? '';
-              const photoSrc = getImageUrl(c);
-              const bpKey = (c.blueprintKey ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind'];
-              const href = serviceHref(locale, slug);
-              return (
-                <Link key={slug} className={styles.catCard} href={href}>
-                  <div className={styles.catCardPlate}>
-                    <div className={styles.catCardBp}>
-                      <Blueprint kind={bpKey} ariaLabel={c.title ?? slug} showFrame={false} />
-                    </div>
-                    {photoSrc && (
-                      <Image
-                        className={styles.catCardPhoto}
-                        src={photoSrc}
-                        alt={c.title ?? slug}
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 25vw"
-                        loading="lazy"
-                      />
-                    )}
-                    <span className={styles.catCardNum}>
-                      {String(c.order ?? idx + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <div className={styles.catCardBody}>
-                    <h3 className={styles.catCardH}>{c.title}</h3>
-                    <p className={styles.catCardBlurb}>{c.blurb}</p>
-                    <span className={styles.catCardCta}>
-                      {t('learnMore')} <span aria-hidden="true">›</span>
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          <ServicesFilterClient services={cats} locale={locale} />
         </div>
       </section>
 

@@ -1,0 +1,50 @@
+/* ── ServicesFilterClient styles ──────────────────────────────────────────── */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--easing-out),
+    color var(--duration) var(--easing-out),
+    border-color var(--duration) var(--easing-out);
+}
+
+.chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chipActive {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.chipActive:hover {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: var(--fs-body-sm);
+  padding: var(--space-xl) 0;
+}

@@ -294,6 +294,17 @@
     "hoverHint": "Hover untuk foto",
     "learnMore": "Learn More"
   },
+  "servicesFilter": {
+    "all": "Semua",
+    "cooking": "Cooking",
+    "working": "Working",
+    "washing": "Washing",
+    "baking": "Baking",
+    "barDisplay": "Bar-Display",
+    "gas": "Gas",
+    "freshAir": "Fresh-Air",
+    "ducting": "Ducting"
+  },
   "serviceDetail": {
     "specNum": "/ Spec",
     "specH2": "Spec teknis.",

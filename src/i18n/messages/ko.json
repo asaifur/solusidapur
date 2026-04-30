@@ -294,6 +294,17 @@
     "hoverHint": "사진 보기 위해 호버",
     "learnMore": "자세히 보기"
   },
+  "servicesFilter": {
+    "all": "전체",
+    "cooking": "쿠킹",
+    "working": "워킹",
+    "washing": "워싱",
+    "baking": "베이킹",
+    "barDisplay": "바-디스플레이",
+    "gas": "가스",
+    "freshAir": "급기",
+    "ducting": "덕트"
+  },
   "serviceDetail": {
     "specNum": "/ 스펙",
     "specH2": "기술 사양.",

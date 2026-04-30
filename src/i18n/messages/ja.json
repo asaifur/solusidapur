@@ -294,6 +294,17 @@
     "hoverHint": "ホバーで写真を表示",
     "learnMore": "詳細を見る"
   },
+  "servicesFilter": {
+    "all": "すべて",
+    "cooking": "調理",
+    "working": "作業",
+    "washing": "洗浄",
+    "baking": "製パン",
+    "barDisplay": "バー展示",
+    "gas": "ガス",
+    "freshAir": "給気",
+    "ducting": "ダクト"
+  },
   "serviceDetail": {
     "specNum": "/ スペック",
     "specH2": "技術仕様。",
