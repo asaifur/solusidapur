@@ -20,5 +20,12 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "src/pages", "src/layouts", "src/components/**/*.astro", "src/lib/**/*.ts", "src/content"]
+  "exclude": [
+    "node_modules",
+    "src/pages",
+    "src/layouts",
+    "src/components/**/*.astro",
+    "src/content",
+    "src/lib"
+  ]
 }
