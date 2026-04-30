@@ -1,0 +1,226 @@
+/* Framer-derived design tokens — adapted for Solusi Dapur Restoran.
+ * Pure-black canvas. Translucent-white ramp for borders. Cyan-blue (#09f) is
+ * the sole action color. Eight category accents are reserved for content tags.
+ * Inter Variable with opsz 24, precise weights (490 / 500 / 530 / 700).
+ * Single easing — cubic-bezier(0.44, 0, 0.56, 1).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* === Surfaces (dark elevation ramp) === */
+  --canvas:      #000000;
+  --surface-1:   #080808;
+  --surface-2:   #141414;
+  --surface-3:   #171717;
+  --surface-4:   #1d1d1d;
+  --surface-5:   #1f1f1f;
+  --surface-6:   #2e2e2e;
+
+  /* === Translucent white ramp (the signature) === */
+  --line-2:   rgb(255 255 255 / 0.02);
+  --line-5:   rgb(255 255 255 / 0.05);
+  --line-7:   rgb(255 255 255 / 0.07);
+  --line-10:  rgb(255 255 255 / 0.10);   /* most common border */
+  --line-15:  rgb(255 255 255 / 0.15);
+  --line-25:  rgb(255 255 255 / 0.25);
+
+  /* === Text on dark === */
+  --text:        #ffffff;
+  --text-muted:  rgb(255 255 255 / 0.80);
+  --text-soft:   rgb(255 255 255 / 0.60);
+  --text-faint:  rgb(255 255 255 / 0.40);
+  --text-disabled: rgb(255 255 255 / 0.20);
+
+  /* === Action === */
+  --action:        #0099ff;       /* the Framer blue — only action color */
+  --action-deep:   #0055ff;
+  --action-soft:   rgb(0 153 255 / 0.20);    /* glow halo */
+
+  /* === Category accents (use 1 per content card / section) === */
+  --cat-purple:   #6600ff;
+  --cat-violet:   #9900ff;
+  --cat-magenta:  #ff0066;
+  --cat-orange:   #fd7702;
+  --cat-yellow:   #ffbb00;
+  --cat-cyan:     #22dddd;
+  --cat-green:    #4cd963;
+  --cat-red:      #ff0022;
+
+  /* === Compatibility aliases — let existing components keep their names === */
+  --cream-50:        var(--surface-1);
+  --cream-100:       var(--canvas);
+  --cream-200:       var(--surface-2);
+  --tan:             var(--cat-purple);
+
+  --charcoal:        #ffffff;
+  --charcoal-light:  var(--text-muted);
+
+  --orange:          var(--action);
+  --orange-hover:    var(--action-deep);
+
+  --surface-soft:        var(--surface-1);
+  --surface-card:        var(--surface-2);
+  --surface-strong:      var(--surface-3);
+  --surface-dark:        var(--surface-2);
+  --surface-dark-elevated: var(--surface-3);
+
+  --hairline:        var(--line-10);
+  --hairline-strong: var(--line-15);
+
+  --ink:             #ffffff;
+  --body:            var(--text-muted);
+  --body-strong:     #ffffff;
+  --muted:           var(--text-soft);
+  --muted-soft:      var(--text-faint);
+  --on-primary:      #ffffff;
+  --on-dark:         #ffffff;
+  --on-dark-soft:    var(--text-muted);
+
+  --primary:        var(--action);
+  --primary-active: var(--action-deep);
+
+  --success: var(--cat-green);
+  --warning: var(--cat-orange);
+  --error:   var(--cat-red);
+
+  /* === Typography ===
+   * Sora drives everything (body, UI, display) via Google Fonts as a single
+   * variable file with continuous weight axis 100-800.
+   * Mono: JetBrains Mono. */
+  --font-default: 'Sora', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sora', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-default);
+  --font-accent:  var(--font-default);
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* === Type scale — Framer's gap pattern (skip 28/30 entirely) === */
+  --fs-xs:   0.75rem;     /* 12 */
+  --fs-sm:   0.875rem;    /* 14 */
+  --fs-base: 1rem;        /* 16 */
+  --fs-lg:   1.125rem;    /* 18 */
+  --fs-xl:   1.25rem;     /* 20 */
+  --fs-2xl:  1.5rem;      /* 24 */
+  --fs-4xl:  2.25rem;     /* 36 */
+  --fs-5xl:  3rem;        /* 48 */
+  --fs-6xl:  3.875rem;    /* 62 */
+  --fs-7xl:  5.25rem;     /* 84 */
+  --fs-8xl:  6.875rem;    /* 110 — hero ceiling */
+
+  /* Display sizes (kept for compat with existing components) */
+  --fs-display-xl: var(--fs-8xl);
+  --fs-display-lg: var(--fs-5xl);
+  --fs-display-md: var(--fs-4xl);
+  --fs-display-sm: var(--fs-2xl);
+  --fs-title-lg:   var(--fs-xl);
+  --fs-title-md:   var(--fs-lg);
+  --fs-title-sm:   var(--fs-base);
+  --fs-label:      var(--fs-sm);
+  --fs-body-md:    var(--fs-base);
+  --fs-body-sm:    var(--fs-sm);
+  --fs-caption:    var(--fs-xs);
+  --fs-button:     var(--fs-sm);
+  --fs-nav-link:   var(--fs-sm);
+
+  /* Hero clamp (48 → 110px, exact Framer range) */
+  --fs-hero: clamp(2.75rem, 9vw, 6.875rem);
+  --fs-display-xl-resp: var(--fs-hero);
+  --fs-display-lg-resp: clamp(2.25rem, 5vw, 3.75rem);
+  --fs-display-md-resp: clamp(1.5rem, 3vw, 2.25rem);
+
+  /* === Spacing — 4px base === */
+  --space-xxs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-xxl: 48px;
+  --space-section: 80px;
+  --space-hero: 200px;            /* hero top padding — Framer pattern */
+
+  /* Container — 1200px (Framer default) */
+  --container-max: 1200px;
+  --container-wide: 1400px;
+  --container-narrow: 1000px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+
+  /* Frame off — Framer is edge-to-edge */
+  --frame-gutter: 0;
+  --hero-height: 100dvh;
+
+  /* === Border radius (8px is dominant) === */
+  --r-none: 0;
+  --r-sm:  6px;
+  --r-md:  8px;          /* PRIMARY radius — most cards/buttons */
+  --r-lg:  10px;         /* CTA card, slight emphasis */
+  --r-xl:  15px;         /* Section card / large block */
+  --r-2xl: 20px;         /* Hero figure */
+  --r-3xl: 24px;
+  --r-pill: 100px;
+  --r-full: 9999px;
+
+  /* === Effects === */
+  --ease:          cubic-bezier(0.44, 0, 0.56, 1);
+  --easing-out:    var(--ease);
+  --easing-in-out: var(--ease);
+  --duration:      200ms;
+  --duration-fast: 150ms;
+  --duration-slow: 300ms;
+
+  /* Layered hairline shadow — Framer card signature */
+  --shadow-card:
+    0 2px 4px rgba(0, 0, 0, 0.10),
+    0 1px rgba(0, 0, 0, 0.05),
+    0 0 0 1px var(--line-15);
+  --shadow-card-hover:
+    0 8px 16px rgba(0, 0, 0, 0.20),
+    0 1px rgba(0, 0, 0, 0.05),
+    0 0 0 1px var(--line-15);
+
+  /* Action glow */
+  --shadow-glow-action:
+    0 1px 2px rgba(0, 153, 255, 0.20),
+    0 4px 8px rgba(0, 153, 255, 0.20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* === Locale-specific font preferences ===
+ * Sora drives Latin glyphs; for CJK and Arabic locales we promote the
+ * matching Noto family to the front of the stack so script-native glyphs
+ * (and metrics) take priority on all body / display text.
+ * Mono (JetBrains Mono) is always Latin-first regardless of locale. */
+html[data-locale='zh'] {
+  --font-default: 'Sora', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, sans-serif;
+}
+html[data-locale='ja'] {
+  --font-default: 'Sora', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', ui-sans-serif, sans-serif;
+}
+html[data-locale='ko'] {
+  --font-default: 'Sora', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Nanum Gothic', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', ui-sans-serif, sans-serif;
+}
+html[data-locale='ar'] {
+  --font-default: 'Sora', 'Noto Sans Arabic', 'Tahoma', ui-sans-serif, sans-serif;
+  --font-display: 'Sora', 'Noto Sans Arabic', 'Tahoma', ui-sans-serif, sans-serif;
+}
+
+/* === RTL ergonomics for Arabic ===
+ * Astro components mostly use logical properties; for the few that still
+ * lean on directional values, allow them to flip cleanly. */
+html[dir='rtl'] body {
+  text-align: right;
+}
+html[dir='rtl'] .shell,
+html[dir='rtl'] .site-shell {
+  direction: rtl;
+}

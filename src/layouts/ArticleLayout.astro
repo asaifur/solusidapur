@@ -1,0 +1,160 @@
+---
+import PageLayout from './PageLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import { t, type Locale } from '../lib/i18n';
+import { articleListCopy } from '../lib/page-copy';
+
+export interface Props {
+  article: CollectionEntry<'articles'>;
+}
+const { article } = Astro.props;
+const { date, author } = article.data;
+const locale: Locale = (Astro.currentLocale as Locale) ?? 'id';
+const slug = article.id.replace('.md', '').replace('.mdx', '');
+const tr = articleListCopy(locale, slug, article.data);
+const title = tr.title;
+const excerpt = tr.excerpt;
+const tags = tr.tags ?? [];
+
+const dateLocaleTag: Record<Locale, string> = {
+  id: 'id-ID', en: 'en-US', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', ar: 'ar',
+};
+const formatted = date.toLocaleDateString(dateLocaleTag[locale], { year: 'numeric', month: 'long', day: 'numeric' });
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: excerpt,
+  datePublished: date.toISOString(),
+  author: { '@type': 'Organization', name: author },
+  publisher: { '@type': 'Organization', name: 'Solusi Dapur Restoran' },
+};
+---
+<PageLayout title={`${title} — ${t('article.label', locale)} | Solusi Dapur Restoran`} description={excerpt} jsonLd={articleSchema}>
+  <article class="post">
+    <div class="shell post__head">
+      <span class="post__num">/ {t('article.label', locale)}</span>
+      <h1 class="post__title">{title}</h1>
+      <p class="post__excerpt">{excerpt}</p>
+      <div class="post__meta">
+        <span><dt>{t('article.author', locale)}</dt><dd>{author}</dd></span>
+        <span><dt>{t('article.date', locale)}</dt><dd>{formatted}</dd></span>
+        {tags?.length > 0 && (
+          <span><dt>{t('article.tags', locale)}</dt><dd>{tags.join(' · ')}</dd></span>
+        )}
+      </div>
+    </div>
+
+    <div class="shell post__body">
+      <slot />
+    </div>
+  </article>
+</PageLayout>
+
+<style>
+  .post {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    background: var(--canvas);
+  }
+  .post__head {
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--hairline);
+    max-width: 960px;
+  }
+  .post__num {
+    font-size: var(--fs-label); font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .post__title {
+    margin: var(--space-md) 0 var(--space-lg);
+    font-size: var(--fs-display-xl-resp);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink);
+    max-width: 22ch;
+  }
+  .post__excerpt {
+    color: var(--body-strong); font-weight: 300;
+    font-size: var(--fs-title-md); line-height: 1.55;
+    max-width: 60ch; margin: 0 0 var(--space-xl);
+  }
+  .post__meta { display: flex; flex-wrap: wrap; gap: var(--space-xl); }
+  .post__meta span { display: flex; flex-direction: column; gap: 6px; }
+  .post__meta dt {
+    font-size: var(--fs-caption);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .post__meta dd {
+    margin: 0; color: var(--ink);
+    font-size: var(--fs-body-sm); font-weight: 700;
+  }
+
+  .post__body {
+    max-width: 720px;
+    padding-top: var(--space-xl);
+    color: var(--body);
+    font-weight: 300;
+    font-size: var(--fs-body-md);
+    line-height: 1.7;
+  }
+  .post__body :global(h2) {
+    margin: var(--space-xxl) 0 var(--space-md);
+    font-size: var(--fs-display-md-resp);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .post__body :global(h3) {
+    margin: var(--space-xl) 0 var(--space-sm);
+    font-size: var(--fs-title-md);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .post__body :global(p) { margin: 0 0 var(--space-md); }
+  .post__body :global(strong) { color: var(--ink); font-weight: 700; }
+  .post__body :global(ul), .post__body :global(ol) {
+    margin: 0 0 var(--space-lg); padding-left: var(--space-lg);
+  }
+  .post__body :global(li) { margin-bottom: 6px; }
+  .post__body :global(table) {
+    width: 100%; border-collapse: collapse;
+    margin: var(--space-xl) 0;
+    font-size: var(--fs-body-sm);
+  }
+  .post__body :global(th), .post__body :global(td) {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+    vertical-align: top;
+  }
+  .post__body :global(th) {
+    color: var(--muted);
+    font-size: var(--fs-caption);
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--ink);
+  }
+  .post__body :global(blockquote) {
+    border-left: 2px solid var(--primary);
+    padding-left: var(--space-md);
+    margin: var(--space-xl) 0;
+    color: var(--ink);
+    font-size: var(--fs-title-md);
+    font-weight: 300;
+  }
+  .post__body :global(code) {
+    font-family: var(--font-mono); font-size: 0.9em;
+    background: var(--surface-card); padding: 2px 6px;
+    color: var(--ink);
+  }
+  .post__body :global(a) {
+    color: var(--primary);
+  }
+  .post__body :global(a):hover { color: var(--primary-active); }
+</style>

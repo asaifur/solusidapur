@@ -1,0 +1,356 @@
+{
+  "fetchedAt": "2026-04-28T14:37:54.764Z",
+  "base": "https://www.solusidapurrestoran.com/wp-content/uploads/",
+  "items": {
+    "logo": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/cropped-Image-logo-2.jpg",
+      "file": "logo-cropped-Image-logo-2.jpg",
+      "path": "/images/source/logo-cropped-Image-logo-2.jpg",
+      "alt": "Solusi Dapur Restoran logo",
+      "status": "cached"
+    },
+    "hero-kitchen-7": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Kitchen_area_7.jpg",
+      "file": "hero-kitchen-7-Kitchen_area_7.jpg",
+      "path": "/images/source/hero-kitchen-7-Kitchen_area_7.jpg",
+      "alt": "Dapur komersial yang difabrikasi Solusi Dapur Restoran",
+      "status": "ok"
+    },
+    "hero-kitchen-15": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Kitchen_area_15.jpg",
+      "file": "hero-kitchen-15-Kitchen_area_15.jpg",
+      "path": "/images/source/hero-kitchen-15-Kitchen_area_15.jpg",
+      "alt": "Dapur komersial dengan hood exhaust",
+      "status": "ok"
+    },
+    "hero-design-1": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/2-2-600x650.jpg",
+      "file": "hero-design-1-2-2-600x650.jpg",
+      "path": "/images/source/hero-design-1-2-2-600x650.jpg",
+      "alt": "Detail fabrikasi stainless",
+      "status": "ok"
+    },
+    "hero-workshop": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Work_shop_2.jpg",
+      "file": "hero-workshop-Work_shop_2.jpg",
+      "path": "/images/source/hero-workshop-Work_shop_2.jpg",
+      "alt": "Workshop fabrikasi di Depok",
+      "status": "ok"
+    },
+    "pillar-fabrikasi": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Stove_4_burner_fryer_griddle__charcoal_grill.jpg",
+      "file": "pillar-fabrikasi-Stove_4_burner_fryer_griddle__charcoal_grill.jpg",
+      "path": "/images/source/pillar-fabrikasi-Stove_4_burner_fryer_griddle__charcoal_grill.jpg",
+      "alt": "Fabrikasi peralatan masak custom: stove + fryer + griddle + grill",
+      "status": "ok"
+    },
+    "pillar-ducting": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/IMG-20211219-WA0021.jpg",
+      "file": "pillar-ducting-IMG-20211219-WA0021.jpg",
+      "path": "/images/source/pillar-ducting-IMG-20211219-WA0021.jpg",
+      "alt": "Instalasi ducting dan exhaust hood",
+      "status": "ok"
+    },
+    "pillar-gas": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Central_gas__bypass_4-1024x768.jpg",
+      "file": "pillar-gas-Central_gas__bypass_4-1024x768.jpg",
+      "path": "/images/source/pillar-gas-Central_gas__bypass_4-1024x768.jpg",
+      "alt": "Instalasi gas komersial dengan central + bypass",
+      "status": "ok"
+    },
+    "cat-cooking": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Stove_6_burner_3.jpg",
+      "file": "cat-cooking-Stove_6_burner_3.jpg",
+      "path": "/images/source/cat-cooking-Stove_6_burner_3.jpg",
+      "alt": "Cooking equipment — stove 6 burner",
+      "status": "ok"
+    },
+    "cat-working": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Work_table_with_2_undershelf__double_overshelf.jpg",
+      "file": "cat-working-Work_table_with_2_undershelf__double_overshelf.jpg",
+      "path": "/images/source/cat-working-Work_table_with_2_undershelf__double_overshelf.jpg",
+      "alt": "Working equipment — work table dengan 2 undershelf dan double overshelf",
+      "status": "ok"
+    },
+    "cat-washing": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Double-Sink_solusi_dapur_restoran.jpg",
+      "file": "cat-washing-Double-Sink_solusi_dapur_restoran.jpg",
+      "path": "/images/source/cat-washing-Double-Sink_solusi_dapur_restoran.jpg",
+      "alt": "Washing equipment — double sink stainless",
+      "status": "ok"
+    },
+    "cat-baking": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Deck_oven_sinmag.jpg",
+      "file": "cat-baking-Deck_oven_sinmag.jpg",
+      "path": "/images/source/cat-baking-Deck_oven_sinmag.jpg",
+      "alt": "Baking equipment — deck oven Sinmag",
+      "status": "ok"
+    },
+    "cat-bar": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Cocktail_station_1-scaled.jpeg",
+      "file": "cat-bar-Cocktail_station_1-scaled.jpeg",
+      "path": "/images/source/cat-bar-Cocktail_station_1-scaled.jpeg",
+      "alt": "Bar equipment — cocktail station custom",
+      "status": "ok"
+    },
+    "cat-gas": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Panel_alarm.jpg",
+      "file": "cat-gas-Panel_alarm.jpg",
+      "path": "/images/source/cat-gas-Panel_alarm.jpg",
+      "alt": "Instalasi gas — panel alarm + safety",
+      "status": "ok"
+    },
+    "cat-fresh-air": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Kitchen_area_11.jpg",
+      "file": "cat-fresh-air-Kitchen_area_11.jpg",
+      "path": "/images/source/cat-fresh-air-Kitchen_area_11.jpg",
+      "alt": "Fresh air system terintegrasi dengan dapur",
+      "status": "ok"
+    },
+    "cat-ducting": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/IMG-20211219-WA0022.jpg",
+      "file": "cat-ducting-IMG-20211219-WA0022.jpg",
+      "path": "/images/source/cat-ducting-IMG-20211219-WA0022.jpg",
+      "alt": "Ducting galvanil dan stainless",
+      "status": "ok"
+    },
+    "work-corner-table": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Work_table__corner_table.jpg",
+      "file": "work-corner-table-Work_table__corner_table.jpg",
+      "path": "/images/source/work-corner-table-Work_table__corner_table.jpg",
+      "alt": "Corner table custom",
+      "status": "ok"
+    },
+    "work-prep-double-over": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Preparation_table_with_undershelf__double_over_shelf.jpg",
+      "file": "work-prep-double-over-Preparation_table_with_undershelf__double_over_shelf.jpg",
+      "path": "/images/source/work-prep-double-over-Preparation_table_with_undershelf__double_over_shelf.jpg",
+      "alt": "Preparation table dengan undershelf dan double over shelf",
+      "status": "ok"
+    },
+    "work-prep-with-sink": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Preparation_table_with_sink__undershelf_2.jpg",
+      "file": "work-prep-with-sink-Preparation_table_with_sink__undershelf_2.jpg",
+      "path": "/images/source/work-prep-with-sink-Preparation_table_with_sink__undershelf_2.jpg",
+      "alt": "Preparation table dengan sink dan undershelf",
+      "status": "ok"
+    },
+    "work-trolley": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Trolley_3_rack_1.jpg",
+      "file": "work-trolley-Trolley_3_rack_1.jpg",
+      "path": "/images/source/work-trolley-Trolley_3_rack_1.jpg",
+      "alt": "Trolley 3 rack stainless",
+      "status": "ok"
+    },
+    "cook-stove-table": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Stove_table_with_gas_header_1-1024x768.jpg",
+      "file": "cook-stove-table-Stove_table_with_gas_header_1-1024x768.jpg",
+      "path": "/images/source/cook-stove-table-Stove_table_with_gas_header_1-1024x768.jpg",
+      "alt": "Stove table dengan gas header",
+      "status": "ok"
+    },
+    "cook-kwali-double": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Double_kwali_range_blower.jpg",
+      "file": "cook-kwali-double-Double_kwali_range_blower.jpg",
+      "path": "/images/source/cook-kwali-double-Double_kwali_range_blower.jpg",
+      "alt": "Double kwali range dengan blower",
+      "status": "ok"
+    },
+    "cook-kwali-single": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Single-kwali-range-n-stock-pot.jpg",
+      "file": "cook-kwali-single-Single-kwali-range-n-stock-pot.jpg",
+      "path": "/images/source/cook-kwali-single-Single-kwali-range-n-stock-pot.jpg",
+      "alt": "Single kwali range + stock pot",
+      "status": "ok"
+    },
+    "cook-noodle": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Noodle_boiler_6_hole_with_pasta_5.jpg",
+      "file": "cook-noodle-Noodle_boiler_6_hole_with_pasta_5.jpg",
+      "path": "/images/source/cook-noodle-Noodle_boiler_6_hole_with_pasta_5.jpg",
+      "alt": "Noodle boiler 6 hole + pasta cooker",
+      "status": "ok"
+    },
+    "cook-grill": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Grill_arang_with_burner_1.jpg",
+      "file": "cook-grill-Grill_arang_with_burner_1.jpg",
+      "path": "/images/source/cook-grill-Grill_arang_with_burner_1.jpg",
+      "alt": "Grill arang dengan burner",
+      "status": "ok"
+    },
+    "cook-griddle": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Gas_griddle_1.jpg",
+      "file": "cook-griddle-Gas_griddle_1.jpg",
+      "path": "/images/source/cook-griddle-Gas_griddle_1.jpg",
+      "alt": "Gas griddle",
+      "status": "ok"
+    },
+    "cook-stock-pot": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Stock_pot_6.jpg",
+      "file": "cook-stock-pot-Stock_pot_6.jpg",
+      "path": "/images/source/cook-stock-pot-Stock_pot_6.jpg",
+      "alt": "Stock pot stainless",
+      "status": "ok"
+    },
+    "cook-charcoal-grill": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Gas_charcoal_grill_3.jpg",
+      "file": "cook-charcoal-grill-Gas_charcoal_grill_3.jpg",
+      "path": "/images/source/cook-charcoal-grill-Gas_charcoal_grill_3.jpg",
+      "alt": "Gas charcoal grill",
+      "status": "ok"
+    },
+    "wash-area": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/washing-area.jpg",
+      "file": "wash-area-washing-area.jpg",
+      "path": "/images/source/wash-area-washing-area.jpg",
+      "alt": "Area washing — dish room",
+      "status": "ok"
+    },
+    "wash-double-gutter": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Double_sink__gutter_solusi_dapur_restoran.jpg",
+      "file": "wash-double-gutter-Double_sink__gutter_solusi_dapur_restoran.jpg",
+      "path": "/images/source/wash-double-gutter-Double_sink__gutter_solusi_dapur_restoran.jpg",
+      "alt": "Double sink dengan gutter",
+      "status": "ok"
+    },
+    "wash-double-cabinet": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Double_Sink_w_cabinet_cover_solusi_dapur_restoran.jpg",
+      "file": "wash-double-cabinet-Double_Sink_w_cabinet_cover_solusi_dapur_restoran.jpg",
+      "path": "/images/source/wash-double-cabinet-Double_Sink_w_cabinet_cover_solusi_dapur_restoran.jpg",
+      "alt": "Double sink dengan cabinet cover",
+      "status": "ok"
+    },
+    "wash-single": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Single_sink__solid_wall_shelf.jpg",
+      "file": "wash-single-Single_sink__solid_wall_shelf.jpg",
+      "path": "/images/source/wash-single-Single_sink__solid_wall_shelf.jpg",
+      "alt": "Single sink dengan solid wall shelf",
+      "status": "ok"
+    },
+    "bake-deck-oven-2": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Deck_oven_sinmag_2.jpg",
+      "file": "bake-deck-oven-2-Deck_oven_sinmag_2.jpg",
+      "path": "/images/source/bake-deck-oven-2-Deck_oven_sinmag_2.jpg",
+      "alt": "Deck oven Sinmag — varian 2",
+      "status": "ok"
+    },
+    "bake-proofer": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/02/36-Tray-Proofer.jpg",
+      "file": "bake-proofer-36-Tray-Proofer.jpg",
+      "path": "/images/source/bake-proofer-36-Tray-Proofer.jpg",
+      "alt": "Proofer 36 tray",
+      "status": "ok"
+    },
+    "bar-chiller": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Under_counter_chiller_brace.jpg",
+      "file": "bar-chiller-Under_counter_chiller_brace.jpg",
+      "path": "/images/source/bar-chiller-Under_counter_chiller_brace.jpg",
+      "alt": "Under counter chiller dengan brace",
+      "status": "ok"
+    },
+    "bar-bain-marie": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Bain_marie_pan.jpg",
+      "file": "bar-bain-marie-Bain_marie_pan.jpg",
+      "path": "/images/source/bar-bain-marie-Bain_marie_pan.jpg",
+      "alt": "Bain marie pan",
+      "status": "ok"
+    },
+    "gas-central-bypass": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Central_gas__bypass_4-1024x768.jpg",
+      "file": "gas-central-bypass-Central_gas__bypass_4-1024x768.jpg",
+      "path": "/images/source/gas-central-bypass-Central_gas__bypass_4-1024x768.jpg",
+      "alt": "Central gas dengan bypass",
+      "status": "ok"
+    },
+    "gas-panel-bypass": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Panel_alarm__bypass.jpg",
+      "file": "gas-panel-bypass-Panel_alarm__bypass.jpg",
+      "path": "/images/source/gas-panel-bypass-Panel_alarm__bypass.jpg",
+      "alt": "Panel alarm + bypass",
+      "status": "ok"
+    },
+    "gas-panel-2": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Panel_alarm_2.jpg",
+      "file": "gas-panel-2-Panel_alarm_2.jpg",
+      "path": "/images/source/gas-panel-2-Panel_alarm_2.jpg",
+      "alt": "Panel alarm — varian",
+      "status": "ok"
+    },
+    "field-1": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/IMG-20210204-WA0048.jpg",
+      "file": "field-1-IMG-20210204-WA0048.jpg",
+      "path": "/images/source/field-1-IMG-20210204-WA0048.jpg",
+      "alt": "Lapangan: instalasi di lokasi klien",
+      "status": "ok"
+    },
+    "field-2": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/IMG-20200818-WA0020.jpg",
+      "file": "field-2-IMG-20200818-WA0020.jpg",
+      "path": "/images/source/field-2-IMG-20200818-WA0020.jpg",
+      "alt": "Lapangan: dapur produksi",
+      "status": "ok"
+    },
+    "field-3": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/IMG-20200628-WA0067.jpg",
+      "file": "field-3-IMG-20200628-WA0067.jpg",
+      "path": "/images/source/field-3-IMG-20200628-WA0067.jpg",
+      "alt": "Lapangan: kitchen setup lengkap",
+      "status": "ok"
+    },
+    "kitchen-area-3": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Kitchen_area_3.jpg",
+      "file": "kitchen-area-3-Kitchen_area_3.jpg",
+      "path": "/images/source/kitchen-area-3-Kitchen_area_3.jpg",
+      "alt": "Kitchen area — dapur restoran",
+      "status": "ok"
+    },
+    "kitchen-area-5": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Kitchen_area_5.jpg",
+      "file": "kitchen-area-5-Kitchen_area_5.jpg",
+      "path": "/images/source/kitchen-area-5-Kitchen_area_5.jpg",
+      "alt": "Kitchen area — restaurant kitchen",
+      "status": "ok"
+    },
+    "kitchen-area-16": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Kitchen_area_16.jpg",
+      "file": "kitchen-area-16-Kitchen_area_16.jpg",
+      "path": "/images/source/kitchen-area-16-Kitchen_area_16.jpg",
+      "alt": "Kitchen area — restaurant kitchen",
+      "status": "ok"
+    },
+    "kitchen-design": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/Kitchen_desain.jpg",
+      "file": "kitchen-design-Kitchen_desain.jpg",
+      "path": "/images/source/kitchen-design-Kitchen_desain.jpg",
+      "alt": "Desain layout dapur",
+      "status": "ok"
+    },
+    "about-half": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/about-half-img1.jpg",
+      "file": "about-half-about-half-img1.jpg",
+      "path": "/images/source/about-half-about-half-img1.jpg",
+      "alt": "Tentang kami — workshop",
+      "status": "ok"
+    },
+    "about-team": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/about-img4.jpg",
+      "file": "about-team-about-img4.jpg",
+      "path": "/images/source/about-team-about-img4.jpg",
+      "alt": "Tentang kami — tim",
+      "status": "ok"
+    },
+    "article-mbg": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/02/mbg.jpg",
+      "file": "article-mbg-mbg.jpg",
+      "path": "/images/source/article-mbg-mbg.jpg",
+      "alt": "Program Makan Bergizi Gratis",
+      "status": "ok"
+    },
+    "client-puput": {
+      "url": "https://www.solusidapurrestoran.com/wp-content/uploads/2026/01/puput.jpg",
+      "file": "client-puput-puput.jpg",
+      "path": "/images/source/client-puput-puput.jpg",
+      "alt": "Klien: Puput",
+      "status": "cached"
+    }
+  }
+}

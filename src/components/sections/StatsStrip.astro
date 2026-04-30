@@ -1,0 +1,149 @@
+---
+import { t, type Locale } from '../../lib/i18n';
+
+const locale: Locale = (Astro.currentLocale as Locale) ?? 'id';
+
+const stats = [
+  { n: 10,  suffix: '+', labelKey: 'stats.years',    subKey: 'stats.years.sub' },
+  { n: 240, suffix: '+', labelKey: 'stats.projects', subKey: 'stats.projects.sub' },
+  { n: 180, suffix: '+', labelKey: 'stats.kitchens', subKey: 'stats.kitchens.sub' },
+  { n: 8,   suffix: '',  labelKey: 'stats.cats',     subKey: 'stats.cats.sub' },
+];
+---
+<section class="stats" data-reveal>
+  <div class="shell shell--wide">
+    <header class="stats__head">
+      <div>
+        <span class="type-label type-label--soft">{t('stats.eyebrow', locale)}</span>
+        <h2 class="stats__title">{t('stats.title', locale)}</h2>
+      </div>
+      <aside class="stats__head-r">
+        <p class="stats__lead">{t('stats.lead', locale)}</p>
+        <dl class="stats__since">
+          <div><dt>{t('stats.since.label', locale)}</dt><dd>2016</dd></div>
+          <div><dt>{t('stats.location.label', locale)}</dt><dd>Depok · ID</dd></div>
+          <div><dt>{t('stats.standard.label', locale)}</dt><dd>SS 304 / 316</dd></div>
+        </dl>
+      </aside>
+    </header>
+
+    <div class="stats__grid" data-animate="stagger">
+      {stats.map((s) => (
+        <div class="spec-cell" data-animate="stagger-item">
+          <span class="spec-cell__num">
+            <span data-counter data-to={String(s.n)}>0</span>{s.suffix && <em>{s.suffix}</em>}
+          </span>
+          <span class="spec-cell__label">{t(s.labelKey, locale)}</span>
+          <span class="spec-cell__sub">{t(s.subKey, locale)}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats {
+    background: var(--surface-1);
+    padding-block: var(--space-section);
+    border-block: 1px solid var(--line-10);
+  }
+  .stats__head {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-xxl);
+    align-items: end;
+    margin-bottom: var(--space-xxl);
+  }
+  .stats__title {
+    margin: 12px 0 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-display-lg-resp);
+    font-variation-settings: "opsz" 24, "wght" 600;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--text);
+    max-width: 22ch;
+  }
+  .stats__head-r { display: grid; gap: 24px; }
+  .stats__lead {
+    color: var(--text-muted); font-weight: 400;
+    line-height: 1.55; margin: 0;
+    max-width: 56ch;
+  }
+  .stats__since {
+    display: grid; grid-template-columns: repeat(3, auto);
+    gap: 32px; margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-10);
+    width: fit-content;
+  }
+  .stats__since > div { display: grid; gap: 4px; }
+  .stats__since dt { font-size: 12px; font-weight: 400; color: var(--text-soft); margin: 0; }
+  .stats__since dd { margin: 0; font-size: 14px; font-weight: 530; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .spec-cell {
+    background: var(--surface-2);
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .spec-cell__num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-variation-settings: "opsz" 24, "wght" 600;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: baseline;
+  }
+  .spec-cell__num em { font-style: normal; color: var(--action); }
+  .spec-cell__label { font-size: 14px; font-weight: 530; color: var(--text); margin-top: 8px; }
+  .spec-cell__sub { font-size: 13px; font-weight: 400; color: var(--text-soft); line-height: 1.5; }
+
+  [data-animate="stagger-item"] { opacity: 0; transform: translate3d(0, 16px, 0); }
+  [data-animate="stagger"].is-visible [data-animate="stagger-item"] { animation: fadeInUp 0.6s var(--ease) forwards; }
+  [data-animate="stagger"].is-visible [data-animate="stagger-item"]:nth-child(1) { animation-delay: 0.05s; }
+  [data-animate="stagger"].is-visible [data-animate="stagger-item"]:nth-child(2) { animation-delay: 0.15s; }
+  [data-animate="stagger"].is-visible [data-animate="stagger-item"]:nth-child(3) { animation-delay: 0.25s; }
+  [data-animate="stagger"].is-visible [data-animate="stagger-item"]:nth-child(4) { animation-delay: 0.35s; }
+  @keyframes fadeInUp { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { [data-animate="stagger-item"] { opacity: 1 !important; animation: none !important; transform: none !important; } }
+
+  @media (max-width: 1024px) {
+    .stats__head { grid-template-columns: 1fr; gap: 24px; }
+    .stats__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .stats__since { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stats__grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, track } from '../../lib/gsap';
+  import { prefersReducedMotion } from '../../lib/reduced-motion';
+
+  document.querySelectorAll<HTMLElement>('[data-animate="stagger"]').forEach((group) => {
+    track(ScrollTrigger.create({ trigger: group, start: 'top 80%', once: true, onEnter: () => group.classList.add('is-visible') }));
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
+    const to = parseFloat(el.dataset.to ?? '0');
+    if (prefersReducedMotion()) { el.textContent = String(Math.round(to)); return; }
+    const obj = { v: 0 };
+    track(
+      ScrollTrigger.create({
+        trigger: el, start: 'top 85%', once: true,
+        onEnter: () => {
+          gsap.to(obj, {
+            v: to, duration: 1.4, ease: 'power2.out',
+            onUpdate: () => { el.textContent = String(Math.round(obj.v)); },
+          });
+        },
+      }),
+    );
+  });
+</script>

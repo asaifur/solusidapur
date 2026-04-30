@@ -1,0 +1,42 @@
+---
+/**
+ * UPPERCASE eyebrow label — 13px / 700 / 1.5px tracking.
+ * Used above section h2s as the BMW-style category mark.
+ */
+export interface Props {
+  num: string;
+  label: string;
+  sub?: string;
+  variant?: 'default' | 'on-dark';
+  class?: string;
+}
+const { num, label, sub, variant = 'default', class: klass = '' } = Astro.props;
+---
+<div class={`section-label section-label--${variant} ${klass}`}>
+  <span class="section-label__num">{num}</span>
+  <span class="section-label__sep" aria-hidden="true"></span>
+  <span class="section-label__label">{label}</span>
+  {sub && <span class="section-label__sub">{sub}</span>}
+</div>
+
+<style>
+  .section-label {
+    display: inline-flex; align-items: center; gap: var(--space-sm);
+    line-height: 1;
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .section-label__num,
+  .section-label__label { color: inherit; }
+  .section-label__sub { color: var(--muted); }
+  .section-label__sep {
+    width: 24px; height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .section-label--on-dark { color: var(--on-dark); }
+  .section-label--on-dark .section-label__sub { color: var(--on-dark-soft); }
+</style>

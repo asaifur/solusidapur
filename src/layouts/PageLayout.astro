@@ -1,0 +1,37 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/nav/Header.astro';
+import Footer from '../components/nav/Footer.astro';
+import StickyWA from '../components/nav/StickyWA.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  hideStickyWA?: boolean;
+  hideFooter?: boolean;
+}
+
+const { title, description, image, canonical, jsonLd, hideStickyWA, hideFooter } = Astro.props;
+---
+<BaseLayout {title} {description} {image} {canonical} {jsonLd}>
+  <Header />
+  <main id="main" class="site-main">
+    <slot />
+  </main>
+  {!hideFooter && <Footer />}
+  {!hideStickyWA && <StickyWA />}
+  <script>
+    import '../lib/boot';
+  </script>
+</BaseLayout>
+
+<style is:global>
+  /* Edge-to-edge — Framer doesn't use the framed-page pattern. */
+  .site-main {
+    min-height: calc(100dvh - 64px);
+    background: var(--canvas);
+  }
+</style>

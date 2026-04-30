@@ -1,0 +1,187 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import site from '../../content/site.json' with { type: 'json' };
+import { buildWA, waMessages } from '../../lib/wa';
+import Button from '../../components/ui/Button.astro';
+import { t } from '../../lib/i18n';
+import { contactCopy } from '../../lib/page-copy';
+
+const LOC = 'ja' as const;
+const c = contactCopy[LOC];
+const waHref = buildWA(waMessages.generic());
+---
+<PageLayout title={t('meta.contact.title', LOC)} description={t('meta.contact.desc', LOC)}>
+  <section class="ct-hero">
+    <div class="shell">
+      <span class="ct-num">{c.hero.num}</span>
+      <h1 class="ct-title">{c.hero.title}</h1>
+      <p class="ct-lead">{c.hero.lead}</p>
+    </div>
+  </section>
+
+  <section class="ct-grid">
+    <div class="shell ct-grid__shell">
+      <div class="ct-info">
+        <span class="ct-num">{c.info.num}</span>
+
+        <div class="ct-info__block">
+          <span class="ct-info__label">{c.info.workshop}</span>
+          <p class="ct-info__addr">
+            {site.address.street},<br/>
+            {site.address.neighborhood}, {site.address.district},<br/>
+            {site.address.city} — {site.address.region} {site.address.postalCode}
+          </p>
+        </div>
+
+        <div class="ct-info__block">
+          <span class="ct-info__label">{c.info.phone}</span>
+          <a href={`tel:${site.phoneRaw}`} class="ct-info__phone">{site.phone}</a>
+          <Button href={waHref} variant="wa" size="md" external>{c.info.chat}</Button>
+        </div>
+
+        <div class="ct-info__block">
+          <span class="ct-info__label">{c.info.email}</span>
+          <a href={`mailto:${site.email}`} class="ct-info__email">{site.email}</a>
+        </div>
+
+        <div class="ct-info__block">
+          <span class="ct-info__label">{c.info.hours}</span>
+          <p>{c.info.hoursValue}</p>
+        </div>
+
+        <div class="ct-info__block">
+          <span class="ct-info__label">{c.info.social}</span>
+          <ul class="ct-info__social">
+            <li><a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
+            <li><a href={site.social.twitter} target="_blank" rel="noopener noreferrer">Twitter ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="ct-info__map">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=106.83%2C-6.42%2C106.86%2C-6.40&amp;layer=mapnik"
+            loading="lazy"
+            title={c.info.map}
+            style="border:0;"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+
+      <form class="ct-form" data-wa-form>
+        <span class="ct-num">{c.form.num}</span>
+        <h2 class="ct-form__h">{c.form.h}</h2>
+        <p class="ct-form__sub">{c.form.sub}</p>
+
+        <div class="field">
+          <label for="name">{c.form.nameLabel}</label>
+          <input id="name" name="name" type="text" placeholder={c.form.namePh} required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="topic">{c.form.topicLabel}</label>
+          <select id="topic" name="topic" required>
+            <option value="">{c.form.topicPick}</option>
+            {c.form.topics.map((tp) => <option>{tp}</option>)}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="brief">{c.form.briefLabel}</label>
+          <textarea id="brief" name="brief" rows="6" placeholder={c.form.briefPh} required></textarea>
+        </div>
+
+        <div class="field field--inline">
+          <input id="consent" name="consent" type="checkbox" required />
+          <label for="consent">{c.form.consent}</label>
+        </div>
+
+        <Button type="submit" variant="primary" size="lg">{c.form.submit}</Button>
+
+        <p class="ct-form__small">
+          {c.form.or1}<a href={waHref} target="_blank" rel="noopener noreferrer">{c.form.or2}</a>.
+        </p>
+      </form>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .ct-hero { padding-block: var(--space-section); background: var(--canvas); }
+  .ct-num { display: inline-block; font-size: var(--fs-label); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); margin-bottom: var(--space-md); }
+  .ct-title { margin: 0 0 var(--space-lg); font-family: var(--font-display); font-size: var(--fs-display-xl-resp); font-weight: 700; line-height: 1.05; color: var(--ink); max-width: 18ch; }
+  .ct-lead { color: var(--body-strong); font-weight: 300; line-height: 1.55; max-width: 60ch; font-size: var(--fs-title-md); margin: 0; }
+
+  .ct-grid { padding-block: var(--space-section); background: var(--surface-soft); border-top: 1px solid var(--hairline); }
+  .ct-grid__shell { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--space-xxl); align-items: start; }
+
+  .ct-info { display: grid; gap: var(--space-xl); }
+  .ct-info__block { display: grid; gap: var(--space-sm); padding-bottom: var(--space-md); border-bottom: 1px solid var(--hairline); }
+  .ct-info__block:last-of-type { border-bottom: 0; }
+  .ct-info__label { font-size: var(--fs-caption); font-weight: 400; letter-spacing: 0.5px; color: var(--muted); }
+  .ct-info__addr { color: var(--ink); font-weight: 300; margin: 0; line-height: 1.55; }
+  .ct-info__phone { font-family: var(--font-display); font-size: var(--fs-display-sm); font-weight: 700; color: var(--ink); line-height: 1; }
+  .ct-info__phone:hover { color: var(--primary); }
+  .ct-info__email { color: var(--ink); border-bottom: 1px solid var(--hairline-strong); padding-bottom: 2px; font-weight: 300; }
+  .ct-info__email:hover { color: var(--primary); border-color: var(--primary); }
+
+  .ct-info__social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-lg); flex-wrap: wrap; }
+  .ct-info__social a { font-size: var(--fs-label); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); }
+  .ct-info__social a:hover { color: var(--primary); }
+
+  .ct-info__map { aspect-ratio: 16 / 9; background: var(--surface-card); border: 1px solid var(--hairline); margin-top: var(--space-md); overflow: hidden; }
+  .ct-info__map iframe { width: 100%; height: 100%; border: 0; }
+
+  .ct-form { background: var(--canvas); border: 1px solid var(--hairline); padding: var(--space-xl); display: grid; gap: var(--space-md); position: sticky; top: 80px; }
+  .ct-form__h { margin: var(--space-sm) 0; font-family: var(--font-display); font-size: var(--fs-display-md-resp); font-weight: 700; line-height: 1.15; color: var(--ink); }
+  .ct-form__sub { color: var(--body); font-weight: 300; line-height: 1.55; margin: 0 0 var(--space-sm); font-size: var(--fs-body-sm); }
+
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: var(--fs-caption); font-weight: 400; letter-spacing: 0.5px; color: var(--muted); }
+  .field input[type=text], .field select, .field textarea {
+    background: var(--canvas); border: 1px solid var(--hairline);
+    padding: 14px 16px; color: var(--ink);
+    font-family: var(--font-sans); font-size: var(--fs-body-md); font-weight: 300;
+    width: 100%; transition: border-color var(--duration) var(--easing-out);
+    border-radius: var(--r-none); height: 48px;
+  }
+  .field textarea { height: auto; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+  .field--inline { display: flex; align-items: center; gap: var(--space-sm); grid-template: none; }
+  .field--inline input[type=checkbox] { accent-color: var(--primary); width: 18px; height: 18px; }
+  .field--inline label { color: var(--body); font-weight: 300; font-size: var(--fs-body-sm); text-transform: none; letter-spacing: 0; }
+
+  .ct-form__small { margin: var(--space-sm) 0 0; font-size: var(--fs-body-sm); font-weight: 300; color: var(--body); text-align: center; }
+  .ct-form__small a { color: var(--primary); }
+
+  @media (max-width: 1024px) {
+    .ct-grid__shell { grid-template-columns: 1fr; gap: var(--space-xxl); }
+    .ct-form { position: static; }
+  }
+</style>
+
+<script is:inline define:vars={{ phone: site.whatsappRaw, salute: c.form.waSalute, nameLbl: c.form.waName, topicLbl: c.form.waTopic, briefLbl: c.form.waBrief, close: c.form.waClose }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('[data-wa-form]');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = (fd.get('name') ?? '').toString().trim();
+      const topic = (fd.get('topic') ?? '').toString().trim();
+      const brief = (fd.get('brief') ?? '').toString().trim();
+      const message = [
+        salute,
+        '',
+        `${nameLbl} ${name}`,
+        `${topicLbl} ${topic}`,
+        `${briefLbl}`,
+        brief,
+        '',
+        close,
+      ].join('\n');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    });
+  });
+</script>

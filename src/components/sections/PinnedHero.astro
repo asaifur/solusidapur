@@ -1,0 +1,231 @@
+---
+import { Image } from 'astro:assets';
+import { buildWA, waMessages } from '../../lib/wa';
+import Button from '../ui/Button.astro';
+import { heroes } from '../../lib/images';
+import { t, localizeUrl, type Locale } from '../../lib/i18n';
+
+const locale: Locale = (Astro.currentLocale as Locale) ?? 'id';
+const heroPhoto = heroes.kitchen7;
+---
+<section class="hero" id="hero" data-reveal-skip>
+  <div class="shell shell--wide hero__inner">
+    <a class="banner-pill" href={localizeUrl('/about/', locale)} data-animate-load="stagger-item">
+      <span class="banner-pill__dot" aria-hidden="true"></span>
+      <span>{t('hero.banner', locale)}</span>
+      <span class="banner-pill__cta">{t('hero.bannerCta', locale)}</span>
+    </a>
+
+    <h1 class="hero__title" data-animate-load="stagger-item">
+      <span>{t('hero.title.line1', locale)}</span>
+      <span class="hero__title-em">{t('hero.title.line2', locale)}</span>
+    </h1>
+
+    <p class="hero__lead" data-animate-load="stagger-item">{t('hero.lead', locale)}</p>
+
+    <div class="hero__ctas" data-animate-load="stagger-item">
+      <Button href={buildWA(waMessages.hero())} variant="primary" size="lg" external>
+        {t('hero.cta.primary', locale)}
+      </Button>
+      <Button href={localizeUrl('/services/', locale)} variant="ghost" size="lg">
+        {t('hero.cta.secondary', locale)}
+      </Button>
+    </div>
+
+    <div class="hero__figure" data-animate-load="stagger-item">
+      <Image
+        src={heroPhoto}
+        alt={t('hero.photo.alt', locale)}
+        class="hero__photo"
+        widths={[640, 1024, 1440, 1920]}
+        sizes="(max-width: 900px) 100vw, 1200px"
+        loading="eager"
+      />
+      <span class="hero__figure-tags" aria-hidden="true">
+        <span class="tag tag--cyan">{t('hero.tag.material', locale)}</span>
+        <span class="tag tag--purple">{t('hero.tag.fabrik', locale)}</span>
+        <span class="tag tag--green">{t('hero.tag.live', locale)}</span>
+      </span>
+    </div>
+
+    <div class="hero__specs" aria-label={t('hero.specs.aria', locale)} data-animate-load="stagger-item">
+      <div class="hero__spec">
+        <span class="hero__spec-num">10+</span>
+        <span class="hero__spec-k">{t('hero.spec.years', locale)}</span>
+      </div>
+      <div class="hero__spec">
+        <span class="hero__spec-num">240+</span>
+        <span class="hero__spec-k">{t('hero.spec.projects', locale)}</span>
+      </div>
+      <div class="hero__spec">
+        <span class="hero__spec-num">3</span>
+        <span class="hero__spec-k">{t('hero.spec.grades', locale)}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--canvas);
+    padding-block: 40px var(--space-section);
+    overflow: hidden;
+  }
+  @media (min-width: 810px) {
+    .hero { padding-block: 72px 120px; }
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-xxl);
+    text-align: center;
+  }
+
+  .banner-pill {
+    justify-self: center;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    background: var(--line-5);
+    border: 1px solid var(--line-10);
+    border-radius: 100px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 490;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .banner-pill:hover { background: var(--line-7); color: var(--text); }
+  .banner-pill__dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--action);
+    box-shadow: 0 0 0 4px rgba(0, 153, 255, 0.20);
+  }
+  .banner-pill__cta { color: var(--action); }
+
+  .hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-hero);
+    font-variation-settings: "opsz" 24, "wght" 700;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+  .hero__title span { display: block; }
+  .hero__title-em { color: var(--action); }
+
+  .hero__lead {
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 60ch;
+  }
+
+  .hero__ctas {
+    display: inline-flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center;
+    align-self: center;
+  }
+
+  .hero__figure {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-card);
+    margin-top: var(--space-md);
+  }
+  .hero__photo {
+    width: 100% !important; height: 100% !important;
+    object-fit: cover;
+  }
+  .hero__figure-tags {
+    position: absolute; bottom: 16px; left: 16px;
+    z-index: 3;
+    display: inline-flex; gap: 8px; flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-flex; align-items: center;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 490;
+    backdrop-filter: blur(8px);
+  }
+  .tag--cyan    { background: rgba(34, 221, 221, 0.15); color: var(--cat-cyan); }
+  .tag--purple  { background: rgba(102, 0, 255, 0.20); color: #b78aff; }
+  .tag--green   { background: rgba(76, 217, 99, 0.15); color: var(--cat-green); }
+
+  .hero__specs {
+    display: inline-grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 48px;
+    align-self: center;
+    margin-top: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-10);
+    width: fit-content;
+  }
+  .hero__spec { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .hero__spec-num {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__spec-k {
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.4;
+  }
+
+  [data-animate-load="stagger-item"] { opacity: 0; transform: translate3d(0, 16px, 0); }
+  .hero [data-animate-load="stagger-item"] {
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  }
+  .hero .banner-pill   { animation-delay: 0.05s; }
+  .hero .hero__title   { animation-delay: 0.15s; }
+  .hero .hero__lead    { animation-delay: 0.25s; }
+  .hero .hero__ctas    { animation-delay: 0.35s; }
+  .hero .hero__specs   { animation-delay: 0.55s; }
+
+  /* Hero figure gets its own richer entrance — bigger lift + a subtle
+   * scale-up so the photo lands with more presence than the text rows
+   * above it. Runs at the end of the cascade. */
+  .hero .hero__figure {
+    animation:
+      heroFigureIn 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.5s forwards !important;
+    transform-origin: 50% 0%;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes heroFigureIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 40px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-animate-load="stagger-item"] { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .hero .hero__figure { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  @media (max-width: 768px) {
+    .hero__specs { grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+    .hero__lead { font-size: 16px; }
+  }
+</style>

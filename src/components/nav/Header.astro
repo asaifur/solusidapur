@@ -1,0 +1,342 @@
+---
+import site from '../../content/site.json' with { type: 'json' };
+import { buildWA, waMessages } from '../../lib/wa';
+import { t, detectLocale, localizeUrl, type Locale } from '../../lib/i18n';
+import { serviceCopy } from '../../lib/page-copy';
+import LanguageSwitch from '../ui/LanguageSwitch.astro';
+
+const pathname = Astro.url.pathname;
+const locale: Locale = (Astro.currentLocale as Locale) ?? detectLocale(pathname);
+
+interface NavItem {
+  labelKey: string;
+  href: string;
+  children?: { label: string; href: string }[];
+}
+
+/* Submenu labels are pulled from the per-locale `serviceCopy` table so
+ * they read correctly in id / en / zh / ja / ar (with id fallback for
+ * any slug missing a translation). */
+const catSlugs = [
+  'cooking-equipment', 'working-equipment', 'washing-equipment',
+  'baking-equipment', 'bar-display', 'instalasi-gas',
+  'fresh-air', 'ducting',
+] as const;
+
+const navAria: Record<Locale, string> = {
+  id: 'Navigasi utama', en: 'Main navigation', zh: '主导航', ja: 'メインナビゲーション', ko: '주 내비게이션', ar: 'التنقل الرئيسي',
+};
+
+const brandAria: Record<Locale, string> = {
+  id: 'Solusi Dapur Restoran — Beranda',
+  en: 'Solusi Dapur Restoran — Home',
+  zh: 'Solusi Dapur Restoran — 首页',
+  ja: 'Solusi Dapur Restoran — ホーム',
+  ko: 'Solusi Dapur Restoran — 홈',
+  ar: 'Solusi Dapur Restoran — الرئيسية',
+};
+
+const nav: NavItem[] = [
+  { labelKey: 'nav.home',     href: localizeUrl('/', locale) },
+  { labelKey: 'nav.about',    href: localizeUrl('/about/', locale) },
+  {
+    labelKey: 'nav.services',
+    href: localizeUrl('/services/', locale),
+    children: catSlugs.map((slug) => ({
+      label: serviceCopy(locale, slug)?.title ?? slug,
+      href: localizeUrl(`/services/${slug}/`, locale),
+    })),
+  },
+  { labelKey: 'nav.articles', href: localizeUrl('/artikel/', locale) },
+  { labelKey: 'nav.contact',  href: localizeUrl('/contact/', locale) },
+];
+
+/* "Active" check has to compare normalized paths (locale-prefix stripped). */
+const normalize = (p: string) => p.replace(/^\/(en|zh|ja|ar)(\/|$)/, '/').replace(/\/$/, '') || '/';
+const currentPath = normalize(pathname);
+const isActive = (href: string) => {
+  const np = normalize(href);
+  return np === '/' ? currentPath === '/' : currentPath.startsWith(np);
+};
+
+const waHref = buildWA(waMessages.generic());
+---
+<header class="site-header">
+  <div class="site-header__inner shell shell--wide">
+    <a href={localizeUrl('/', locale)} class="brand" aria-label={brandAria[locale]}>
+      <span class="brand__badge" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <text x="16" y="20" text-anchor="middle" font-family="Sora, Inter, sans-serif" font-size="10" font-weight="600" fill="currentColor">SDR</text>
+        </svg>
+      </span>
+      <span class="brand__wordmark">
+        <span class="brand__name">Solusi Dapur Restoran</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label={navAria[locale]}>
+      <ul class="site-nav__list">
+        {nav.map((item) => (
+          <li class={`site-nav__item ${item.children ? 'has-children' : ''}`}>
+            <a
+              href={item.href}
+              class={`site-nav__link ${isActive(item.href) ? 'is-active' : ''}`}
+            >
+              {t(item.labelKey, locale)}
+            </a>
+            {item.children && (
+              <ul class="site-nav__menu">
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      class={`site-nav__sublink ${isActive(child.href) ? 'is-active' : ''}`}
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <LanguageSwitch />
+      <a class="header-wa" href={waHref} target="_blank" rel="noopener noreferrer" aria-label={t('wa.label', locale)}>
+        {t('header.cta', locale)}
+      </a>
+    </div>
+
+    <button class="hamburger" type="button" aria-label={t('header.menuOpen', locale)} aria-expanded="false" data-toggle="mobile-menu" data-label-open={t('header.menuOpen', locale)} data-label-close={t('header.menuClose', locale)}>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" data-state="closed" aria-hidden="true">
+  <div class="mobile-menu__lang">
+    <LanguageSwitch />
+  </div>
+  <ul class="mobile-menu__list">
+    {nav.map((item) => (
+      <li class="mobile-menu__item">
+        <a href={item.href} class="mobile-menu__link">{t(item.labelKey, locale)}</a>
+        {item.children && (
+          <ul class="mobile-menu__sublist">
+            {item.children.map((child) => (
+              <li><a href={child.href} class="mobile-menu__sublink">{child.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+  <a class="mobile-menu__cta" href={waHref} target="_blank" rel="noopener noreferrer">
+    {t('header.cta', locale)} <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<style>
+  /* Glass header */
+  .site-header {
+    position: sticky; top: 0;
+    z-index: 50;
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-10);
+  }
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    height: 64px;
+  }
+
+  /* Brand */
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
+  .brand__badge { display: inline-flex; color: var(--text); }
+  .brand__wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand__name {
+    font-size: 14px;
+    font-weight: 530;
+    color: inherit;
+  }
+
+  /* Nav */
+  .site-nav__list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; gap: 28px; justify-content: center;
+  }
+  .site-nav__item { position: relative; }
+  .site-nav__item.has-children { padding-block: 22px; margin-block: -22px; }
+  .site-nav__link {
+    font-size: 14px;
+    font-weight: 490;
+    line-height: 1.4em;
+    color: var(--text-muted);
+    padding: 8px 0;
+    transition: color 0.2s var(--ease);
+    position: relative;
+    display: inline-block;
+  }
+  .site-nav__link:hover { color: var(--text); }
+  .site-nav__link.is-active {
+    color: var(--text);
+    font-weight: 530;
+  }
+  .site-nav__link.is-active::after {
+    content: '';
+    position: absolute; bottom: 2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--action);
+    border-radius: 999px;
+  }
+
+  .site-nav__menu {
+    position: absolute; top: 100%; left: -16px;
+    padding-top: 14px;
+    background: transparent;
+    list-style: none; margin: 0;
+    min-width: 240px;
+    opacity: 0; pointer-events: none; transform: translateY(-4px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .site-nav__menu > li {
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line-10);
+  }
+  .site-nav__menu > li + li { border-top: 0; }
+  .site-nav__menu > li:first-child { border-radius: 8px 8px 0 0; }
+  .site-nav__menu > li:last-child  { border-radius: 0 0 8px 8px; }
+  .has-children:hover .site-nav__menu,
+  .has-children:focus-within .site-nav__menu {
+    opacity: 1; pointer-events: auto; transform: translateY(0);
+  }
+  .site-nav__sublink {
+    display: block; padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 490;
+    color: var(--text-muted);
+    transition: all 0.2s var(--ease);
+  }
+  .site-nav__sublink:hover, .site-nav__sublink.is-active {
+    color: var(--action);
+    background: var(--line-5);
+  }
+
+  /* Actions cluster */
+  .site-header__actions {
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+
+  /* Header CTA */
+  .header-wa {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    background: var(--action);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 530;
+    line-height: 1;
+    transition: box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
+    box-shadow:
+      0 1px 2px rgba(0, 153, 255, 0.20),
+      0 2px 4px rgba(0, 153, 255, 0.20);
+  }
+  .header-wa:hover { box-shadow: 0 4px 12px rgba(0, 153, 255, 0.32); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    width: 40px; height: 40px;
+    flex-direction: column; gap: 5px; justify-content: center; align-items: center;
+    background: transparent;
+    border: 1px solid var(--line-15);
+    border-radius: 8px;
+  }
+  .hamburger span {
+    display: block; width: 18px; height: 1.5px;
+    background: var(--text); transition: transform 0.2s var(--ease);
+  }
+  .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile drawer */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 64px 0 0 0;
+    background: rgba(8, 8, 8, 0.95);
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+    z-index: 60;
+  }
+  .mobile-menu[data-state="open"] { display: block; }
+  .mobile-menu__lang {
+    padding: var(--space-lg) var(--gutter) 0;
+  }
+  .mobile-menu__list { list-style: none; margin: 0; padding: var(--space-lg) var(--gutter); }
+  .mobile-menu__link {
+    display: block; padding: 16px 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--line-10);
+    line-height: 1.1;
+  }
+  .mobile-menu__sublist { list-style: none; padding: 12px 0 16px; margin: 0; }
+  .mobile-menu__sublink {
+    display: block; padding: 6px 0;
+    font-size: 14px; font-weight: 400;
+    color: var(--text-soft);
+  }
+  .mobile-menu__cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 24px var(--gutter) 32px;
+    padding: 14px 22px;
+    background: var(--action); color: #fff;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 530;
+    box-shadow: 0 4px 12px rgba(0, 153, 255, 0.32);
+  }
+
+  @media (max-width: 1024px) {
+    .site-header__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-nav { display: none; }
+    .header-wa { display: none; }
+    /* Keep the language switch visible on mobile next to hamburger */
+    .site-header__actions { gap: 8px; }
+    .hamburger { display: inline-flex; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector('[data-toggle="mobile-menu"]') as HTMLButtonElement | null;
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    const labelOpen  = btn.dataset.labelOpen  ?? 'Buka menu';
+    const labelClose = btn.dataset.labelClose ?? 'Tutup menu';
+    btn.addEventListener('click', () => {
+      const isOpen = menu.getAttribute('data-state') === 'open';
+      menu.setAttribute('data-state', isOpen ? 'closed' : 'open');
+      menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      btn.setAttribute('aria-label', isOpen ? labelOpen : labelClose);
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    });
+  }
+</script>

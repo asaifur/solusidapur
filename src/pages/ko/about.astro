@@ -1,0 +1,161 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { Image } from 'astro:assets';
+import site from '../../content/site.json' with { type: 'json' };
+import CtaBlock from '../../components/sections/CtaBlock.astro';
+import { aboutImages } from '../../lib/images';
+import { t } from '../../lib/i18n';
+import { aboutCopy } from '../../lib/page-copy';
+
+const detailPhoto = aboutImages.half;
+const workshopPhoto = aboutImages.workshop;
+const c = aboutCopy.ko;
+---
+<PageLayout title={t('meta.about.title', 'ko')} description={t('meta.about.desc', 'ko')}>
+  <section class="ab-hero">
+    <div class="shell ab-hero__shell">
+      <div class="ab-hero__copy">
+        <span class="ab-hero__num">{c.hero.num}</span>
+        <h1 class="ab-hero__title">{c.hero.title}</h1>
+        <p class="ab-hero__lead">{c.hero.lead(site.legalName, site.establishedYear)}</p>
+      </div>
+      <div class="ab-hero__visual">
+        <Image src={detailPhoto} alt="스테인리스 제작 디테일" widths={[480, 720, 1024]} sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-story">
+    <div class="shell ab-story__shell">
+      <div class="ab-story__col">
+        <span class="ab-story__num">{c.story.num1}</span>
+        <h2>{c.story.h1}</h2>
+        <p>{c.story.p1(site.address.district, site.address.city)}</p>
+        <p>
+          {c.story.p2}<strong>{c.story.strong}</strong>。
+        </p>
+      </div>
+      <div class="ab-story__col">
+        <span class="ab-story__num">{c.story.num2}</span>
+        <h2>{c.story.h2}</h2>
+        <ul class="ab-story__list">
+          {c.story.items.map((it) => (
+            <li><span>{it.k}</span><span>{it.v}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-strip">
+    <Image src={workshopPhoto} alt="데폭 Tapos 워크숍" widths={[640, 1024, 1600, 2000]} sizes="100vw" />
+    <div class="ab-strip__overlay"></div>
+    <div class="shell ab-strip__copy">
+      <span class="ab-strip__num">{c.strip.num}</span>
+      <h2>{c.strip.h}</h2>
+      <p>{c.strip.p1}</p>
+      <p class="ab-strip__addr">{site.address.street}, {site.address.neighborhood}, {site.address.district}, {site.address.city}</p>
+    </div>
+  </section>
+
+  <section class="ab-values">
+    <div class="shell">
+      <header class="ab-values__head">
+        <span class="ab-values__num">{c.values.num}</span>
+        <h2>{c.values.h}</h2>
+      </header>
+      <div class="ab-values__grid">
+        {c.values.items.map((v) => (
+          <article class="value">
+            <span class="value__n">{v.n}</span>
+            <h3 class="value__h">{v.h}</h3>
+            <p class="value__p">{v.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-milestones">
+    <div class="shell">
+      <header class="ab-milestones__head">
+        <span class="ab-milestones__num">{c.milestones.num}</span>
+        <h2>{c.milestones.h}</h2>
+      </header>
+      <ol class="ab-milestones__list">
+        {c.milestones.items.map((m) => (
+          <li class="ms">
+            <span class="ms__y">{m.y}</span>
+            <h3 class="ms__t">{m.t}</h3>
+            <p class="ms__d">{m.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBlock
+    num={c.cta.num}
+    eyebrow={c.cta.eyebrow}
+    title={c.cta.title}
+    body={c.cta.body}
+  />
+</PageLayout>
+
+<style>
+  .ab-hero { background: var(--canvas); padding-block: var(--space-section); }
+  .ab-hero__shell { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-xxl); align-items: center; }
+  .ab-hero__num, .ab-story__num, .ab-strip__num, .ab-values__num, .ab-milestones__num {
+    display: inline-block; font-size: var(--fs-label); font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); margin-bottom: var(--space-md);
+  }
+  .ab-strip__num { color: var(--on-dark); }
+  .ab-hero__title { margin: 0 0 var(--space-lg); font-family: var(--font-display); font-size: var(--fs-display-xl-resp); font-weight: 700; line-height: 1.05; color: var(--ink); }
+  .ab-hero__lead { color: var(--body-strong); font-weight: 300; line-height: 1.55; max-width: 60ch; font-size: var(--fs-title-md); margin: 0; }
+  .ab-hero__visual { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-card); }
+  .ab-hero__visual img { width: 100%; height: 100%; object-fit: cover; }
+
+  .ab-story { background: var(--surface-soft); padding-block: var(--space-section); border-block: 1px solid var(--hairline); }
+  .ab-story__shell { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xxl); }
+  .ab-story h2 { margin: 0 0 var(--space-md); font-family: var(--font-display); font-size: var(--fs-display-md-resp); font-weight: 700; line-height: 1.15; color: var(--ink); }
+  .ab-story p { color: var(--body); font-weight: 300; line-height: 1.55; max-width: 56ch; margin: 0 0 var(--space-md); }
+  .ab-story strong { color: var(--ink); font-weight: 700; }
+  .ab-story__list { list-style: none; margin: 0; padding: 0; }
+  .ab-story__list li { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); align-items: center; padding: var(--space-md) 0; border-bottom: 1px solid var(--hairline); }
+  .ab-story__list li > span:first-child { color: var(--ink); font-weight: 700; font-size: var(--fs-body-md); }
+  .ab-story__list li > span:last-child { color: var(--body); text-align: right; font-size: var(--fs-body-sm); font-weight: 300; }
+
+  .ab-strip { position: relative; min-height: 60vh; overflow: hidden; isolation: isolate; background: var(--surface-dark); color: var(--on-dark); }
+  .ab-strip > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) brightness(0.45); z-index: -2; }
+  .ab-strip__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(26,33,41,0.92), rgba(26,33,41,0.4) 60%, rgba(26,33,41,0.2)); }
+  .ab-strip__copy { padding-block: var(--space-section); max-width: 60ch; }
+  .ab-strip__copy h2 { margin: 0 0 var(--space-md); font-family: var(--font-display); font-size: var(--fs-display-lg-resp); font-weight: 700; line-height: 1.1; color: var(--on-dark); }
+  .ab-strip__copy p { color: var(--on-dark-soft); font-weight: 300; line-height: 1.55; margin: 0 0 var(--space-md); }
+  .ab-strip__addr { font-size: var(--fs-label); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--on-dark); }
+
+  .ab-values { padding-block: var(--space-section); background: var(--canvas); }
+  .ab-values__head { margin-bottom: var(--space-xxl); }
+  .ab-values__head h2 { margin: 0; font-family: var(--font-display); font-size: var(--fs-display-lg-resp); font-weight: 700; line-height: 1.1; color: var(--ink); }
+  .ab-values__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  .value { background: var(--surface-card); padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+  .value__n { font-size: var(--fs-label); font-weight: 700; letter-spacing: 1.5px; color: var(--ink); text-transform: uppercase; }
+  .value__h { margin: 0; font-family: var(--font-display); font-size: var(--fs-title-lg); font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .value__p { color: var(--body); font-weight: 300; line-height: 1.55; margin: 0; font-size: var(--fs-body-sm); }
+
+  .ab-milestones { padding-block: var(--space-section); background: var(--surface-soft); border-block: 1px solid var(--hairline); }
+  .ab-milestones__head { margin-bottom: var(--space-xxl); }
+  .ab-milestones__head h2 { margin: 0; font-family: var(--font-display); font-size: var(--fs-display-lg-resp); font-weight: 700; line-height: 1.1; color: var(--ink); }
+  .ab-milestones__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .ms { display: grid; grid-template-columns: 100px 1fr; gap: var(--space-xl); padding: var(--space-lg) 0; border-bottom: 1px solid var(--hairline); }
+  .ms:first-child { border-top: 1px solid var(--hairline); }
+  .ms__y { font-family: var(--font-display); font-size: var(--fs-display-sm); font-weight: 700; line-height: 1; color: var(--primary); }
+  .ms__t { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-size: var(--fs-title-md); font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .ms__d { color: var(--body); font-weight: 300; line-height: 1.55; margin: 0; max-width: 60ch; font-size: var(--fs-body-sm); }
+
+  @media (max-width: 900px) {
+    .ab-hero__shell, .ab-story__shell, .ab-values__grid { grid-template-columns: 1fr; }
+    .ab-story__list li { grid-template-columns: 1fr; gap: 4px; }
+    .ab-story__list li > span:last-child { text-align: left; }
+    .ms { grid-template-columns: 1fr; gap: var(--space-xs); }
+  }
+</style>

@@ -1,0 +1,39 @@
+{
+  "name": "Solusi Dapur Restoran",
+  "legalName": "CV. Solusi Dapur Restoran",
+  "shortName": "Solusi Dapur",
+  "tagline": "Fabrikasi dapur stainless. Ducting & gas komersil. Sejak 2016.",
+  "establishedYear": 2016,
+  "phone": "+62 812-3960-2788",
+  "phoneRaw": "6281239602788",
+  "whatsapp": "https://wa.link/fjwa1b",
+  "whatsappRaw": "6281239602788",
+  "email": "info@solusidapurrestoran.com",
+  "address": {
+    "street": "Jalan Raya Bhakti Abri No.10, RT 02/10",
+    "neighborhood": "Sukamaju Baru",
+    "district": "Tapos",
+    "city": "Depok",
+    "region": "Jawa Barat",
+    "country": "Indonesia",
+    "postalCode": "16455"
+  },
+  "hours": "Senin–Sabtu, 08.00–17.00 WIB (UTC+7)",
+  "social": {
+    "instagram": "https://instagram.com/solusidapurrestoran",
+    "youtube": "https://youtube.com/@solusidapurrestoran",
+    "twitter": "https://twitter.com/solusidapurrestoran"
+  },
+  "stats": {
+    "yearsExperience": 10,
+    "projectsCompleted": 240,
+    "kitchensFabricated": 180,
+    "stainlessGrades": ["201", "304", "316"]
+  },
+  "primaryServices": [
+    "Fabrikasi peralatan dapur stainless custom",
+    "Instalasi ducting & exhaust hood",
+    "Instalasi gas LPG / PNG komersil",
+    "Konsultasi & desain layout 3D"
+  ]
+}

@@ -1,0 +1,169 @@
+---
+import site from '../../content/site.json' with { type: 'json' };
+import { buildWA, waMessages } from '../../lib/wa';
+import { t, localizeUrl, type Locale } from '../../lib/i18n';
+import { serviceCopy } from '../../lib/page-copy';
+
+const locale: Locale = (Astro.currentLocale as Locale) ?? 'id';
+const year = new Date().getFullYear();
+const waHref = buildWA(waMessages.generic());
+
+const catSlugs = [
+  'cooking-equipment', 'working-equipment', 'washing-equipment',
+  'baking-equipment', 'bar-display', 'instalasi-gas',
+  'fresh-air', 'ducting',
+] as const;
+---
+<footer class="site-footer">
+  <div class="shell shell--wide site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="site-footer__badge" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <text x="16" y="20" text-anchor="middle" font-family="Sora, Inter, sans-serif" font-size="10" font-weight="600" fill="currentColor">SDR</text>
+          </svg>
+        </span>
+        <p class="site-footer__name">Solusi Dapur Restoran</p>
+        <p class="site-footer__tag">{t('footer.tagline', locale)}</p>
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="site-footer__cta">
+          {t('footer.cta', locale)} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <p class="site-footer__col-h">{t('footer.col.services', locale)}</p>
+          <ul>
+            {catSlugs.map((slug) => (
+              <li>
+                <a href={localizeUrl(`/services/${slug}/`, locale)}>
+                  {serviceCopy(locale, slug)?.title ?? slug}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <p class="site-footer__col-h">{t('footer.col.company', locale)}</p>
+          <ul>
+            <li><a href={localizeUrl('/about/', locale)}>{t('footer.about', locale)}</a></li>
+            <li><a href={localizeUrl('/services/', locale)}>{t('footer.allServices', locale)}</a></li>
+            <li><a href={localizeUrl('/artikel/', locale)}>{t('footer.articles', locale)}</a></li>
+            <li><a href={localizeUrl('/contact/', locale)}>{t('footer.contact', locale)}</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <p class="site-footer__col-h">{t('footer.col.contact', locale)}</p>
+          <ul>
+            <li><a href={`tel:${site.phoneRaw}`}>{site.phone}</a></li>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>{t('cta.hoursValue', locale)}</li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <p class="site-footer__col-h">{t('footer.col.social', locale)}</p>
+          <ul>
+            <li><a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
+            <li><a href={site.social.twitter} target="_blank" rel="noopener noreferrer">Twitter ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>{t('footer.rights', locale, { year })}</span>
+      <span>{t('footer.crafted', locale)}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--surface-1);
+    color: var(--text-muted);
+    padding-block: 64px 24px;
+    border-top: 1px solid var(--line-10);
+  }
+  .site-footer__inner { display: grid; gap: 48px; }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line-10);
+  }
+  .site-footer__badge { display: inline-flex; color: var(--text); margin-bottom: 16px; }
+  .site-footer__name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-variation-settings: "opsz" 24, "wght" 600;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  .site-footer__tag {
+    color: var(--text-muted);
+    font-weight: 400;
+    margin: 0 0 16px;
+    max-width: 32ch;
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  .site-footer__cta {
+    display: inline-flex; gap: 8px; align-items: center;
+    color: var(--action);
+    font-size: 13px;
+    font-weight: 530;
+    transition: gap 0.2s var(--ease);
+  }
+  .site-footer__cta:hover { gap: 12px; }
+
+  .site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .site-footer__col-h {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 530;
+    color: var(--text);
+    margin: 0 0 16px;
+  }
+  .site-footer__col ul {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 8px;
+  }
+  .site-footer__col a, .site-footer__col li {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  .site-footer__col a:hover { color: var(--action); }
+
+  .site-footer__bottom {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-7);
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  @media (max-width: 1024px) {
+    .site-footer__top { grid-template-columns: 1fr; }
+    .site-footer__cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .site-footer__cols { grid-template-columns: 1fr; }
+  }
+</style>

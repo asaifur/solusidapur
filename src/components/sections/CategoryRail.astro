@@ -1,0 +1,347 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Blueprint from '../ui/Blueprint.astro';
+import { categoryCovers } from '../../lib/images';
+import { t, localizeUrl, type Locale } from '../../lib/i18n';
+import { serviceCopy } from '../../lib/page-copy';
+
+const locale: Locale = (Astro.currentLocale as Locale) ?? 'id';
+
+const cats = (await getCollection('services', (e) => e.data.kind === 'category')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+/* Per-category accent + 4-letter tag (sentence-case) */
+const accents: Record<string, string> = {
+  'cooking-equipment': 'cat-orange',
+  'working-equipment': 'cat-cyan',
+  'washing-equipment': 'cat-green',
+  'baking-equipment':  'cat-yellow',
+  'bar-display':       'cat-magenta',
+  'instalasi-gas':     'cat-red',
+  'fresh-air':         'cat-violet',
+  'ducting':           'cat-purple',
+};
+const accentLabel: Record<string, string> = {
+  'cooking-equipment': 'Cook',
+  'working-equipment': 'Work',
+  'washing-equipment': 'Wash',
+  'baking-equipment':  'Bake',
+  'bar-display':       'Bar',
+  'instalasi-gas':     'Gas',
+  'fresh-air':         'Air',
+  'ducting':           'Duct',
+};
+
+---
+<section class="rail" id="kategori" data-reveal>
+  <div class="shell shell--wide">
+    <header class="rail__intro">
+      <span class="type-label type-label--soft">{t('rail.eyebrow', locale)}</span>
+      <h2 class="rail__title">{t('rail.title', locale)}</h2>
+      <p class="rail__lead">{t('rail.lead', locale)}</p>
+    </header>
+  </div>
+
+  <div class="rail__viewport" data-rail-viewport tabindex="0" aria-label={t('rail.title', locale)}>
+    <div class="rail__track">
+      {cats.map((c, idx) => {
+        const slug = c.id.replace('.md', '');
+        const cover = categoryCovers[slug];
+        const accClass = accents[slug] ?? 'cat-cyan';
+        const accLabel = accentLabel[slug] ?? 'Cat';
+        const sc = serviceCopy(locale, slug);
+        const title = sc?.title ?? c.data.title;
+        const blurb = sc?.blurb ?? c.data.blurb;
+        return (
+          <a class="cat-card-link" href={localizeUrl(`/services/${slug}/`, locale)}>
+            <article class="cat-card">
+              <div class="cat-card__plate">
+                <div class="cat-card__bp">
+                  <Blueprint kind={(c.data.blueprintKey ?? 'workTable') as any} ariaLabel={title} showFrame={false} />
+                </div>
+                {cover && (
+                  <Image
+                    class="cat-card__photo"
+                    src={cover}
+                    alt={title}
+                    widths={[360, 540, 720]}
+                    sizes="(max-width: 900px) 80vw, 28vw"
+                    loading="lazy"
+                  />
+                )}
+                <span class={`cat-card__tag tag tag--${accClass}`}>{accLabel}</span>
+              </div>
+              <div class="cat-card__body">
+                <span class="cat-card__num">0{idx + 1}</span>
+                <h3 class="cat-card__h">{title}</h3>
+                <p class="cat-card__blurb">{blurb}</p>
+                <span class="cat-card__cta">{t('cta.learnMore', locale)} <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="shell shell--wide rail__controls" aria-hidden="true">
+    <span class="rail__hint">{t('rail.hint', locale)}</span>
+    <div class="rail__progress">
+      <span class="rail__progress-bar" data-rail-bar></span>
+    </div>
+    <div class="rail__nav">
+      <button class="rail__btn" type="button" data-rail-prev aria-label={t('rail.prev', locale)}>‹</button>
+      <button class="rail__btn" type="button" data-rail-next aria-label={t('rail.next', locale)}>›</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rail { background: var(--canvas); padding-block: var(--space-section); overflow: hidden; }
+  .rail__intro {
+    max-width: 720px;
+    margin: 0 auto var(--space-xxl);
+    text-align: center;
+    display: grid; gap: 16px;
+  }
+  .rail__title {
+    margin: 12px 0 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-display-lg-resp);
+    font-variation-settings: "opsz" 24, "wght" 600;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--text);
+  }
+  .rail__lead { color: var(--text-muted); font-weight: 400; line-height: 1.55; margin: 0; }
+
+  .rail__viewport {
+    overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-inline: var(--gutter);
+    padding-bottom: 16px;
+  }
+  .rail__viewport::-webkit-scrollbar { display: none; }
+
+  .rail__track {
+    display: grid; grid-auto-flow: column;
+    grid-auto-columns: clamp(280px, 26vw, 320px);
+    gap: 16px;
+  }
+
+  .cat-card-link { display: block; height: 100%; scroll-snap-align: start; }
+  .cat-card {
+    background: var(--surface-2);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    display: flex; flex-direction: column;
+    color: var(--text);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  .cat-card-link:hover .cat-card { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); }
+
+  .cat-card__plate {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    background: var(--surface-3);
+    overflow: hidden; isolation: isolate;
+  }
+  .cat-card__bp {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    padding: 16px;
+    transition: opacity 0.3s var(--ease);
+    z-index: 1;
+  }
+  .cat-card__bp :global(.bp-grid line) { stroke: rgba(255,255,255,0.05); }
+  .cat-card__bp :global(.bp-subject :is(path, line, polyline, circle, rect)) { stroke: rgba(255,255,255,0.85); }
+  .cat-card__bp :global(.bp-text) { fill: rgba(255,255,255,0.55); }
+  .cat-card__photo {
+    position: absolute !important; inset: 0;
+    width: 100% !important; height: 100% !important;
+    object-fit: cover;
+    opacity: 0; transform: scale(1.04);
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.3s var(--ease);
+    z-index: 2;
+  }
+  .cat-card-link:hover .cat-card__photo { opacity: 1; transform: scale(1); }
+  .cat-card-link:hover .cat-card__bp { opacity: 0.18; }
+
+  .cat-card__tag {
+    position: absolute; top: 12px; left: 12px; z-index: 3;
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 530;
+    backdrop-filter: blur(8px);
+  }
+  .tag--cat-cyan    { background: rgba(34, 221, 221, 0.15); color: var(--cat-cyan); }
+  .tag--cat-purple  { background: rgba(102, 0, 255, 0.20); color: #b78aff; }
+  .tag--cat-violet  { background: rgba(153, 0, 255, 0.20); color: #c97aff; }
+  .tag--cat-orange  { background: rgba(253, 119, 2, 0.15); color: var(--cat-orange); }
+  .tag--cat-yellow  { background: rgba(255, 187, 0, 0.15); color: var(--cat-yellow); }
+  .tag--cat-green   { background: rgba(76, 217, 99, 0.15); color: var(--cat-green); }
+  .tag--cat-magenta { background: rgba(255, 0, 102, 0.18); color: var(--cat-magenta); }
+  .tag--cat-red     { background: rgba(255, 0, 34, 0.18); color: #ff6b7a; }
+
+  .cat-card__body { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .cat-card__num { font-family: var(--font-mono); font-size: 11px; color: var(--text-soft); }
+  .cat-card__h {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-variation-settings: "opsz" 24, "wght" 600;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text); margin: 0;
+  }
+  .cat-card__blurb { color: var(--text-muted); font-weight: 400; line-height: 1.5; font-size: 14px; margin: 0; }
+  .cat-card__cta {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 530;
+    color: var(--action);
+    display: inline-flex; gap: 4px;
+    transition: gap 0.25s var(--ease);
+  }
+  .cat-card-link:hover .cat-card__cta { gap: 8px; }
+
+  .rail__controls {
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center; gap: 24px;
+    margin-top: 24px;
+  }
+  .rail__hint { font-size: 12px; color: var(--text-soft); white-space: nowrap; }
+  .rail__progress { height: 2px; background: var(--line-10); border-radius: 999px; position: relative; overflow: hidden; }
+  .rail__progress-bar {
+    display: block; height: 100%; width: 100%;
+    background: var(--text);
+    transform-origin: left; transform: scaleX(0.12);
+    transition: transform var(--duration) var(--ease);
+  }
+  .rail__nav { display: inline-flex; gap: 4px; }
+  .rail__btn {
+    width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line-15);
+    background: var(--surface-2);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 16px; line-height: 1;
+    transition: all var(--duration) var(--ease);
+  }
+  .rail__btn:hover { background: var(--surface-3); border-color: var(--line-25); }
+  .rail__btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  @media (max-width: 900px) {
+    .rail__controls { grid-template-columns: 1fr auto; }
+    .rail__progress { display: none; }
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, track } from '../../lib/gsap';
+  import { prefersReducedMotion } from '../../lib/reduced-motion';
+
+  const viewport = document.querySelector<HTMLElement>('[data-rail-viewport]');
+  const bar = document.querySelector<HTMLElement>('[data-rail-bar]');
+  const prevBtn = document.querySelector<HTMLButtonElement>('[data-rail-prev]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('[data-rail-next]');
+
+  if (viewport) {
+    const updateBar = () => {
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      const ratio = max > 0 ? viewport.scrollLeft / max : 0;
+      if (bar) bar.style.transform = `scaleX(${0.12 + ratio * 0.88})`;
+      if (prevBtn) prevBtn.disabled = viewport.scrollLeft <= 1;
+      if (nextBtn) nextBtn.disabled = viewport.scrollLeft >= max - 1;
+    };
+    updateBar();
+    viewport.addEventListener('scroll', updateBar, { passive: true });
+    window.addEventListener('resize', updateBar);
+
+    viewport.addEventListener('wheel', (e) => {
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      if (max <= 0) return;
+      const dy = e.deltaY;
+      if (Math.abs(e.deltaX) > Math.abs(dy)) return;
+      const atStart = viewport.scrollLeft <= 0 && dy < 0;
+      const atEnd = viewport.scrollLeft >= max && dy > 0;
+      if (atStart || atEnd) return;
+      e.preventDefault();
+      viewport.scrollBy({ left: dy, behavior: 'auto' });
+    }, { passive: false });
+
+    const DRAG_THRESHOLD = 6;
+    let pointerDownX = 0, pointerDownId = 0;
+    let primed = false, dragging = false, didDrag = false, startScroll = 0;
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      primed = true; dragging = false;
+      pointerDownX = e.clientX; pointerDownId = e.pointerId;
+      startScroll = viewport.scrollLeft;
+    });
+    viewport.addEventListener('pointermove', (e) => {
+      if (!primed) return;
+      const dx = e.clientX - pointerDownX;
+      if (!dragging && Math.abs(dx) > DRAG_THRESHOLD) {
+        dragging = true; didDrag = true;
+        try { viewport.setPointerCapture(pointerDownId); } catch {}
+        viewport.style.cursor = 'grabbing';
+      }
+      if (dragging) { e.preventDefault(); viewport.scrollLeft = startScroll - dx; }
+    });
+    const endPointer = (e: PointerEvent) => {
+      if (!primed) return;
+      if (dragging) { try { viewport.releasePointerCapture(pointerDownId); } catch {} viewport.style.cursor = ''; }
+      primed = false; dragging = false;
+    };
+    viewport.addEventListener('pointerup', endPointer);
+    viewport.addEventListener('pointercancel', endPointer);
+    viewport.addEventListener('click', (e) => {
+      if (didDrag) { e.preventDefault(); e.stopPropagation(); didDrag = false; }
+    }, true);
+
+    const step = () => {
+      const card = viewport.querySelector('.cat-card-link') as HTMLElement | null;
+      if (!card) return viewport.clientWidth * 0.6;
+      const styles = getComputedStyle(viewport.querySelector('.rail__track') as HTMLElement);
+      const gap = parseFloat(styles.gap || '16');
+      return card.offsetWidth + gap;
+    };
+    prevBtn?.addEventListener('click', () => viewport.scrollBy({ left: -step(), behavior: 'smooth' }));
+    nextBtn?.addEventListener('click', () => viewport.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
+
+  if (!prefersReducedMotion()) {
+    document.querySelectorAll<HTMLElement>('.rail .cat-card__plate').forEach((plate) => {
+      const strokes = plate.querySelectorAll<SVGGeometryElement>(
+        '.bp-subject :is(path, line, polyline, circle, rect)',
+      );
+      if (!strokes.length) return;
+      strokes.forEach((s) => {
+        try {
+          const len = s.getTotalLength?.() ?? 0;
+          if (len) { s.style.strokeDasharray = String(len); s.style.strokeDashoffset = String(len); }
+        } catch {}
+      });
+      track(
+        ScrollTrigger.create({
+          trigger: plate, start: 'top 90%', once: true,
+          onEnter: () => {
+            gsap.to(strokes, { strokeDashoffset: 0, duration: 1.0, stagger: 0.01, ease: 'power1.inOut' });
+          },
+        }),
+      );
+    });
+  }
+</script>

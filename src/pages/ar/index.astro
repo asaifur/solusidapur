@@ -1,0 +1,54 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PinnedHero from '../../components/sections/PinnedHero.astro';
+import ServicePillars from '../../components/sections/ServicePillars.astro';
+import StatsStrip from '../../components/sections/StatsStrip.astro';
+import CategoryRail from '../../components/sections/CategoryRail.astro';
+import MaterialGrades from '../../components/sections/MaterialGrades.astro';
+import ProcessTimeline from '../../components/sections/ProcessTimeline.astro';
+import ClientMarquee from '../../components/sections/ClientMarquee.astro';
+import CtaBlock from '../../components/sections/CtaBlock.astro';
+import MonoTicker from '../../components/ui/MonoTicker.astro';
+import site from '../../content/site.json' with { type: 'json' };
+import { t } from '../../lib/i18n';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  name: site.name,
+  legalName: site.legalName,
+  description: 'ورشة تصنيع مطابخ تجارية. ستانلس 201/304/316. مجاري وغاز. منذ 2016.',
+  foundingDate: String(site.establishedYear),
+  url: 'https://www.solusidapurrestoran.com',
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: 'ID',
+  },
+  openingHours: 'Mo-Sa 08:00-17:00',
+  sameAs: [site.social.instagram, site.social.youtube, site.social.twitter],
+};
+---
+<PageLayout
+  title={t('meta.home.title', 'ar')}
+  description={t('meta.home.desc', 'ar')}
+  jsonLd={orgSchema}
+>
+  <PinnedHero />
+  <ServicePillars />
+  <StatsStrip />
+  <CategoryRail />
+  <MaterialGrades />
+  <MonoTicker
+    items={['NSF درجة غذائية', '304 / 316', 'تصنيع مخصص', 'مطابخ تجارية', '06°23\'N · 106°50\'E']}
+    speed={50}
+  />
+  <ProcessTimeline />
+  <ClientMarquee />
+  <CtaBlock />
+</PageLayout>

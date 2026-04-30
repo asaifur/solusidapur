@@ -1,0 +1,80 @@
+---
+export interface Props {
+  items?: string[];
+  speed?: number;
+  variant?: 'default' | 'on-dark';
+  class?: string;
+}
+const {
+  items = [
+    'Sejak 2016',
+    'Workshop · Depok ID',
+    'Stainless 201 / 304 / 316',
+    'WhatsApp Ready',
+    'Custom Fabrication',
+    'Gas · Ducting · Fresh Air',
+  ],
+  speed = 50,
+  variant = 'default',
+  class: klass = '',
+} = Astro.props;
+
+const repeated = [...items, ...items, ...items, ...items];
+---
+<div
+  class={`mono-ticker mono-ticker--${variant} ${klass}`}
+  role="marquee"
+  aria-hidden="true"
+  style={`--ticker-speed: ${speed}s;`}
+>
+  <div class="mono-ticker__track">
+    {repeated.map((t) => (
+      <span class="mono-ticker__item">
+        <span class="mono-ticker__sep" aria-hidden="true">·</span>
+        <span>{t}</span>
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .mono-ticker {
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface-soft);
+    border-block: 1px solid var(--hairline);
+  }
+  .mono-ticker--on-dark {
+    background: var(--surface-dark);
+    border-color: var(--surface-dark-elevated);
+  }
+  .mono-ticker__track {
+    display: flex;
+    gap: 48px;
+    padding-block: 14px;
+    white-space: nowrap;
+    animation: ticker-x var(--ticker-speed, 50s) linear infinite;
+    will-change: transform;
+  }
+  .mono-ticker__item {
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .mono-ticker--on-dark .mono-ticker__item { color: var(--on-dark); }
+  .mono-ticker__sep { color: var(--primary); font-weight: 700; }
+  .mono-ticker--on-dark .mono-ticker__sep { color: var(--on-dark-soft); }
+
+  @keyframes ticker-x {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-25%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mono-ticker__track { animation: none; }
+  }
+</style>

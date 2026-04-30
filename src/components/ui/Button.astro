@@ -1,0 +1,125 @@
+---
+/**
+ * Framer button language —
+ *   primary = action-blue fill, brand glow on hover
+ *   ghost   = transparent + 10% white border, surface-2 on hover
+ *   pill    = rounded-100, smaller padding, used for status / tag CTAs
+ *   wa      = WhatsApp green (kept; matches floating CTA)
+ *
+ * Variable-weight body, single ease cubic-bezier(0.44, 0, 0.56, 1).
+ */
+export interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'ghost' | 'secondary' | 'outline' | 'on-dark' | 'pill' | 'wa';
+  size?: 'sm' | 'md' | 'lg';
+  external?: boolean;
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href, type = 'button',
+  variant = 'primary', size = 'md',
+  external = false, class: klass = '',
+  ariaLabel,
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+const externalAttrs = external && href?.startsWith('http')
+  ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+<Tag
+  {...href ? { href } : { type }}
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, klass]}
+  aria-label={ariaLabel}
+  {...externalAttrs}
+><slot /></Tag>
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px;
+    font-family: var(--font-sans);
+    font-variation-settings: "opsz" 24, "wght" 500;
+    font-weight: 500;
+    line-height: 1.4em;
+    letter-spacing: 0;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition:
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+    cursor: pointer;
+    isolation: isolate;
+  }
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--action-soft);
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Sizes */
+  .btn--sm  { padding: 8px 12px;  font-size: 12px; border-radius: 6px;  height: 32px; }
+  .btn--md  { padding: 10px 16px; font-size: 14px; border-radius: 8px;  height: 40px; }
+  .btn--lg  { padding: 14px 22px; font-size: 16px; border-radius: 10px; height: 48px; }
+
+  /* Primary — Framer cyan-blue with signature glow */
+  .btn--primary {
+    background: var(--action);
+    color: #fff;
+    box-shadow:
+      0 1px 2px rgba(0, 153, 255, 0.20),
+      0 2px 4px rgba(0, 153, 255, 0.20);
+  }
+  .btn--primary:hover {
+    box-shadow: 0 4px 12px rgba(0, 153, 255, 0.32);
+  }
+
+  /* Ghost — transparent + 10% white border */
+  .btn--ghost,
+  .btn--outline,
+  .btn--on-dark {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line-15);
+    box-shadow: inset 0 0 0 1px var(--line-5);
+  }
+  .btn--ghost:hover,
+  .btn--outline:hover,
+  .btn--on-dark:hover {
+    background: var(--surface-2);
+    border-color: var(--line-25);
+  }
+
+  /* Secondary — surface-2 fill, used in mid-density UIs */
+  .btn--secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--line-10);
+  }
+  .btn--secondary:hover { background: var(--surface-3); }
+
+  /* Pill — used as a status/tag CTA */
+  .btn--pill {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--line-10);
+    border-radius: 100px;
+    padding: 6px 12px;
+    font-size: 12px;
+    height: auto;
+    font-variation-settings: "opsz" 24, "wght" 490;
+  }
+  .btn--pill:hover { background: var(--surface-3); }
+
+  /* WhatsApp */
+  .btn--wa {
+    background: #25D366;
+    color: #ffffff;
+    border: 0;
+  }
+  .btn--wa:hover { background: #1ebd5a; }
+</style>
