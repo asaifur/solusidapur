@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale, getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -73,6 +73,9 @@ export const metadata: Metadata = {
   title: 'Solusi Dapur Restoran',
   description: 'Sodara Stainless — fabrikasi stainless custom, ducting, instalasi gas komersil.',
   icons: { icon: '/favicon.svg' },
+};
+
+export const viewport: Viewport = {
   themeColor: '#000000',
 };
 
