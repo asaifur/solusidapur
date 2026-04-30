@@ -8,6 +8,8 @@ import type { Metadata } from 'next';
 import { Link } from '@/i18n/routing';
 import { getPayloadInstance } from '@/lib/payload';
 import { buildMetadata } from '@/lib/metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { articleLd, breadcrumbLd } from '@/lib/jsonLd';
 import { ArticleLayout, type ArticleDoc } from '@/components/layouts/ArticleLayout';
 import styles from './articleDetail.module.css';
 
@@ -59,11 +61,28 @@ export async function generateMetadata({
   const doc = result.docs[0] as any;
   if (!doc) return {};
 
+  const heroImage =
+    doc.heroImage && typeof doc.heroImage === 'object' && 'url' in doc.heroImage
+      ? ((doc.heroImage as { url?: string | null }).url ?? undefined)
+      : undefined;
+
+  const tagStrings: string[] | undefined = Array.isArray(doc.tags)
+    ? (doc.tags as Array<{ tag?: string } | string>)
+        .map((t) => (typeof t === 'string' ? t : (t?.tag ?? '')))
+        .filter(Boolean)
+    : undefined;
+
   return buildMetadata({
     locale,
     path: `/artikel/${slug}/`,
-    title: doc.seoTitle ?? `${doc.title} — Solusi Dapur Restoran`,
+    title: doc.seoTitle ?? doc.title,
     description: doc.seoDescription ?? doc.excerpt ?? '',
+    image: heroImage,
+    type: 'article',
+    publishedTime: doc.publishedAt,
+    modifiedTime: doc.updatedAt ?? doc.publishedAt,
+    authors: doc.author ? [doc.author] : undefined,
+    tags: tagStrings,
   });
 }
 
@@ -134,8 +153,32 @@ export default async function ArticleDetailPage({
   });
   const related = relatedResult.docs as any[];
 
+  const tagStrings: string[] | undefined = articleDoc.tags
+    ?.map((t) => t.tag)
+    .filter(Boolean);
+
+  const jsonLdData = [
+    articleLd({
+      locale,
+      slug,
+      title: articleDoc.title,
+      description: articleDoc.excerpt ?? '',
+      image: articleDoc.heroImage?.url,
+      author: articleDoc.author,
+      publishedAt: articleDoc.publishedAt,
+      modifiedAt: doc.updatedAt ?? articleDoc.publishedAt,
+      tags: tagStrings,
+    }),
+    breadcrumbLd(locale, [
+      { name: 'Home', path: '/' },
+      { name: 'Artikel', path: '/artikel/' },
+      { name: articleDoc.title, path: `/artikel/${slug}/` },
+    ]),
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLdData} />
       <ArticleLayout article={articleDoc} locale={locale} />
 
       {/* ── Related articles ─────────────────────────────────────────── */}
