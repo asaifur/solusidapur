@@ -1,0 +1,31 @@
+.blueprint {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+}
+.blueprint .bpGrid line {
+  stroke: var(--muted-soft);
+  stroke-width: 0.6;
+  opacity: 0.55;
+}
+.blueprint .bpFrame line {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  opacity: 0.55;
+}
+.blueprint .bpSubject :is(path, line, polyline, circle, rect) {
+  stroke: var(--ink);
+  stroke-width: 1;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.bpText {
+  fill: var(--muted);
+  stroke: none;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 6.5px;
+  letter-spacing: 1px;
+}
+.bpTextEnd {
+  text-anchor: end;
+}
