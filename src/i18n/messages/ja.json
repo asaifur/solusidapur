@@ -178,7 +178,27 @@
   },
   "notFound": {
     "title": "404 — ページが見つかりません | Solusi Dapur Restoran",
-    "description": "お探しのページが見つかりませんでした。"
+    "description": "お探しのページが見つかりませんでした。",
+    "num": "404 / 設計図にありません",
+    "heading": "このページは設計図にありません。",
+    "lead": "URL が誤っているか、ページが移動した可能性があります。ホームに戻るか、サービスをご覧ください。",
+    "home": "← ホームへ戻る",
+    "services": "サービスを見る"
+  },
+  "articles": {
+    "metaTitle": "記事 — Solusi Dapur Restoran",
+    "metaDesc": "工房からのノート。材料、設置、安全、ベストプラクティス。",
+    "heroNum": "— / 記事",
+    "heroTitle": "工房からのノート。",
+    "heroLead": "材料、設置、安全、ベストプラクティス。チーム執筆 — マーケティング記事ではありません。",
+    "featuredPrefix": "注目 · ",
+    "read": "記事を読む",
+    "moreNum": "/ その他",
+    "moreH2": "その他の記事。",
+    "ctaNum": "/ トピック",
+    "ctaEyebrow": "記事のご要望",
+    "ctaTitle": "取り上げてほしいキッチン トピックは?",
+    "ctaBody": "材料、ダクト、ガス、業務用キッチンに関するご質問をお送りください。お客様の質問はしばしば記事のトピックになります。"
   },
   "about": {
     "metaTitle": "会社案内 — Solusi Dapur Restoran",

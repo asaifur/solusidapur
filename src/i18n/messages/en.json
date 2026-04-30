@@ -178,7 +178,27 @@
   },
   "notFound": {
     "title": "404 — Page not found | Solusi Dapur Restoran",
-    "description": "The page you were looking for could not be found."
+    "description": "The page you were looking for could not be found.",
+    "num": "404 / Off-blueprint",
+    "heading": "This page isn't on the blueprint.",
+    "lead": "The URL might be wrong, or the page may have moved. Try heading back to the homepage, or browse our services.",
+    "home": "← Back to Home",
+    "services": "See Services"
+  },
+  "articles": {
+    "metaTitle": "Articles — Solusi Dapur Restoran",
+    "metaDesc": "Notes from the workshop. Materials, installation, safety, and best-practice for commercial kitchens.",
+    "heroNum": "— / Articles",
+    "heroTitle": "Notes from the workshop.",
+    "heroLead": "Materials, installation, safety, and best-practice. Written by our team — not content marketing.",
+    "featuredPrefix": "Featured · ",
+    "read": "Read article",
+    "moreNum": "/ More",
+    "moreH2": "Other articles.",
+    "ctaNum": "/ Topics",
+    "ctaEyebrow": "Article requests",
+    "ctaTitle": "Have a kitchen topic you'd like us to cover?",
+    "ctaBody": "Send your technical questions — materials, ducting, gas, anything around commercial kitchens. We often turn client questions into article topics."
   },
   "about": {
     "metaTitle": "About Us — Solusi Dapur Restoran",

@@ -178,7 +178,27 @@
   },
   "notFound": {
     "title": "404 — 找不到页面 | Solusi Dapur Restoran",
-    "description": "您要查找的页面未找到。"
+    "description": "您要查找的页面未找到。",
+    "num": "404 / 不在蓝图上",
+    "heading": "此页面不在蓝图中。",
+    "lead": "URL 可能错误,或页面已迁移。请返回首页,或浏览我们的服务。",
+    "home": "← 返回首页",
+    "services": "查看服务"
+  },
+  "articles": {
+    "metaTitle": "文章 — Solusi Dapur Restoran",
+    "metaDesc": "工坊笔记。材料、安装、安全、最佳实践。",
+    "heroNum": "— / 文章",
+    "heroTitle": "工坊笔记。",
+    "heroLead": "材料、安装、安全、最佳实践。由我们的团队撰写 — 不是内容营销。",
+    "featuredPrefix": "精选 · ",
+    "read": "阅读文章",
+    "moreNum": "/ 更多",
+    "moreH2": "其他文章。",
+    "ctaNum": "/ 主题",
+    "ctaEyebrow": "文章建议",
+    "ctaTitle": "有想让我们写的厨房话题?",
+    "ctaBody": "发送您的技术问题 — 材料、管道、燃气,商用厨房相关皆可。客户问题常成为我们的文章主题。"
   },
   "about": {
     "metaTitle": "关于我们 — Solusi Dapur Restoran",

@@ -1,0 +1,239 @@
+/* Articles index page — mirrors the Astro layout */
+
+.hero {
+  padding-block: var(--space-section);
+  background: var(--canvas);
+}
+
+.sectionNum {
+  display: inline-block;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: var(--space-md);
+}
+
+.heroTitle {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--fs-display-xl-resp);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 18ch;
+}
+
+.heroLead {
+  color: var(--body-strong);
+  font-weight: 300;
+  line-height: 1.55;
+  max-width: 60ch;
+  font-size: var(--fs-title-md);
+  margin: 0;
+}
+
+/* ── Featured ─────────────────────────────────────────────────────────── */
+
+.feat {
+  padding-block: var(--space-xxl);
+  background: var(--surface-soft);
+  border-block: 1px solid var(--hairline);
+}
+
+.featInner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-xxl);
+  color: var(--ink);
+  align-items: center;
+  text-decoration: none;
+}
+
+.featInner:hover .featPlate {
+  background: var(--surface-strong);
+}
+
+.featPlate {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-card);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-lg);
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color var(--duration) var(--easing-out);
+}
+
+.featCover {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 600ms var(--easing-out);
+}
+
+.featInner:hover .featCover {
+  transform: scale(1.03);
+}
+
+.featPlate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.featBadge {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.featBody {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.featH {
+  margin: 0;
+  font-size: var(--fs-display-md-resp);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.featExcerpt {
+  color: var(--body);
+  font-weight: 300;
+  font-size: var(--fs-title-md);
+  line-height: 1.55;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.featCta {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: var(--space-xs);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.featInner:hover .featCta {
+  color: var(--primary);
+}
+
+/* ── List ─────────────────────────────────────────────────────────────── */
+
+.list {
+  padding-block: var(--space-section);
+  background: var(--canvas);
+}
+
+.listH2 {
+  margin: 0 0 var(--space-xl);
+  font-size: var(--fs-display-lg-resp);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.listItems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.postRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-xl);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink);
+  align-items: baseline;
+  text-decoration: none;
+  transition: background-color var(--duration) var(--easing-out);
+}
+
+.postRow:first-child {
+  border-top: 1px solid var(--hairline);
+}
+
+.postRow:hover {
+  background: var(--surface-soft);
+  padding-inline: var(--space-md);
+}
+
+.postNum {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--primary);
+}
+
+.postCopy {
+  min-width: 0;
+}
+
+.postH {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--fs-title-md);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.postExcerpt {
+  color: var(--body);
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 0 0 var(--space-xs);
+  max-width: 64ch;
+  font-size: var(--fs-body-sm);
+}
+
+.postMeta {
+  display: flex;
+  gap: var(--space-xs);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.postArrow {
+  font-size: var(--fs-display-sm);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .featInner {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 700px) {
+  .postRow {
+    grid-template-columns: auto 1fr;
+  }
+  .postArrow {
+    display: none;
+  }
+}

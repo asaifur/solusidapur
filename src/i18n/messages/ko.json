@@ -178,7 +178,27 @@
   },
   "notFound": {
     "title": "404 — 페이지를 찾을 수 없음 | Solusi Dapur Restoran",
-    "description": "찾으시는 페이지를 찾을 수 없습니다."
+    "description": "찾으시는 페이지를 찾을 수 없습니다.",
+    "num": "404 / 도면에 없음",
+    "heading": "이 페이지는 도면에 없습니다.",
+    "lead": "URL이 잘못되었거나 페이지가 이동되었을 수 있습니다. 홈으로 돌아가거나 서비스를 둘러보세요.",
+    "home": "← 홈으로",
+    "services": "서비스 보기"
+  },
+  "articles": {
+    "metaTitle": "아티클 — Solusi Dapur Restoran",
+    "metaDesc": "워크숍에서의 노트. 소재, 설치, 안전, 모범 사례.",
+    "heroNum": "— / 아티클",
+    "heroTitle": "워크숍에서의 노트.",
+    "heroLead": "소재, 설치, 안전, 모범 사례. 저희 팀이 직접 작성합니다 — 콘텐츠 마케팅이 아닙니다.",
+    "featuredPrefix": "추천 · ",
+    "read": "아티클 읽기",
+    "moreNum": "/ 더 보기",
+    "moreH2": "다른 아티클.",
+    "ctaNum": "/ 주제",
+    "ctaEyebrow": "아티클 요청",
+    "ctaTitle": "저희가 다뤘으면 하는 주방 주제가 있나요?",
+    "ctaBody": "소재, 덕트, 가스, 상업용 주방과 관련된 모든 기술적 질문을 보내주세요. 고객의 질문이 종종 아티클 주제가 됩니다."
   },
   "about": {
     "metaTitle": "회사 소개 — Solusi Dapur Restoran",

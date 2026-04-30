@@ -178,7 +178,27 @@
   },
   "notFound": {
     "title": "404 — Halaman tidak ditemukan | Solusi Dapur Restoran",
-    "description": "Halaman yang Anda cari tidak ditemukan."
+    "description": "Halaman yang Anda cari tidak ditemukan.",
+    "num": "404 / Off-blueprint",
+    "heading": "Halaman ini tidak ada di blueprint.",
+    "lead": "URL mungkin salah, atau halaman dipindahkan. Coba kembali ke beranda, atau lihat layanan kami.",
+    "home": "← Kembali ke Beranda",
+    "services": "Lihat Layanan"
+  },
+  "articles": {
+    "metaTitle": "Artikel — Solusi Dapur Restoran",
+    "metaDesc": "Catatan dari workshop. Material, instalasi, safety, dan praktik terbaik untuk dapur komersial.",
+    "heroNum": "— / Artikel",
+    "heroTitle": "Catatan dari workshop.",
+    "heroLead": "Material, instalasi, safety, dan praktik terbaik. Ditulis tim kami — bukan content marketing.",
+    "featuredPrefix": "Featured · ",
+    "read": "Baca artikel",
+    "moreNum": "/ Lainnya",
+    "moreH2": "Artikel lainnya.",
+    "ctaNum": "/ Topik",
+    "ctaEyebrow": "Saran artikel",
+    "ctaTitle": "Ada topik dapur yang ingin kami bahas?",
+    "ctaBody": "Kirim pertanyaan teknis Anda — material, ducting, gas, apapun seputar dapur komersial. Pertanyaan klien sering kami jadikan topik artikel."
   },
   "about": {
     "metaTitle": "Tentang Kami — Solusi Dapur Restoran",
