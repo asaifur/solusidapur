@@ -26,6 +26,9 @@
     "src/layouts",
     "src/components/**/*.astro",
     "src/content",
-    "src/lib"
+    "src/lib/boot.ts",
+    "src/lib/i18n.ts",
+    "src/lib/images.ts",
+    "src/lib/page-copy.ts"
   ]
 }
