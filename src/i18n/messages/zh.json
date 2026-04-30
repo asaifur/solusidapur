@@ -119,6 +119,57 @@
     "note304": "行业食品级标准。耐腐蚀性出色，适用于几乎所有商用厨房应用。",
     "note316": "加入钼元素使 316 在恶劣环境下抗点蚀能力更强。"
   },
+  "pillars": {
+    "eyebrow": "02 / 服务范围",
+    "title": "三大支柱。一个工坊。",
+    "copyHtml": "Solusi Dapur Restoran 覆盖三大领域 — <strong>不锈钢制造</strong>、<strong>排风管道安装</strong>和<strong>商用燃气</strong>。一个团队,一个进度,一个对接人。",
+    "tagFabrik": "制造",
+    "tagDuct": "管道",
+    "tagGas": "燃气"
+  },
+  "clients": {
+    "eyebrow": "07 / 客户",
+    "title": "受到全国客户信赖。",
+    "lead": "遍布印尼的餐厅、酒店、云厨房、餐饮公司和酒吧。每个项目都用不锈钢标记年份和生产批次。",
+    "foot": "每件产品都内部钢印:年份 · 等级 · QC 操作员。"
+  },
+  "process": {
+    "eyebrow": "06 / 流程",
+    "title": "五个阶段。一个紧凑日程。",
+    "lead": "没有多层分包商。从咨询到交付,您只需对接一位项目经理。",
+    "s1Title": "咨询",
+    "s1Duration": "1–2 天",
+    "s1Desc": "讨论概念、生产容量和空间限制。我们会要求提供现场照片或草图。",
+    "s2Title": "3D 设计",
+    "s2Duration": "3–7 天",
+    "s2Desc": "设计团队提供 2D 平面图 + 3D 渲染。最多两次免费修改。",
+    "s3Title": "制造",
+    "s3Duration": "7–21 天",
+    "s3Desc": "在德波克工坊生产。切割、折弯、焊接、抛光、内部 QC。",
+    "s4Title": "安装",
+    "s4Duration": "2–10 天",
+    "s4Desc": "配送、现场安装、管道与燃气连接、食品级密封。",
+    "s5Title": "调试验收",
+    "s5Duration": "1 天",
+    "s5Desc": "燃气泄漏测试、新风平衡、运行培训、文档移交。"
+  },
+  "hero": {
+    "banner": "Tapos 工坊 · 印尼德波克 — 自 2016 年",
+    "bannerCta": "了解更多 →",
+    "titleLine1": "商用厨房,",
+    "titleLine2": "精工打造。",
+    "lead": "定制不锈钢 304/316 设备,排风管道安装,LPG/PNG 燃气系统。一个团队 — 从草图、3D 设计到安装调试一站完成。",
+    "ctaPrimary": "咨询您的厨房",
+    "ctaSecondary": "查看服务",
+    "tagMaterial": "SS 304",
+    "tagFabrik": "定制制造",
+    "tagLive": "在线",
+    "specYears": "行业经验",
+    "specProjects": "已完成项目",
+    "specGrades": "不锈钢等级",
+    "specsAria": "公司统计数据",
+    "photoAlt": "Solusi Dapur Restoran 不锈钢制造工坊"
+  },
   "article": {
     "label": "文章",
     "author": "作者",

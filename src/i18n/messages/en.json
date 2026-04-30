@@ -119,6 +119,57 @@
     "note304": "Industry-standard food-grade. Excellent corrosion resistance for almost any commercial-kitchen application.",
     "note316": "The added molybdenum makes 316 superior against pitting corrosion in aggressive environments."
   },
+  "pillars": {
+    "eyebrow": "02 / Service Coverage",
+    "title": "Three pillars. One workshop.",
+    "copyHtml": "Solusi Dapur Restoran covers three areas at once — <strong>stainless fabrication</strong>, <strong>ducting installation</strong>, and <strong>commercial gas</strong>. One team, one schedule, one point of contact.",
+    "tagFabrik": "Fabrication",
+    "tagDuct": "Ducting",
+    "tagGas": "Gas"
+  },
+  "clients": {
+    "eyebrow": "07 / Clients",
+    "title": "Trusted by clients across the archipelago.",
+    "lead": "Restaurants, hotels, cloud kitchens, caterers, and bars across Indonesia. Every project is tagged in stainless with year and production series.",
+    "foot": "Each unit is stamped internally with year · grade · QC operator."
+  },
+  "process": {
+    "eyebrow": "06 / Process",
+    "title": "Five stages. One tight schedule.",
+    "lead": "No contractor layers. You speak with a single PM from consultation through handover.",
+    "s1Title": "Consultation",
+    "s1Duration": "1–2 days",
+    "s1Desc": "Discussion of concept, production capacity, and space constraints. We'll ask for photos or sketches of the location.",
+    "s2Title": "3D Design",
+    "s2Duration": "3–7 days",
+    "s2Desc": "The design team sends 2D layout + 3D renders. Up to two free revisions.",
+    "s3Title": "Fabrication",
+    "s3Duration": "7–21 days",
+    "s3Desc": "Production at the Depok workshop. Cutting, bending, welding, brushing, internal QC.",
+    "s4Title": "Installation",
+    "s4Duration": "2–10 days",
+    "s4Desc": "Delivery, on-site setup, ducting & gas connections, food-grade sealing.",
+    "s5Title": "Commissioning",
+    "s5Duration": "1 day",
+    "s5Desc": "Gas leak test, fresh-air balancing, operational training, document handover."
+  },
+  "hero": {
+    "banner": "Tapos Workshop · Depok ID — since 2016",
+    "bannerCta": "Learn more →",
+    "titleLine1": "Commercial kitchens,",
+    "titleLine2": "fabricated with precision.",
+    "lead": "Custom stainless 304/316 fabrication, ducting installation, and LPG/PNG gas systems. One team — from sketch and 3D design through installed and commissioned units.",
+    "ctaPrimary": "Discuss Your Kitchen",
+    "ctaSecondary": "See Services",
+    "tagMaterial": "SS 304",
+    "tagFabrik": "Custom Fabrication",
+    "tagLive": "Live",
+    "specYears": "Years in industry",
+    "specProjects": "Projects completed",
+    "specGrades": "Stainless grades",
+    "specsAria": "Company statistics",
+    "photoAlt": "Solusi Dapur Restoran stainless fabrication workshop"
+  },
   "article": {
     "label": "Article",
     "author": "Author",

@@ -119,6 +119,57 @@
     "note304": "Standar industri food-grade. Tahan korosi yang baik untuk hampir semua aplikasi dapur komersial.",
     "note316": "Tambahan molybdenum membuat 316 unggul melawan korosi pitting di lingkungan agresif."
   },
+  "pillars": {
+    "eyebrow": "02 / Cakupan Layanan",
+    "title": "Tiga pilar. Satu workshop.",
+    "copyHtml": "Solusi Dapur Restoran berdiri di tiga area sekaligus — <strong>fabrikasi stainless</strong>, <strong>instalasi ducting</strong>, dan <strong>gas komersial</strong>. Satu tim, satu jadwal, satu titik kontak.",
+    "tagFabrik": "Fabrikasi",
+    "tagDuct": "Ducting",
+    "tagGas": "Gas"
+  },
+  "clients": {
+    "eyebrow": "07 / Klien",
+    "title": "Dipercaya klien seluruh Nusantara.",
+    "lead": "Restaurant, hotel, cloud kitchen, catering, dan bar di seluruh Indonesia. Tiap proyek diberi tag stainless dengan tahun & seri produksi.",
+    "foot": "Setiap unit di-stamp internal dengan tahun · grade · QC operator."
+  },
+  "process": {
+    "eyebrow": "06 / Proses",
+    "title": "Lima tahap. Satu jadwal yang ketat.",
+    "lead": "Tidak ada kontraktor berlapis. Anda berbicara dengan satu PM dari konsultasi sampai serah terima.",
+    "s1Title": "Konsultasi",
+    "s1Duration": "1–2 hari",
+    "s1Desc": "Diskusi konsep, kapasitas produksi, dan kendala ruang. Kami minta foto/sketsa lokasi.",
+    "s2Title": "Desain 3D",
+    "s2Duration": "3–7 hari",
+    "s2Desc": "Tim desain mengirim layout 2D + render 3D. Revisi sampai dua kali, gratis.",
+    "s3Title": "Fabrikasi",
+    "s3Duration": "7–21 hari",
+    "s3Desc": "Produksi di workshop Depok. Cutting, bending, welding, brushing, QC internal.",
+    "s4Title": "Instalasi",
+    "s4Duration": "2–10 hari",
+    "s4Desc": "Pengiriman, setting di lokasi, sambungan ducting & gas, sealing food-grade.",
+    "s5Title": "Commissioning",
+    "s5Duration": "1 hari",
+    "s5Desc": "Leak test gas, balancing fresh air, training operasional, serah terima dokumen."
+  },
+  "hero": {
+    "banner": "Workshop Tapos · Depok ID — sejak 2016",
+    "bannerCta": "Pelajari →",
+    "titleLine1": "Dapur komersial,",
+    "titleLine2": "difabrikasi presisi.",
+    "lead": "Fabrikasi peralatan stainless 304/316, instalasi ducting, gas LPG/PNG. Satu tim — dari sketsa, desain 3D, sampai unit terpasang dan ter-commissioning.",
+    "ctaPrimary": "Diskusikan Dapur",
+    "ctaSecondary": "Lihat Layanan",
+    "tagMaterial": "SS 304",
+    "tagFabrik": "Fabrikasi Custom",
+    "tagLive": "Live",
+    "specYears": "Tahun di industri",
+    "specProjects": "Proyek terselesaikan",
+    "specGrades": "Grade stainless",
+    "specsAria": "Statistik perusahaan",
+    "photoAlt": "Workshop fabrikasi stainless Solusi Dapur Restoran"
+  },
   "article": {
     "label": "Artikel",
     "author": "Penulis",
