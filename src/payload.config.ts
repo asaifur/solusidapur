@@ -4,6 +4,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import { Users } from './collections/Users';
 import { Services } from './collections/Services';
 import { Articles } from './collections/Articles';
 import { Clients } from './collections/Clients';
@@ -18,7 +19,7 @@ export default buildConfig({
     user: 'users',
     importMap: { baseDir: path.resolve(dirname) }
   },
-  collections: [Services, Articles, Clients, Media],
+  collections: [Users, Services, Articles, Clients, Media],
   globals: [SiteConfig],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
