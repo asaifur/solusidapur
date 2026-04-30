@@ -168,8 +168,9 @@ export function ServicePillars({ pillars, locale }: Props) {
               margin: 0,
             }}
             /* The source used set:html which allows inline strong tags.
-               Next.js equivalent: dangerouslySetInnerHTML. */
-            dangerouslySetInnerHTML={{ __html: t('copyHtml') }}
+               next-intl would try to parse <strong> as a rich-text component;
+               use t.raw() to get the literal string for dangerouslySetInnerHTML. */
+            dangerouslySetInnerHTML={{ __html: t.raw('copyHtml') }}
           />
         </div>
 

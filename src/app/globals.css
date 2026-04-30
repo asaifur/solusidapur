@@ -917,3 +917,12 @@ html[data-intro-active] .sticky-wa {
 .ct-info__map iframe {
   border-radius: var(--r-md, 12px);
 }
+
+/* ===== Stagger-item animation init (used by StatsStrip + MaterialGrades) ===== */
+/* The `.isVisible [data-animate="stagger-item"]` keyframe rules live in each
+ * component's CSS Module. The initial hidden state must be global because bare
+ * attribute selectors are not allowed as top-level rules in CSS Modules. */
+[data-animate="stagger-item"] { opacity: 0; transform: translate3d(0, 16px, 0); }
+@media (prefers-reduced-motion: reduce) {
+  [data-animate="stagger-item"] { opacity: 1 !important; animation: none !important; transform: none !important; }
+}
