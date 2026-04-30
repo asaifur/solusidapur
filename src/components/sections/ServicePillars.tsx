@@ -8,7 +8,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Blueprint } from '../ui/Blueprint';
-import { gsap, ScrollTrigger, track } from '../../lib/gsap';
+import { gsap } from '../../lib/gsap';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
 
 export interface PillarItem {
@@ -54,6 +54,8 @@ export function ServicePillars({ pillars, locale }: Props) {
     const section = sectionRef.current;
     if (!section) return;
 
+    const observers: IntersectionObserver[] = [];
+
     const ctx = gsap.context(() => {
       // 1. Stagger reveal: fade-in + slide-up each card when the grid enters viewport
       const grid = section.querySelector<HTMLElement>('[data-stagger-group]');
@@ -63,26 +65,38 @@ export function ServicePillars({ pillars, locale }: Props) {
         // Set initial state
         gsap.set(items, { opacity: 0, y: 16 });
 
-        track(
-          ScrollTrigger.create({
-            trigger: grid,
-            start: 'top 80%',
-            once: true,
-            onEnter: () => {
-              if (prefersReducedMotion()) {
-                gsap.set(items, { opacity: 1, y: 0 });
-              } else {
-                gsap.to(items, {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.6,
-                  stagger: 0.1,
-                  ease: 'power2.out',
-                });
+        const reveal = () => {
+          if (prefersReducedMotion()) {
+            gsap.set(items, { opacity: 1, y: 0 });
+          } else {
+            gsap.to(items, {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.1,
+              ease: 'power2.out',
+            });
+          }
+        };
+
+        if (!('IntersectionObserver' in window)) {
+          reveal();
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const e of entries) {
+                if (e.isIntersecting) {
+                  reveal();
+                  io.disconnect();
+                  break;
+                }
               }
             },
-          }),
-        );
+            { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
+          );
+          io.observe(grid);
+          observers.push(io);
+        }
       }
 
       // 2. SVG blueprint draw-on animation for each card plate
@@ -103,26 +117,42 @@ export function ServicePillars({ pillars, locale }: Props) {
             } catch {}
           });
 
-          track(
-            ScrollTrigger.create({
-              trigger: plate,
-              start: 'top 85%',
-              once: true,
-              onEnter: () => {
-                gsap.to(strokes, {
-                  strokeDashoffset: 0,
-                  duration: 1.0,
-                  stagger: 0.012,
-                  ease: 'power1.inOut',
-                });
-              },
-            }),
+          const drawIn = () => {
+            gsap.to(strokes, {
+              strokeDashoffset: 0,
+              duration: 1.0,
+              stagger: 0.012,
+              ease: 'power1.inOut',
+            });
+          };
+
+          if (!('IntersectionObserver' in window)) {
+            drawIn();
+            return;
+          }
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const e of entries) {
+                if (e.isIntersecting) {
+                  drawIn();
+                  io.disconnect();
+                  break;
+                }
+              }
+            },
+            { threshold: 0.15, rootMargin: '0px 0px -5% 0px' },
           );
+          io.observe(plate);
+          observers.push(io);
         });
       }
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      observers.forEach((io) => io.disconnect());
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -196,6 +226,7 @@ export function ServicePillars({ pillars, locale }: Props) {
                 key={pillar.slug}
                 href={href}
                 data-stagger-item
+                data-pillar-card
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
@@ -222,13 +253,13 @@ export function ServicePillars({ pillars, locale }: Props) {
                 >
                   {/* Blueprint drawing */}
                   <div
+                    data-pillar-bp
                     style={{
                       position: 'absolute',
                       inset: 0,
                       display: 'grid',
                       placeItems: 'center',
                       padding: '16px',
-                      transition: 'opacity 0.3s var(--ease)',
                       zIndex: 1,
                       color: 'rgba(255,255,255,0.65)',
                     }}
@@ -236,19 +267,25 @@ export function ServicePillars({ pillars, locale }: Props) {
                     <Blueprint kind={bpKind} ariaLabel={pillar.title} />
                   </div>
 
-                  {/* Photo overlay */}
+                  {/* Photo overlay — hidden until card is hovered. opacity/scale
+                      are set inline so the first paint is already hidden, even
+                      before CSS Modules load (otherwise dev mode flashes the
+                      photo for a frame). The hover rule in globals.css uses
+                      !important to override these inline values. */}
                   {pillar.photoSrc && (
                     <Image
+                      data-pillar-photo
                       src={pillar.photoSrc}
                       alt={pillar.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       style={{
                         objectFit: 'cover',
+                        zIndex: 2,
                         opacity: 0,
                         transform: 'scale(1.04)',
-                        transition: 'opacity 0.3s var(--ease), transform 0.3s var(--ease)',
-                        zIndex: 2,
+                        transition:
+                          'opacity 0.4s var(--ease), transform 0.4s var(--ease)',
                       }}
                     />
                   )}

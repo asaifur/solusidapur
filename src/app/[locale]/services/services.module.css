@@ -78,6 +78,7 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--hairline);
+  border-radius: var(--r-md, 12px);
 }
 
 .modelCardBp {
@@ -105,8 +106,8 @@
 }
 
 .modelCard:hover .modelCardPhoto {
-  opacity: 1;
-  transform: scale(1);
+  opacity: 1 !important;
+  transform: scale(1) !important;
 }
 
 .modelCard:hover .modelCardBp {
@@ -197,6 +198,7 @@
   background: var(--surface-card);
   overflow: hidden;
   isolation: isolate;
+  border-radius: var(--r-md, 12px);
 }
 
 .catCardBp {
@@ -224,8 +226,8 @@
 }
 
 .catCard:hover .catCardPhoto {
-  opacity: 1;
-  transform: scale(1);
+  opacity: 1 !important;
+  transform: scale(1) !important;
 }
 
 .catCard:hover .catCardBp {

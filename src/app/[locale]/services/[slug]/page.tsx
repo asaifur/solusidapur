@@ -10,6 +10,13 @@ import type { Metadata } from 'next';
 import { RichText } from '@payloadcms/richtext-lexical/react';
 import { getPayloadInstance } from '@/lib/payload';
 import { buildMetadata } from '@/lib/metadata';
+import {
+  pillarPhoto,
+  categoryPhoto,
+  pillarBlueprint,
+  categoryBlueprint,
+  serviceGallery,
+} from '@/lib/image-fallbacks';
 import { CtaBlock } from '@/components/sections/CtaBlock';
 import { Blueprint } from '@/components/ui/Blueprint';
 import { Button } from '@/components/ui/Button';
@@ -118,18 +125,24 @@ export default async function ServiceDetailPage({
       : waMessages.category(waTitle);
   const waHref = buildWA(waMsg);
 
-  // Fetch related services (same category, excluding current)
+  /* Fetch related services — same kind (pillar vs category), excluding the
+   * current entry. The Payload `category` field is a per-service value
+   * (cooking / working / …) so we group by "is it a pillar?" instead.
+   * Matches the deployed Astro reference which renders 4 sibling cards. */
+  const isPillar = doc.category === 'pillar';
   const relatedResult = await payload.find({
     collection: 'services',
     locale: locale as any,
     where: {
       and: [
-        { category: { equals: doc.category } },
+        isPillar
+          ? { category: { equals: 'pillar' } }
+          : { category: { not_equals: 'pillar' } },
         { slug: { not_equals: slug } },
       ],
     },
     sort: 'order',
-    limit: 3,
+    limit: 4,
     draft: false,
   });
   const related = relatedResult.docs as any[];
@@ -142,19 +155,27 @@ export default async function ServiceDetailPage({
     typeof row === 'string' ? row : (row.item ?? ''),
   );
 
-  // Gallery array — Payload stores as array of { image: MediaDoc, caption: string }
-  const gallery: Array<{ url: string; alt: string }> = (doc.gallery ?? [])
+  // Gallery array — Payload stores as array of { image: MediaDoc, caption: string }.
+  // Falls back to the canonical Astro per-category gallery when CMS has nothing.
+  const cmsGallery: Array<{ url: string; alt: string }> = (doc.gallery ?? [])
     .map((row: any) => {
       const url = getImageUrl(row?.image);
       return url ? { url, alt: row?.caption ?? doc.title ?? slug } : null;
     })
     .filter(Boolean) as Array<{ url: string; alt: string }>;
+  const gallery: Array<{ url: string; alt: string }> = cmsGallery.length > 0
+    ? cmsGallery
+    : serviceGallery(slug, isPillar).map((url) => ({ url, alt: doc.title ?? slug }));
 
-  // Hero image
-  const heroSrc = getImageUrl(doc.heroImage);
+  // Hero image — fall back to local files keyed by slug
+  const heroSrc =
+    getImageUrl(doc.heroImage) ??
+    (isPillar ? pillarPhoto(slug) : categoryPhoto(slug));
 
-  // Category label for the is-pillar flag
-  const isPillar = doc.category === 'pillar';
+  // Blueprint key — same slug fallback path
+  const blueprintKey =
+    (doc as any).blueprintKey ??
+    (isPillar ? pillarBlueprint(slug) : categoryBlueprint(slug));
 
   const allServicesHref = locale !== 'id' ? `/${locale}/services/` : '/services/';
 
@@ -180,7 +201,7 @@ export default async function ServiceDetailPage({
           <div className={styles.heroVisual}>
             <div className={styles.heroBp}>
               <Blueprint
-                kind={(doc.blueprintKey ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind']}
+                kind={(blueprintKey ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind']}
                 ariaLabel={doc.title ?? slug}
               />
             </div>
@@ -192,6 +213,9 @@ export default async function ServiceDetailPage({
                 fill
                 sizes="(max-width: 900px) 100vw, 50vw"
                 priority
+                /* Inline rest state — blueprint stays visible until hover
+                   even before CSS Modules finish loading. */
+                style={{ opacity: 0, transform: 'scale(1.04)' }}
               />
             )}
           </div>
@@ -298,8 +322,15 @@ export default async function ServiceDetailPage({
             <div className={styles.relatedGrid}>
               {related.map((r: any) => {
                 const rSlug: string = r.slug ?? '';
-                const rSrc = getImageUrl(r.heroImage);
-                const rBp = (r.blueprintKey ?? 'workTable') as Parameters<typeof Blueprint>[0]['kind'];
+                const rIsPillar = r.category === 'pillar';
+                const rSrc =
+                  getImageUrl(r.heroImage) ??
+                  (rIsPillar ? pillarPhoto(rSlug) : categoryPhoto(rSlug));
+                const rBp = (
+                  r.blueprintKey ??
+                  (rIsPillar ? pillarBlueprint(rSlug) : categoryBlueprint(rSlug)) ??
+                  'workTable'
+                ) as Parameters<typeof Blueprint>[0]['kind'];
                 const rHref = serviceHref(locale, rSlug);
                 return (
                   <Link key={rSlug} className={styles.relCard} href={rHref}>
@@ -315,6 +346,9 @@ export default async function ServiceDetailPage({
                           fill
                           sizes="(max-width: 1024px) 50vw, 25vw"
                           loading="lazy"
+                          /* Inline rest state — blueprint shows first; the
+                             photo fades in only on hover. */
+                          style={{ opacity: 0, transform: 'scale(1.04)' }}
                         />
                       )}
                       <span className={styles.relCardNum}>

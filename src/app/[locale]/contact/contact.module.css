@@ -137,6 +137,11 @@
   background: var(--surface-card);
   border: 1px solid var(--hairline);
   overflow: hidden;
+  border-radius: var(--r-md, 12px);
+}
+
+.mapEmbed iframe {
+  border-radius: var(--r-md, 12px);
 }
 
 /* ── CTA panel (right column) ────────────────────────────────────────────── */

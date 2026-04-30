@@ -70,7 +70,7 @@
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
   z-index: 2;
 }
-.catCardLink:hover .catCardPhoto { opacity: 1; transform: scale(1); }
+.catCardLink:hover .catCardPhoto { opacity: 1 !important; transform: scale(1) !important; }
 .catCardLink:hover .catCardBp { opacity: 0.18; }
 
 .catCardTag {

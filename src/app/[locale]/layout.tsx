@@ -15,6 +15,7 @@ import { MotionProvider } from '@/components/providers/MotionProvider';
 import { Header } from '@/components/nav/Header';
 import { Footer } from '@/components/nav/Footer';
 import { StickyWA } from '@/components/nav/StickyWA';
+import { IntroLogo } from '@/components/nav/IntroLogo';
 import { getPayloadInstance } from '@/lib/payload';
 import '../globals.css';
 
@@ -163,11 +164,30 @@ export default async function LocaleLayout({
       className={[sora.variable, mono.variable, localeFontVar].filter(Boolean).join(' ')}
       suppressHydrationWarning
     >
+      <head>
+        {/* Homepages only: set the intro-active flag BEFORE first paint
+            so page content starts hidden. The IntroLogo client component
+            removes it when the logo lands and cascades the sections in.
+            Skipped for reduced-motion users. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=location.pathname.replace(/\\/+$/, '')||'/';var locales=['en','zh','ja','ko','ar'];var isHome=p==='/'||locales.indexOf(p.replace(/^\\//,''))!==-1;if(isHome&&(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.setAttribute('data-intro-active','');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
+            <a href="#main" className="skip-link">
+              Skip to content
+            </a>
+            <IntroLogo />
             <Header whatsappUrl={whatsappUrl} serviceItems={serviceItems} />
-            <main id="main" style={{ minHeight: 'calc(100dvh - 64px)' }}>
+            <main
+              id="main"
+              className="site-main"
+              style={{ minHeight: 'calc(100dvh - 64px)' }}
+            >
               {children}
             </main>
             <Footer

@@ -102,6 +102,9 @@ export function ServicesFilterClient({ services, locale }: Props) {
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     loading="lazy"
+                    /* Inline rest state — hides the photo before CSS Modules
+                       finish loading so cards never flash the real image. */
+                    style={{ opacity: 0, transform: 'scale(1.04)' }}
                   />
                 )}
                 <span className={styles.catCardNum}>

@@ -2,6 +2,14 @@ import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { getPayloadInstance } from '@/lib/payload';
 import { buildMetadata } from '@/lib/metadata';
+import {
+  pillarPhoto,
+  categoryPhoto,
+  clientLogo,
+  pillarBlueprint,
+  categoryBlueprint,
+  CLIENT_FALLBACK_NAMES,
+} from '@/lib/image-fallbacks';
 import { PinnedHero } from '@/components/sections/PinnedHero';
 import { ServicePillars, type PillarItem } from '@/components/sections/ServicePillars';
 import { StatsStrip } from '@/components/sections/StatsStrip';
@@ -59,42 +67,74 @@ export default async function HomePage({
     }),
   ]);
 
-  // Map Payload service docs → PillarItem shape
-  const pillars: PillarItem[] = pillarsResult.docs.map((doc) => ({
-    slug: doc.slug ?? '',
-    title: (doc.title as string | null | undefined) ?? '',
-    blurb: (doc.blurb as string | null | undefined) ?? '',
-    photoSrc:
+  // Map Payload service docs → PillarItem shape (fall back to local files)
+  const pillars: PillarItem[] = pillarsResult.docs.map((doc) => {
+    const slug = doc.slug ?? '';
+    const cmsPhoto =
       doc.heroImage && typeof doc.heroImage === 'object' && 'url' in doc.heroImage
         ? (doc.heroImage as { url?: string | null }).url ?? undefined
-        : undefined,
-    blueprintKey: undefined,
-  }));
+        : undefined;
+    const cmsBlueprint = (doc as { blueprintKey?: string }).blueprintKey ?? undefined;
+    return {
+      slug,
+      title: (doc.title as string | null | undefined) ?? '',
+      blurb: (doc.blurb as string | null | undefined) ?? '',
+      photoSrc: cmsPhoto ?? pillarPhoto(slug),
+      blueprintKey: cmsBlueprint ?? pillarBlueprint(slug),
+    };
+  });
 
-  // Map Payload service docs → CategoryItem shape
-  const categories: CategoryItem[] = categoriesResult.docs.map((doc) => ({
-    slug: doc.slug ?? '',
-    title: (doc.title as string | null | undefined) ?? '',
-    blurb: (doc.blurb as string | null | undefined) ?? '',
-    coverSrc:
+  // Map Payload service docs → CategoryItem shape (fall back to local files)
+  const categories: CategoryItem[] = categoriesResult.docs.map((doc) => {
+    const slug = doc.slug ?? '';
+    const cmsPhoto =
       doc.heroImage && typeof doc.heroImage === 'object' && 'url' in doc.heroImage
         ? (doc.heroImage as { url?: string | null }).url ?? undefined
-        : undefined,
-    blueprintKey: undefined,
-  }));
+        : undefined;
+    const cmsBlueprint = (doc as { blueprintKey?: string }).blueprintKey ?? undefined;
+    return {
+      slug,
+      title: (doc.title as string | null | undefined) ?? '',
+      blurb: (doc.blurb as string | null | undefined) ?? '',
+      coverSrc: cmsPhoto ?? categoryPhoto(slug),
+      blueprintKey: cmsBlueprint ?? categoryBlueprint(slug),
+    };
+  });
 
-  // Map Payload client docs → ClientItem shape
-  const clients: ClientItem[] = clientsResult.docs.map((doc) => ({
-    slug: doc.slug ?? '',
-    name: (doc.name as string | null | undefined) ?? '',
-    logo:
+  // Map Payload client docs → ClientItem shape (fall back to local logo files)
+  const cmsClients: ClientItem[] = clientsResult.docs.map((doc) => {
+    const slug = doc.slug ?? '';
+    const cmsLogo =
       doc.logo && typeof doc.logo === 'object' && 'url' in doc.logo
-        ? { url: (doc.logo as { url?: string | null }).url ?? undefined }
+        ? (doc.logo as { url?: string | null }).url ?? undefined
+        : undefined;
+    const fallback = clientLogo(slug);
+    return {
+      slug,
+      name: (doc.name as string | null | undefined) ?? '',
+      logo: cmsLogo ? { url: cmsLogo } : fallback ? { url: fallback } : null,
+    };
+  });
+
+  /* The deployed Astro site displays 8 client wordmarks. If the CMS holds
+   * fewer (or none — typical of a freshly seeded DB), top up from the
+   * canonical fallback list so the marquee track stays wide enough to scroll
+   * seamlessly. CMS entries always come first; only the missing names are
+   * filled from the fallback. */
+  const cmsNames = new Set(cmsClients.map((c) => c.name.toLowerCase()));
+  const filler = CLIENT_FALLBACK_NAMES
+    .filter((name) => !cmsNames.has(name.toLowerCase()))
+    .map<ClientItem>((name) => ({
+      slug: name.toLowerCase().replace(/\s+/g, '-'),
+      name,
+      logo: clientLogo(name.toLowerCase().replace(/\s+/g, '-'))
+        ? { url: clientLogo(name.toLowerCase().replace(/\s+/g, '-')) }
         : null,
-  }));
+    }));
+  const clients: ClientItem[] = [...cmsClients, ...filler];
 
   return (
-    <main>
+    <>
       <PinnedHero locale={locale} />
       <ServicePillars pillars={pillars} locale={locale} />
       <StatsStrip />
@@ -103,6 +143,6 @@ export default async function HomePage({
       <ProcessTimeline />
       <ClientMarquee clients={clients} />
       <CtaBlock />
-    </main>
+    </>
   );
 }

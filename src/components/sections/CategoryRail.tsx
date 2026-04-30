@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Blueprint } from '../ui/Blueprint';
-import { gsap, ScrollTrigger, track } from '../../lib/gsap';
+import { gsap } from '../../lib/gsap';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
 import styles from './CategoryRail.module.css';
 
@@ -135,7 +135,9 @@ export function CategoryRail({ categories }: Props) {
     prevBtn?.addEventListener('click', () => viewport.scrollBy({ left: -step(), behavior: 'smooth' }));
     nextBtn?.addEventListener('click', () => viewport.scrollBy({ left: step(), behavior: 'smooth' }));
 
-    // GSAP blueprint draw animation
+    // Blueprint draw animation — IntersectionObserver fires reliably under any
+    // scroll engine and tab visibility state.
+    const plateObservers: IntersectionObserver[] = [];
     if (!prefersReducedMotion()) {
       viewport.querySelectorAll<HTMLElement>(`.${styles.catCardPlate}`).forEach((plate) => {
         const strokes = plate.querySelectorAll<SVGGeometryElement>(
@@ -148,16 +150,30 @@ export function CategoryRail({ categories }: Props) {
             if (len) { s.style.strokeDasharray = String(len); s.style.strokeDashoffset = String(len); }
           } catch {}
         });
-        track(
-          ScrollTrigger.create({
-            trigger: plate,
-            start: 'top 90%',
-            once: true,
-            onEnter: () => {
-              gsap.to(strokes, { strokeDashoffset: 0, duration: 1.0, stagger: 0.01, ease: 'power1.inOut' });
-            },
-          }),
+
+        const drawIn = () => {
+          gsap.to(strokes, { strokeDashoffset: 0, duration: 1.0, stagger: 0.01, ease: 'power1.inOut' });
+        };
+
+        if (!('IntersectionObserver' in window)) {
+          drawIn();
+          return;
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                drawIn();
+                io.disconnect();
+                break;
+              }
+            }
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -5% 0px' },
         );
+        io.observe(plate);
+        plateObservers.push(io);
       });
     }
 
@@ -170,6 +186,7 @@ export function CategoryRail({ categories }: Props) {
       viewport.removeEventListener('pointerup', onPointerEnd);
       viewport.removeEventListener('pointercancel', onPointerEnd);
       viewport.removeEventListener('click', onClickCapture, true);
+      plateObservers.forEach((io) => io.disconnect());
     };
   }, []);
 
@@ -214,6 +231,11 @@ export function CategoryRail({ categories }: Props) {
                         fill
                         sizes="(max-width: 900px) 80vw, 28vw"
                         loading="lazy"
+                        /* Inline rest state guarantees the photo is hidden on
+                           the very first paint even before the CSS Module
+                           class hashes load — prevents the dev-mode FOUC where
+                           the real photo flashes before the blueprint settles. */
+                        style={{ opacity: 0, transform: 'scale(1.04)' }}
                       />
                     )}
                     <span className={`${styles.catCardTag} ${styles[`tag--${accClass}`]}`}>

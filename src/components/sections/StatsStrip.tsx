@@ -1,11 +1,14 @@
 'use client';
 /**
  * StatsStrip — statistics row with counter-up animation on scroll.
- * Client Component: uses refs, GSAP ScrollTrigger for counter animation.
+ *
+ * Reveal + counter-start are driven by IntersectionObserver rather than GSAP
+ * ScrollTrigger so the row appears reliably under Lenis smooth scroll and in
+ * any tab visibility state. The numeric tween itself still uses GSAP.
  */
 import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { gsap, ScrollTrigger, track } from '../../lib/gsap';
+import { gsap } from '../../lib/gsap';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
 import styles from './StatsStrip.module.css';
 
@@ -39,44 +42,53 @@ export function StatsStrip({ stats: statsProp }: Props) {
     const group = gridRef.current;
     if (!group) return;
 
-    // Stagger visibility
-    track(
-      ScrollTrigger.create({
-        trigger: group,
-        start: 'top 80%',
-        once: true,
-        onEnter: () => group.classList.add(styles.isVisible),
-      }),
-    );
+    const reduced = prefersReducedMotion();
 
-    if (prefersReducedMotion()) {
-      // Set final values immediately
-      group.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
-        el.textContent = String(Math.round(parseFloat(el.dataset.to ?? '0')));
+    /** Run the entrance + counter-up exactly once when the strip enters view. */
+    const fire = () => {
+      group.classList.add(styles.isVisible);
+
+      const counters = group.querySelectorAll<HTMLElement>('[data-counter]');
+      if (reduced) {
+        counters.forEach((el) => {
+          el.textContent = String(Math.round(parseFloat(el.dataset.to ?? '0')));
+        });
+        return;
+      }
+
+      counters.forEach((el) => {
+        const to = parseFloat(el.dataset.to ?? '0');
+        const obj = { v: 0 };
+        gsap.to(obj, {
+          v: to,
+          duration: 1.4,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = String(Math.round(obj.v));
+          },
+        });
       });
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      fire();
       return;
     }
 
-    // Counter-up animation per cell
-    group.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
-      const to = parseFloat(el.dataset.to ?? '0');
-      const obj = { v: 0 };
-      track(
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 85%',
-          once: true,
-          onEnter: () => {
-            gsap.to(obj, {
-              v: to,
-              duration: 1.4,
-              ease: 'power2.out',
-              onUpdate: () => { el.textContent = String(Math.round(obj.v)); },
-            });
-          },
-        }),
-      );
-    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            fire();
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
+    );
+    io.observe(group);
+    return () => io.disconnect();
   }, []);
 
   return (

@@ -45,6 +45,7 @@
   overflow: hidden;
   background: var(--surface-card);
   position: relative;
+  border-radius: var(--r-md, 12px);
 }
 
 /* ── Story / Capabilities ────────────────────────────────────────────────── */

@@ -56,21 +56,34 @@ export function ProcessTimeline() {
       }),
     );
 
-    // Light up each step node when it enters the viewport
-    const stepTriggers = steps.map((step) =>
-      track(
-        ScrollTrigger.create({
-          trigger: step,
-          start: 'top 75%',
-          once: true,
-          onEnter: () => step.classList.add('is-lit'),
-        }),
-      ),
-    );
+    // Light up each step node when it enters the viewport — IntersectionObserver
+    // is more reliable than ScrollTrigger.onEnter under Lenis smooth scroll and
+    // in any tab visibility state.
+    const stepObservers: IntersectionObserver[] = [];
+    if ('IntersectionObserver' in window) {
+      steps.forEach((step) => {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                step.classList.add('is-lit');
+                io.disconnect();
+                break;
+              }
+            }
+          },
+          { threshold: 0.2, rootMargin: '0px 0px -25% 0px' },
+        );
+        io.observe(step);
+        stepObservers.push(io);
+      });
+    } else {
+      steps.forEach((step) => step.classList.add('is-lit'));
+    }
 
     return () => {
       scrubTrigger.kill();
-      stepTriggers.forEach((st) => st.kill());
+      stepObservers.forEach((io) => io.disconnect());
     };
   }, []);
 
