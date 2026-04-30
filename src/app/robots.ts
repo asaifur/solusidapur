@@ -6,7 +6,14 @@ const BASE =
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/admin/', '/api/'] }],
+    rules: [
+      {
+        userAgent: '*',
+        allow: ['/', '/api/og'],
+        disallow: ['/admin/', '/api/'],
+      },
+    ],
     sitemap: `${BASE}/sitemap.xml`,
+    host: BASE,
   };
 }

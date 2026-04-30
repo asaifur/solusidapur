@@ -17,6 +17,8 @@ import {
   categoryBlueprint,
   serviceGallery,
 } from '@/lib/image-fallbacks';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd, serviceLd } from '@/lib/jsonLd';
 import { CtaBlock } from '@/components/sections/CtaBlock';
 import { Blueprint } from '@/components/ui/Blueprint';
 import { Button } from '@/components/ui/Button';
@@ -69,11 +71,18 @@ export async function generateMetadata({
   const doc = result.docs[0] as any;
   if (!doc) return {};
 
+  const heroImage =
+    doc.heroImage && typeof doc.heroImage === 'object' && 'url' in doc.heroImage
+      ? ((doc.heroImage as { url?: string | null }).url ?? undefined)
+      : undefined;
+
   return buildMetadata({
     locale,
     path: `/services/${slug}/`,
-    title: doc.seoTitle ?? `${doc.title} — Solusi Dapur Restoran`,
+    title: doc.seoTitle ?? doc.title,
     description: doc.seoDescription ?? doc.blurb ?? '',
+    image: heroImage,
+    modifiedTime: doc.updatedAt,
   });
 }
 
@@ -179,8 +188,24 @@ export default async function ServiceDetailPage({
 
   const allServicesHref = locale !== 'id' ? `/${locale}/services/` : '/services/';
 
+  const jsonLdData = [
+    serviceLd({
+      locale,
+      slug,
+      title: doc.title ?? slug,
+      description: doc.seoDescription ?? doc.blurb ?? doc.description ?? '',
+      image: heroSrc,
+    }),
+    breadcrumbLd(locale, [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services/' },
+      { name: doc.title ?? slug, path: `/services/${slug}/` },
+    ]),
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLdData} />
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className={styles.hero}>
         <div className={`shell ${styles.heroShell}`}>

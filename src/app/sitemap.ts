@@ -11,6 +11,13 @@ function localePath(locale: string, path: string) {
   return `${BASE}/${locale}${path}`;
 }
 
+type EntrySpec = {
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+  priority: number;
+  lastModified: Date;
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayloadInstance();
   const [services, articles] = await Promise.all([
@@ -18,23 +25,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     payload.find({ collection: 'articles', locale: 'id' as any, limit: 100 }),
   ]);
 
-  const staticPaths = ['/', '/about/', '/contact/', '/services/', '/artikel/'];
-  const dynamicPaths = [
-    ...services.docs.map((s: any) => `/services/${s.slug}/`),
-    ...articles.docs.map((a: any) => `/artikel/${a.slug}/`),
-  ];
-  const allPaths = [...staticPaths, ...dynamicPaths];
+  const now = new Date();
 
-  return allPaths.flatMap((path) =>
+  const entries: EntrySpec[] = [
+    { path: '/', changeFrequency: 'weekly', priority: 1.0, lastModified: now },
+    { path: '/about/', changeFrequency: 'monthly', priority: 0.7, lastModified: now },
+    { path: '/contact/', changeFrequency: 'yearly', priority: 0.6, lastModified: now },
+    { path: '/services/', changeFrequency: 'weekly', priority: 0.9, lastModified: now },
+    { path: '/artikel/', changeFrequency: 'daily', priority: 0.8, lastModified: now },
+  ];
+
+  for (const s of services.docs as any[]) {
+    if (!s.slug) continue;
+    entries.push({
+      path: `/services/${s.slug}/`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      lastModified: s.updatedAt ? new Date(s.updatedAt) : now,
+    });
+  }
+
+  for (const a of articles.docs as any[]) {
+    if (!a.slug) continue;
+    entries.push({
+      path: `/artikel/${a.slug}/`,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      lastModified: a.updatedAt ? new Date(a.updatedAt) : now,
+    });
+  }
+
+  return entries.flatMap((entry) =>
     routing.locales.map((locale) => ({
-      url: localePath(locale, path),
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: path === '/' ? 1.0 : 0.7,
+      url: localePath(locale, entry.path),
+      lastModified: entry.lastModified,
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority,
       alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, localePath(l, path)]),
-        ),
+        languages: {
+          ...Object.fromEntries(
+            routing.locales.map((l) => [l, localePath(l, entry.path)]),
+          ),
+          'x-default': localePath(routing.defaultLocale, entry.path),
+        },
       },
     })),
   );

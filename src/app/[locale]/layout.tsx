@@ -17,6 +17,8 @@ import { Footer } from '@/components/nav/Footer';
 import { StickyWA } from '@/components/nav/StickyWA';
 import { IntroLogo } from '@/components/nav/IntroLogo';
 import { getPayloadInstance } from '@/lib/payload';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { organizationLd, websiteLd } from '@/lib/jsonLd';
 import '../globals.css';
 
 // ── Fonts ──────────────────────────────────────────────────────────────────
@@ -70,14 +72,34 @@ export function generateStaticParams() {
 
 // ── Metadata ───────────────────────────────────────────────────────────────
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
+  'https://www.solusidapurrestoran.com';
+
 export const metadata: Metadata = {
-  title: 'Solusi Dapur Restoran',
-  description: 'Sodara Stainless — fabrikasi stainless custom, ducting, instalasi gas komersil.',
-  icons: { icon: '/favicon.svg' },
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Solusi Dapur Restoran',
+    template: '%s · Solusi Dapur Restoran',
+  },
+  description:
+    'Sodara Stainless — fabrikasi stainless custom, ducting, instalasi gas komersil.',
+  applicationName: 'Solusi Dapur Restoran',
+  generator: 'Next.js',
+  icons: { icon: '/favicon.svg', apple: '/favicon.svg' },
+  manifest: '/manifest.webmanifest',
+  formatDetection: { telephone: true, address: true, email: true },
+  verification: {
+    google: 'FFJSVDkHNlIrYz9KXKJR_D2FRFlg3vDCYQgqKd79T14',
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: '#000000',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  colorScheme: 'dark',
 };
 
 // ── Layout ─────────────────────────────────────────────────────────────────
@@ -176,6 +198,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body>
+        <JsonLd data={[organizationLd(site), websiteLd()]} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
             <a href="#main" className="skip-link">
