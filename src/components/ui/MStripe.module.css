@@ -1,0 +1,17 @@
+.mStripe {
+  display: block;
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* 4px M-tricolor: action blue / muted / surface-6 */
+  background: linear-gradient(
+    to right,
+    var(--action)     0%,
+    var(--action)     33.33%,
+    var(--muted, rgb(255 255 255 / 0.40))     33.33%,
+    var(--muted, rgb(255 255 255 / 0.40))     66.66%,
+    var(--surface-6)  66.66%,
+    var(--surface-6)  100%
+  );
+}
