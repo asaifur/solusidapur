@@ -10,11 +10,34 @@
  */
 
 import { getPayload } from 'payload';
-import config from '../src/payload.config.ts';
 import { createRequire } from 'module';
 import { readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+
+// Load .env.local BEFORE we dynamically import payload.config.ts (which reads
+// process.env.PAYLOAD_SECRET / DATABASE_URI at module-load time). Static
+// imports are hoisted, so we can't put env-load code "before" them — we must
+// use a dynamic import for the config below.
+{
+  const here = dirname(fileURLToPath(import.meta.url));
+  const envPath = join(here, '..', '.env.local');
+  if (existsSync(envPath)) {
+    const raw = readFileSync(envPath, 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*)\s*$/i);
+      if (m && process.env[m[1]] === undefined) {
+        let v = m[2];
+        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+          v = v.slice(1, -1);
+        }
+        process.env[m[1]] = v;
+      }
+    }
+  }
+}
+
+const config = (await import('../src/payload.config.ts')).default;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
