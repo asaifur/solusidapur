@@ -4,6 +4,7 @@ import { setRequestLocale, getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Sora, JetBrains_Mono } from 'next/font/google';
 import { routing } from '@/i18n/routing';
+import { MotionProvider } from '@/components/providers/MotionProvider';
 import '../globals.css';
 
 const sora = Sora({
@@ -54,7 +55,7 @@ export default async function LocaleLayout({
     >
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>
